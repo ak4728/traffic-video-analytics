@@ -1,0 +1,17 @@
+{
+  "note": "Zones are rectangles in reference-view pixels (box centre). A vehicle's leg of entry is where its track first appears, its leg of exit where it is last seen. The camera stands at the north-east corner looking south-west: the south leg recedes into the distance, the east leg leaves at the left edge, the north leg passes the camera at the bottom right, and the west leg is at the right edge beyond the far lanes. Vehicles from the north and from the west both first appear at the right edge only a few pixels apart, so those two entry zones are split by a sloped line (above / below) and that split is the least reliable part. Near-side vehicles from the south that are lost before crossing end inside the south exit zone and show up as NB U-turns; they are not real U-turns. The median line keeps far-side tracks from being stitched to near-side ones.",
+  "max_gap_s": 4.0,
+  "entry": {
+    "E": {"x": [-2000, 60], "y": [205, 290]},
+    "S": {"x": [110, 260], "y": [-500, 235]},
+    "W": {"x": [540, 2000], "y": [-500, 2000], "above": [[520, 270], [640, 283.2]]},
+    "N": {"x": [540, 2000], "y": [-500, 325], "below": [[520, 270], [640, 283.2]]}
+  },
+  "exit": {
+    "E": {"x": [-2000, 70], "y": [-500, 228]},
+    "S": {"x": [100, 420], "y": [-500, 250]},
+    "W": {"x": [590, 2000], "y": [268, 296]},
+    "N": {"x": [530, 2000], "y": [298, 2000]}
+  },
+  "median": [[420, 262], [640, 302]]
+}

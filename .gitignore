@@ -13,3 +13,6 @@ __pycache__/
 # the two big per-street CSVs are published gzipped (GitHub's limit is 100 MB per file)
 out/*/tracks_raw.csv
 out/*/* trajectories.csv
+
+# progress logs from tracking runs
+out/*/track.log

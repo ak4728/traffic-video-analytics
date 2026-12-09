@@ -1,0 +1,29 @@
+{
+  "stopped_px_per_s": 2.0,
+  "approaches": [
+    {
+      "name": "NB (near side, toward camera)",
+      "note": "Measured as vehicles leave the intersection; the NB stop line is far from the camera, so queued vehicles are inferred from the discharge platoon. Lanes 1 and 2 sit close together in this view and some vehicles will be assigned to the wrong one of the two.",
+      "p1": [480, 245],
+      "p2": [540, 420],
+      "count_direction": "right",
+      "lanes": [
+        {"name": "Lane 1 (median)", "u": [0.10, 0.26]},
+        {"name": "Lane 2", "u": [0.26, 0.38]},
+        {"name": "Lane 3 (shoulder side)", "u": [0.38, 0.66]}
+      ],
+      "mainline_origin": {"x": [100, 420], "y": [-500, 250]},
+      "queue_method": "platoon"
+    },
+    {
+      "name": "SB (far side, all lanes pooled)",
+      "note": "Lanes cannot be told apart at this distance, and the line also catches traffic that entered from the west leg, so this approach is unreliable.",
+      "p1": [480, 235],
+      "p2": [480, 300],
+      "count_direction": "left",
+      "lanes": null,
+      "n_lanes": 2,
+      "queue_method": "platoon"
+    }
+  ]
+}

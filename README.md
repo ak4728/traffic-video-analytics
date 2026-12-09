@@ -7,7 +7,7 @@ The repository includes the code, the tools, and the results for two 12-hour rec
 | Street | Recorded | Status |
 |---|---|---|
 | Aldrich Rd | 2025-04-22, 07:00–19:00 | Fully processed and georeferenced |
-| Robertsville Rd NB | 2025-04-29, 07:00–19:00 | Georeferenced; tracking in progress, results not yet published |
+| Robertsville Rd NB | 2025-04-29, 07:00–19:00 | Fully processed and georeferenced; settings are a first draft (see below) |
 
 ## Read this before using the numbers
 
@@ -73,7 +73,7 @@ python track.py "My Street" --hours 07:00-09:00 14:00-15:00 --clock "2025-04-22 
 
 To report on a time window of a street that is already fully processed, without re-tracking, run `python period.py "My Street" 07:00-09:00 14:00-15:00`. It writes counts, turning movements, classification, buses and saturation flow for each window to `out/My Street/periods/`.
 
-For saturation flow and turning movements, copy and edit `Aldrich Rd satflow.json` and `Aldrich Rd tmc.json`, then run `satflow.py` and `tmc.py` with the street name. `analyze.py`, `satflow.py` and `tmc.py` take seconds to minutes and can be re-run after any settings change without re-tracking.
+For saturation flow and turning movements, copy and edit `Aldrich Rd satflow.json` and `Aldrich Rd tmc.json` (`Robertsville Rd NB tmc.json` shows a zone with a sloped edge, for legs that overlap in the view), then run `satflow.py` and `tmc.py` with the street name. `analyze.py`, `satflow.py` and `tmc.py` take seconds to minutes and can be re-run after any settings change without re-tracking.
 
 ## Browser tools
 
@@ -88,9 +88,9 @@ Open these from the project folder. Each has a street selector.
 
 The map pages load tiles and the Leaflet library from the internet.
 
-## Results for Aldrich Rd
+## Results
 
-Everything is in `out/Aldrich Rd/`.
+Each street has the same files in `out/<street>/`; the names below are for Aldrich Rd.
 
 | File | Contents |
 |---|---|
@@ -102,7 +102,21 @@ Everything is in `out/Aldrich Rd/`.
 | `buses.csv`, `buses/` | Every bus seen, with clock time, video offset and a snapshot |
 | `camera_motion.csv`, `reference.jpg` | Camera drift and the reference view |
 
-Count-line totals for the 12 hours: 18,454 northbound and 14,388 southbound.
+Count-line totals for the 12 hours:
+
+| Street | Northbound | Southbound |
+|---|---|---|
+| Aldrich Rd | 18,454 | 14,388 |
+| Robertsville Rd NB | 24,428 | 19,073 |
+
+### Robertsville Rd NB: what is weaker here
+
+The camera looks along the main road at a shallow angle, so the far side of the intersection is squeezed into a few pixels.
+
+- **Southbound through and eastbound right turns cannot be separated reliably.** Vehicles from the north leg and from the west leg first appear at the right edge of the view only a few pixels apart. Signal timing suggests that roughly 4 in 10 of the vehicles counted as eastbound right turns arrived while southbound traffic was flowing, so some of them are probably southbound through vehicles. The two movements added together are sound.
+- **Both count lines include traffic that turned in from the side street**, so they are higher than the main-road through volumes.
+- **Southbound saturation flow is unreliable**: lanes are pooled and the line also catches traffic from the west leg. Northbound lanes 1 and 2 sit close together in the view and are partly mixed.
+- **About 1,700 southbound and 2,200 northbound "U-turns"** are tracking artefacts, not real U-turns. The adjusted table treats them as lost vehicles.
 
 ## Licence
 

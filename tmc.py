@@ -39,7 +39,12 @@ ORDER = [f"{a} {m}" for a in ("NB", "SB", "EB", "WB") for m in ("L", "T", "R", "
 def in_zone(x, y, zones):
     z = np.full(len(x), "", object)
     for leg, r in zones.items():
-        z[(x >= r["x"][0]) & (x < r["x"][1]) & (y >= r["y"][0]) & (y < r["y"][1])] = leg
+        m = (x >= r["x"][0]) & (x < r["x"][1]) & (y >= r["y"][0]) & (y < r["y"][1])
+        for key, sign in (("above", -1), ("below", 1)):     # optional sloped edge: only points above / below this line
+            if key in r:
+                (ax, ay), (bx, by) = r[key]
+                m &= sign * (y - (ay + (by - ay) * (x - ax) / (bx - ax))) > 0
+        z[m] = leg
     return z
 
 

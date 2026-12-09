@@ -80,6 +80,9 @@ def main():
             ev["lane"] = 0
         so = a.get("side_street_origin")
         ev["side"] = (ev.x0 >= so["x_min"]) & (ev.y0 <= so["y_max"]) if so else False
+        mo = a.get("mainline_origin")                    # alternative: everything first seen outside this box is side-street traffic
+        if mo:
+            ev["side"] = ~(ev.x0.between(*mo["x"]) & ev.y0.between(*mo["y"]))
         out["approaches"].append({
             "name": a["name"], "note": a.get("note", ""), "queue_method": a.get("queue_method", "platoon"),
             "lanes": [ln["name"] for ln in lanes] if lanes else ["All lanes pooled"],
