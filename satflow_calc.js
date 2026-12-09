@@ -83,7 +83,12 @@
   if (typeof require !== "undefined" && require.main === module) {
     const fs = require("fs"), w = {};
     new Function("window", fs.readFileSync(process.argv[2], "utf8"))(w);
-    for (const a of w.SATFLOW_DATA.approaches) {
+    // optional time window: node satflow_calc.js <file> 07:00 09:00
+    const t0 = new Date(w.SATFLOW_DATA.start_clock.replace(" ", "T")), sec = v => { const [h, m] = v.split(":").map(Number);
+      return (new Date(t0).setHours(h, m, 0, 0) - t0.getTime()) / 1000; };
+    const from = process.argv[3] ? sec(process.argv[3]) : -Infinity, to = process.argv[4] ? sec(process.argv[4]) : Infinity;
+    for (const a0 of w.SATFLOW_DATA.approaches) {
+      const a = { ...a0, events: a0.events.filter(e => e[0] >= from && e[0] < to) };
       console.log("\n" + a.name);
       const lanes = a.pooled ? [-1] : a.lanes.map((_, i) => i);
       for (const lane of lanes) for (const method of ["stopped", "platoon"]) {

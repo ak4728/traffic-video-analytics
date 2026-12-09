@@ -61,6 +61,18 @@ Create `My Street lines.json` (copy `Aldrich Rd lines.json`; set `start_clock` a
 python analyze.py "My Street"
 ```
 
+### Tracking only picked hours
+
+Tracking is the slow step (about two hours for a 12-hour video on an RTX 5060 Ti). To run it on chosen clock-time windows only:
+
+```
+python track.py "My Street" --hours 07:00-09:00 14:00-15:00 --clock "2025-04-22 07:00:01"
+```
+
+`--clock` is the clock time of the first video frame; it can be left out once `My Street lines.json` has `start_clock`. Times in the output stay relative to the whole video, so every later step works unchanged and simply shows nothing outside the picked windows. `track.py` refuses to replace an existing `tracks_raw.csv` unless you add `--overwrite`; use `--out` to write a windowed run to a separate file.
+
+To report on a time window of a street that is already fully processed, without re-tracking, run `python period.py "My Street" 07:00-09:00 14:00-15:00`. It writes counts, turning movements, classification, buses and saturation flow for each window to `out/My Street/periods/`.
+
 For saturation flow and turning movements, copy and edit `Aldrich Rd satflow.json` and `Aldrich Rd tmc.json`, then run `satflow.py` and `tmc.py` with the street name. `analyze.py`, `satflow.py` and `tmc.py` take seconds to minutes and can be re-run after any settings change without re-tracking.
 
 ## Browser tools
