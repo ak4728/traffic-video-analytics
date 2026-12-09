@@ -1,0 +1,1 @@
+window.SITES = ["Aldrich Rd", "Robertsville Rd NB"];

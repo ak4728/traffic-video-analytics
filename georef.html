@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Georeference camera view</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="out/sites.js"></script>
+<script>
+  // which street: ?site=Name in the address, otherwise the first one found
+  window.SITE = new URLSearchParams(location.search).get("site") || (window.SITES || [])[0] || "";
+  document.write('<script src="out/' + encodeURIComponent(SITE) + '/georef_data.js"><\/script>');
+</script>
+<style>
+  :root {
+    --bg: #f4f4f2; --panel: #ffffff; --ink: #191919; --ink2: #666666; --rule: #dddddb;
+    --accent: #257de0; --s1: #257de0; --s2: #f47230; --s3: #00b894; --other: #8a8a8a;
+    --good: #008a17; --warn: #b26a00; --bad: #c62828;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 13px/1.4 system-ui, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg);
+         display: grid; grid-template-rows: auto 1fr; }
+  header { display: flex; align-items: center; gap: 14px; padding: 8px 12px; background: var(--panel);
+           border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+  h1 { font-size: 14px; margin: 0; font-weight: 600; }
+  #status { color: var(--ink2); flex: 1; min-width: 220px; }
+  #status b { color: var(--ink); }
+  button, input[type=text], select { font: inherit; padding: 5px 10px; border: 1px solid var(--rule); border-radius: 6px;
+           background: var(--panel); color: var(--ink); }
+  button { cursor: pointer; }
+  button:hover { border-color: #aaa; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:disabled { opacity: .45; cursor: default; }
+  label.chk { display: inline-flex; align-items: center; gap: 5px; color: var(--ink2); cursor: pointer; }
+  main { display: grid; grid-template-columns: 1fr 1fr 330px; min-height: 0; }
+  .pane { position: relative; min-width: 0; min-height: 0; border-right: 1px solid var(--rule); }
+  .pane > .tag { position: absolute; z-index: 500; top: 8px; left: 8px; background: rgba(255,255,255,.92);
+           padding: 3px 8px; border-radius: 5px; font-size: 12px; color: var(--ink2); pointer-events: none; }
+  #imgPane { background: #2a2a2a; overflow: hidden; }
+  #cv { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+  #map { position: absolute; inset: 0; cursor: crosshair; }
+  #search { position: absolute; z-index: 500; top: 8px; right: 8px; display: flex; gap: 4px; }
+  #search input { width: 230px; }
+  aside { background: var(--panel); overflow-y: auto; padding: 10px 12px; }
+  aside h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink2); margin: 14px 0 6px; }
+  aside h2:first-child { margin-top: 0; }
+  ol.steps { margin: 0; padding-left: 18px; color: var(--ink2); }
+  ol.steps li { margin-bottom: 3px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { padding: 3px 4px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+  th { font-weight: 500; color: var(--ink2); font-size: 12px; }
+  td.x { text-align: right; }
+  td.x button { padding: 0 6px; border: none; color: var(--ink2); }
+  tr.pending td { color: var(--warn); }
+  tr.hot td { background: #eef5fd; }
+  .num { display: inline-block; min-width: 18px; height: 18px; border-radius: 9px; background: var(--accent); color: #fff;
+         text-align: center; font-size: 11px; line-height: 18px; font-weight: 600; }
+  .legend div { display: flex; align-items: center; gap: 6px; margin: 2px 0; color: var(--ink2); }
+  .legend i { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+  .pin { background: var(--accent); color: #fff; border: 2px solid #fff; border-radius: 50%; width: 22px; height: 22px;
+         text-align: center; font: 600 11px/18px system-ui, sans-serif; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+  .muted { color: var(--ink2); }
+  #err.good { color: var(--good); } #err.warn { color: var(--warn); } #err.bad { color: var(--bad); }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; grid-template-rows: 45vh 45vh auto; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Georeference</h1>
+  <select id="siteSel" title="Which video / street to georeference"></select>
+  <div id="status"></div>
+  <label class="chk"><input type="checkbox" id="showTracks" checked> trajectories on map</label>
+  <button id="undo">Undo last</button>
+  <button id="clear">Clear all</button>
+  <button id="save" class="primary" disabled>Save georef</button>
+</header>
+<main>
+  <div class="pane" id="imgPane">
+    <div class="tag">Camera view · scroll to zoom, drag to pan</div>
+    <canvas id="cv"></canvas>
+  </div>
+  <div class="pane">
+    <div id="map"></div>
+    <div id="search"><input type="text" id="q" placeholder="Search place or paste lat, lon"><button id="go">Go</button></div>
+  </div>
+  <aside>
+    <h2>How to</h2>
+    <ol class="steps">
+      <li>Find the intersection on the map (search box, top right).</li>
+      <li>Click a feature in the camera view that sits <b>on the road surface</b>: a stop-bar end, lane-line end, barrier nose, kerb corner.</li>
+      <li>Click the same feature on the map. That makes one control point.</li>
+      <li>Repeat for at least 4, ideally 6–10, spread across the whole road area, near and far.</li>
+      <li>Move the mouse over either view to see where it lands in the other, then Save.</li>
+    </ol>
+    <h2>Control points</h2>
+    <table id="tbl"><thead><tr><th>#</th><th>pixel</th><th>lat, lon</th><th>err</th><th></th></tr></thead><tbody></tbody></table>
+    <p id="err" class="muted"></p>
+    <h2>Trajectories</h2>
+    <div class="legend" id="legend"></div>
+    <p class="muted" id="trackNote"></p>
+  </aside>
+</main>
+
+<script>
+"use strict";
+const DATA = window.GEOREF_DATA || { image: { w: 640, h: 480 }, lines: [], tracks: [], n_tracks_total: 0 };
+const W = DATA.image.w, Hh = DATA.image.h;
+const SERIES = ["#257de0", "#f47230", "#00b894"], OTHER = "#8a8a8a";
+const SITE = window.SITE, DIR = "out/" + encodeURIComponent(SITE) + "/", GEOREF_FILE = SITE + " georef.json";
+const LS_KEY = "georef-pairs-v1:" + SITE;
+const $ = id => document.getElementById(id);
+
+// ---------- state ----------
+let pairs = [];          // {px:[x,y]|null, ll:[lat,lon]|null}
+let fit = null;          // {H, Hinv, lat0, lon0, kx, errs[], mean}
+let hot = -1;            // highlighted pair index
+let dirty = false;
+
+// ---------- small matrix helpers (3x3 as flat arrays of 9) ----------
+const mul3 = (a, b) => { const r = new Array(9).fill(0);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) r[i*3+j] += a[i*3+k] * b[k*3+j];
+  return r; };
+function inv3(m) {
+  const [a,b,c,d,e,f,g,h,i] = m, A = e*i-f*h, B = -(d*i-f*g), C = d*h-e*g, det = a*A + b*B + c*C;
+  if (!isFinite(det) || Math.abs(det) < 1e-14) return null;
+  return [A, -(b*i-c*h), b*f-c*e, B, a*i-c*g, -(a*f-c*d), C, -(a*h-b*g), a*e-b*d].map(v => v / det);
+}
+const apply = (H, x, y) => { const w = H[6]*x + H[7]*y + H[8]; return [(H[0]*x + H[1]*y + H[2]) / w, (H[3]*x + H[4]*y + H[5]) / w]; };
+
+function solve(A, b) {           // Gaussian elimination with partial pivoting
+  const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    if (Math.abs(M[p][c]) < 1e-12) return null;
+    [M[c], M[p]] = [M[p], M[c]];
+    for (let r = c + 1; r < n; r++) { const f = M[r][c] / M[c][c]; for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; }
+  }
+  const x = new Array(n);
+  for (let r = n - 1; r >= 0; r--) { let s = M[r][n]; for (let k = r + 1; k < n; k++) s -= M[r][k] * x[k]; x[r] = s / M[r][r]; }
+  return x;
+}
+function normalizer(pts) {       // Hartley normalisation: centroid to 0, mean distance sqrt(2)
+  const n = pts.length, cx = pts.reduce((s, p) => s + p[0], 0) / n, cy = pts.reduce((s, p) => s + p[1], 0) / n;
+  const d = pts.reduce((s, p) => s + Math.hypot(p[0] - cx, p[1] - cy), 0) / n || 1, k = Math.SQRT2 / d;
+  return [k, 0, -k*cx, 0, k, -k*cy, 0, 0, 1];
+}
+function homography(src, dst) {  // least-squares src -> dst, needs >= 4 points
+  const Ts = normalizer(src), Td = normalizer(dst);
+  const AtA = Array.from({ length: 8 }, () => new Array(8).fill(0)), Atb = new Array(8).fill(0);
+  for (let i = 0; i < src.length; i++) {
+    const [x, y] = apply(Ts, ...src[i]), [u, v] = apply(Td, ...dst[i]);
+    for (const [row, rhs] of [[[x, y, 1, 0, 0, 0, -u*x, -u*y], u], [[0, 0, 0, x, y, 1, -v*x, -v*y], v]]) {
+      for (let a = 0; a < 8; a++) { Atb[a] += row[a] * rhs; for (let b = 0; b < 8; b++) AtA[a][b] += row[a] * row[b]; }
+    }
+  }
+  const h = solve(AtA, Atb); if (!h) return null;
+  const TdInv = inv3(Td); if (!TdInv) return null;
+  const H = mul3(mul3(TdInv, [...h, 1]), Ts);
+  return H.every(isFinite) ? H : null;
+}
+
+// ---------- fit ----------
+const M_LAT = 110540, M_LON = 111320;
+function refit() {
+  const done = pairs.filter(p => p.px && p.ll);
+  fit = null;
+  if (done.length >= 4) {
+    const lat0 = done.reduce((s, p) => s + p.ll[0], 0) / done.length, lon0 = done.reduce((s, p) => s + p.ll[1], 0) / done.length;
+    const kx = M_LON * Math.cos(lat0 * Math.PI / 180);
+    const toM = ll => [(ll[1] - lon0) * kx, (ll[0] - lat0) * M_LAT];
+    const H = homography(done.map(p => p.px), done.map(p => toM(p.ll)));
+    const Hinv = H && inv3(H);
+    if (H && Hinv) {
+      const errs = pairs.map(p => { if (!(p.px && p.ll)) return null; const a = apply(H, ...p.px), b = toM(p.ll); return Math.hypot(a[0]-b[0], a[1]-b[1]); });
+      const v = errs.filter(e => e !== null);
+      fit = { H, Hinv, lat0, lon0, kx, errs, mean: v.reduce((s, e) => s + e, 0) / v.length };
+    }
+  }
+  localStorage.setItem(LS_KEY, JSON.stringify(pairs));
+  renderAll();
+}
+const px2ll = (x, y) => { const [e, n] = apply(fit.H, x, y); return [fit.lat0 + n / M_LAT, fit.lon0 + e / fit.kx]; };
+const ll2px = (lat, lon) => apply(fit.Hinv, (lon - fit.lon0) * fit.kx, (lat - fit.lat0) * M_LAT);
+
+// ---------- map ----------
+const map = L.map("map", { preferCanvas: true, maxZoom: 22 }).setView([40.15, -74.22], 14);
+const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  { maxZoom: 22, maxNativeZoom: 19, attribution: "Imagery © Esri, Maxar, Earthstar Geographics" }).addTo(map);
+const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 22, maxNativeZoom: 19, attribution: "© OpenStreetMap contributors" });
+L.control.layers({ "Satellite": sat, "Street map": osm }, null, { position: "bottomright" }).addTo(map);
+L.control.scale({ imperial: true }).addTo(map);
+const trackLayer = L.layerGroup().addTo(map), footprint = L.layerGroup().addTo(map), pinLayer = L.layerGroup().addTo(map);
+const hoverDot = L.circleMarker([0, 0], { radius: 6, color: "#fff", weight: 2, fillColor: "#e3008c", fillOpacity: 1, interactive: false });
+let hoverPx = null;
+
+map.on("click", e => {
+  const ll = [e.latlng.lat, e.latlng.lng], last = pairs[pairs.length - 1];
+  if (last && !(last.px && last.ll)) last.ll = ll; else pairs.push({ px: null, ll });
+  dirty = true; refit();
+});
+map.on("mousemove", e => { hoverPx = fit ? ll2px(e.latlng.lat, e.latlng.lng) : null; drawImage(); });
+map.on("mouseout", () => { hoverPx = null; drawImage(); });
+
+function renderPins() {
+  pinLayer.clearLayers();
+  pairs.forEach((p, i) => {
+    if (!p.ll) return;
+    const m = L.marker(p.ll, { draggable: true, icon: L.divIcon({ className: "", html: `<div class="pin">${i + 1}</div>`, iconSize: [22, 22], iconAnchor: [11, 11] }) });
+    m.on("dragend", () => { const q = m.getLatLng(); p.ll = [q.lat, q.lng]; dirty = true; refit(); });
+    m.on("click", ev => L.DomEvent.stopPropagation(ev));
+    m.on("mouseover", () => { hot = i; renderTable(); drawImage(); });
+    m.on("mouseout", () => { hot = -1; renderTable(); drawImage(); });
+    m.addTo(pinLayer);
+  });
+}
+function renderTracks() {
+  trackLayer.clearLayers(); footprint.clearLayers();
+  if (!fit) return;
+  if ($("showTracks").checked) {
+    for (const t of DATA.tracks) {
+      const ll = [];
+      for (let i = 0; i < t.p.length; i += 2) { const q = px2ll(t.p[i], t.p[i + 1]); if (isFinite(q[0]) && isFinite(q[1])) ll.push(q); }
+      L.polyline(ll, { color: t.l >= 0 ? SERIES[t.l % 3] : OTHER, weight: 1, opacity: t.l >= 0 ? 0.35 : 0.2, interactive: false }).addTo(trackLayer);
+    }
+  }
+  DATA.lines.forEach((ln, k) => {
+    const ends = [px2ll(...ln.p1), px2ll(...ln.p2)];
+    L.polyline(ends, { color: "#fff", weight: 5, interactive: false }).addTo(footprint);
+    L.polyline(ends, { color: SERIES[k % 3], weight: 3 }).bindTooltip("Count line: " + ln.name).addTo(footprint);
+  });
+}
+
+// ---------- image canvas ----------
+const cv = $("cv"), ctx = cv.getContext("2d"), img = new Image();
+let view = { s: 1, ox: 0, oy: 0 }, hoverLL = null;
+img.onload = () => { fitView(); drawImage(); };
+img.onerror = () => { $("status").innerHTML = "<b>No reference image for this street</b> — run stabilize.py first."; };
+img.src = DIR + "reference.jpg";
+function fitView() {
+  const r = cv.getBoundingClientRect(); cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio;
+  view.s = Math.min(r.width / W, r.height / Hh); view.ox = (r.width - W * view.s) / 2; view.oy = (r.height - Hh * view.s) / 2;
+}
+new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (!r.width) return;
+  cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio; drawImage(); }).observe(cv);
+const toImg = (cx, cy) => [(cx - view.ox) / view.s, (cy - view.oy) / view.s];
+const toScr = (x, y) => [x * view.s + view.ox, y * view.s + view.oy];
+
+function drawImage() {
+  ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  if (!img.complete || !img.naturalWidth) return;
+  ctx.imageSmoothingEnabled = view.s < 3;
+  ctx.drawImage(img, view.ox, view.oy, W * view.s, Hh * view.s);
+  DATA.lines.forEach((ln, k) => { const a = toScr(...ln.p1), b = toScr(...ln.p2);
+    ctx.lineCap = "round"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
+    ctx.strokeStyle = SERIES[k % 3]; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); });
+  pairs.forEach((p, i) => { if (!p.px) return; const [x, y] = toScr(...p.px), r = i === hot ? 13 : 11;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = p.ll ? "#257de0" : "#b26a00"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#fff"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, 1.5, 0, 7); ctx.fillStyle = "#fff"; ctx.fill();
+    ctx.font = "600 11px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = "#fff"; ctx.strokeStyle = "rgba(0,0,0,.6)"; ctx.lineWidth = 3; ctx.strokeText(i + 1, x + r + 7, y - r); ctx.fillText(i + 1, x + r + 7, y - r); });
+  if (hoverPx) { const [x, y] = toScr(...hoverPx);
+    ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fillStyle = "#e3008c"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#fff"; ctx.stroke(); }
+}
+let drag = null;
+cv.addEventListener("pointerdown", e => { drag = { x: e.offsetX, y: e.offsetY, ox: view.ox, oy: view.oy, moved: false }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", e => {
+  if (drag) { const dx = e.offsetX - drag.x, dy = e.offsetY - drag.y;
+    if (Math.hypot(dx, dy) > 4) drag.moved = true;
+    if (drag.moved) { view.ox = drag.ox + dx; view.oy = drag.oy + dy; drawImage(); } return; }
+  if (fit) { const [x, y] = toImg(e.offsetX, e.offsetY), ll = px2ll(x, y);
+    if (isFinite(ll[0]) && isFinite(ll[1]) && x >= 0 && y >= 0 && x <= W && y <= Hh) hoverDot.setLatLng(ll).addTo(map); else hoverDot.remove(); }
+});
+cv.addEventListener("pointerleave", () => hoverDot.remove());
+cv.addEventListener("pointerup", e => {
+  const d = drag; drag = null; if (!d || d.moved) return;
+  const [x, y] = toImg(e.offsetX, e.offsetY); if (x < 0 || y < 0 || x > W || y > Hh) return;
+  const px = [Math.round(x * 10) / 10, Math.round(y * 10) / 10], last = pairs[pairs.length - 1];
+  if (last && !(last.px && last.ll)) last.px = px; else pairs.push({ px, ll: null });
+  dirty = true; refit();
+});
+cv.addEventListener("wheel", e => { e.preventDefault();
+  const k = Math.exp(-e.deltaY * 0.0015), s = Math.min(20, Math.max(0.3, view.s * k)), [ix, iy] = toImg(e.offsetX, e.offsetY);
+  view.s = s; view.ox = e.offsetX - ix * s; view.oy = e.offsetY - iy * s; drawImage(); }, { passive: false });
+cv.addEventListener("dblclick", () => { fitView(); drawImage(); });
+
+// ---------- side panel ----------
+function renderTable() {
+  const tb = $("tbl").tBodies[0]; tb.innerHTML = "";
+  pairs.forEach((p, i) => {
+    const tr = tb.insertRow(); if (!(p.px && p.ll)) tr.className = "pending"; if (i === hot) tr.classList.add("hot");
+    const e = fit && fit.errs[i] != null ? fit.errs[i].toFixed(1) + " m" : "";
+    tr.innerHTML = `<td><span class="num">${i + 1}</span></td><td>${p.px ? p.px.map(v => Math.round(v)).join(", ") : "click image"}</td>` +
+      `<td>${p.ll ? p.ll[0].toFixed(5) + ", " + p.ll[1].toFixed(5) : "click map"}</td><td>${e}</td><td class="x"><button title="Remove">✕</button></td>`;
+    tr.querySelector("button").onclick = () => { pairs.splice(i, 1); dirty = true; refit(); };
+    tr.onmouseenter = () => { hot = i; drawImage(); }; tr.onmouseleave = () => { hot = -1; drawImage(); };
+  });
+}
+function renderAll() {
+  const n = pairs.filter(p => p.px && p.ll).length, last = pairs[pairs.length - 1], err = $("err");
+  let s;
+  if (last && !(last.px && last.ll)) s = `Point <b>${pairs.length}</b>: now click the same spot in the <b>${last.px ? "map" : "camera view"}</b>.`;
+  else if (n < 4) s = `<b>${n}</b> of at least 4 control points. Click a road-surface feature in either view.`;
+  else if (!fit) s = "<b>Can't solve</b> — the points are in a line or duplicated. Spread them out.";
+  else s = `<b>${n}</b> control points${dirty ? " · unsaved changes" : " · saved"}. Add more to tighten the fit, or Save.`;
+  $("status").innerHTML = s;
+  err.className = "muted";
+  if (fit && n === 4) err.textContent = "With exactly 4 points the error is always 0. Add 2+ more to see how good the fit really is.";
+  else if (fit) { err.textContent = `Mean error ${fit.mean.toFixed(2)} m. Under ~1 m is good; a point several times worse than the rest is probably misplaced.`;
+    err.className = fit.mean < 1 ? "good" : fit.mean < 2.5 ? "warn" : "bad"; }
+  else err.textContent = "";
+  $("save").disabled = !fit; $("undo").disabled = !pairs.length; $("clear").disabled = !pairs.length;
+  renderTable(); renderPins(); renderTracks(); drawImage();
+}
+$("legend").innerHTML = DATA.lines.map((l, k) => `<div><i style="background:${SERIES[k % 3]}"></i>${l.name}</div>`).join("") +
+  `<div><i style="background:${OTHER}"></i>other moving tracks</div>`;
+$("trackNote").textContent = DATA.tracks.length
+  ? `Showing ${DATA.tracks.length.toLocaleString()} of ${DATA.n_tracks_total.toLocaleString()} tracks, projected live through your control points.`
+  : "No track sample yet — run analyze.py.";
+
+// street selector: every street with an output folder; changing it reloads the page for that street
+(function () { const sel = document.getElementById("siteSel"); if (!sel) return;
+  sel.innerHTML = (window.SITES || []).map(s => `<option${s === window.SITE ? " selected" : ""}>${s}</option>`).join("");
+  sel.onchange = () => { location.search = "?site=" + encodeURIComponent(sel.value); }; })();
+$("showTracks").onchange = renderTracks;
+$("undo").onclick = () => { pairs.pop(); dirty = true; refit(); };
+$("clear").onclick = () => { if (confirm("Remove all control points?")) { pairs = []; dirty = true; refit(); } };
+
+// ---------- save / load ----------
+function payload() {
+  return { site: SITE, image: DATA.image, reference_image: "out/" + SITE + "/reference.jpg", mean_error_m: +fit.mean.toFixed(3),
+    origin: { lat: fit.lat0, lon: fit.lon0 }, H_pixel_to_local_m: fit.H,
+    note: "H maps reference-view pixels to metres east/north of origin. pairs are the source of truth.",
+    pairs: pairs.filter(p => p.px && p.ll).map(p => ({ px: p.px, lat: p.ll[0], lon: p.ll[1] })) };
+}
+$("save").onclick = async () => {
+  const body = JSON.stringify(payload(), null, 2);
+  try {
+    const r = await fetch("/save?site=" + encodeURIComponent(SITE), { method: "POST", headers: { "Content-Type": "application/json" }, body });
+    if (!r.ok) throw new Error(r.status);
+    dirty = false; renderAll(); $("status").innerHTML = "<b>Saved " + GEOREF_FILE + "</b> to the project folder.";
+  } catch (_) {   // opened as a file rather than through georef_tool.py: fall back to a download
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([body], { type: "application/json" }));
+    a.download = GEOREF_FILE; a.click();
+    $("status").innerHTML = "<b>Downloaded " + GEOREF_FILE + "</b> — move it into the project folder (next to analyze.py).";
+  }
+};
+function adopt(list) { pairs = list; refit(); const pts = pairs.filter(p => p.ll).map(p => p.ll); if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.6), { maxZoom: 19 }); }
+(async () => {
+  try { const r = await fetch(encodeURIComponent(GEOREF_FILE)); if (r.ok) { const g = await r.json(); return adopt(g.pairs.map(p => ({ px: p.px, ll: [p.lat, p.lon] }))); } } catch (_) {}
+  try { const s = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); if (s.length) { dirty = true; return adopt(s); } } catch (_) {}
+  renderAll();
+})();
+addEventListener("beforeunload", e => { if (dirty && fit) e.preventDefault(); });
+
+// ---------- search ----------
+async function search() {
+  const q = $("q").value.trim(); if (!q) return;
+  const m = q.match(/^\s*(-?\d+(?:\.\d+)?)[,\s]+(-?\d+(?:\.\d+)?)\s*$/);
+  if (m) return map.setView([+m[1], +m[2]], 18);
+  try {
+    const r = await (await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(q))).json();
+    if (r.length) map.setView([+r[0].lat, +r[0].lon], 18); else $("status").innerHTML = "<b>No match</b> for that search — try pasting lat, lon.";
+  } catch (_) { $("status").innerHTML = "<b>Search failed</b> — paste lat, lon instead."; }
+}
+$("go").onclick = search; $("q").addEventListener("keydown", e => { if (e.key === "Enter") search(); });
+</script>
+</body>
+</html>

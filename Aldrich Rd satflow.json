@@ -1,0 +1,62 @@
+{
+  "stopped_px_per_s": 2.0,
+  "approaches": [
+    {
+      "name": "NB (near side, toward camera)",
+      "note": "Measured downstream of the intersection; the queue itself is out of view, so queued vehicles are inferred from the discharge platoon.",
+      "p1": [
+        405,
+        243
+      ],
+      "p2": [
+        300,
+        360
+      ],
+      "count_direction": "right",
+      "lanes": [
+        {
+          "name": "Lane 1 (median)",
+          "u": [
+            0.0,
+            0.23
+          ]
+        },
+        {
+          "name": "Lane 2",
+          "u": [
+            0.23,
+            0.53
+          ]
+        },
+        {
+          "name": "Lane 3 (shoulder side)",
+          "u": [
+            0.53,
+            1.0
+          ]
+        }
+      ],
+      "side_street_origin": {
+        "x_min": 280,
+        "y_max": 226
+      },
+      "queue_method": "platoon"
+    },
+    {
+      "name": "SB (far side, toward the intersection)",
+      "note": "Measured at the stop line, but lanes cannot be told apart behind the median barrier (all lanes pooled) and queued vehicles hide each other, so this approach is unreliable.",
+      "p1": [
+        378,
+        205
+      ],
+      "p2": [
+        378,
+        262
+      ],
+      "count_direction": "left",
+      "lanes": null,
+      "n_lanes": 2,
+      "queue_method": "platoon"
+    }
+  ]
+}

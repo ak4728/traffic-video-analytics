@@ -1,0 +1,15 @@
+# videos are not published
+*.mp4
+*.MP4
+*.mov
+*.avi
+*.mkv
+
+# environment, caches, downloaded model weights
+.venv/
+__pycache__/
+*.pt
+
+# the two big per-street CSVs are published gzipped (GitHub's limit is 100 MB per file)
+out/*/tracks_raw.csv
+out/*/* trajectories.csv

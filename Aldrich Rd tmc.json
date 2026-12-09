@@ -1,0 +1,98 @@
+{
+  "note": "Zones are rectangles in reference-view pixels (box centre). A vehicle's leg of entry is where its track first appears, its leg of exit where it is last seen. Legs are compass sides of the intersection. Bounds run well past the 640x480 frame on purpose: the camera drifts during the day, so late tracks sit outside the morning frame. \"median\" is a line along the barrier: a track on one side is never stitched to a track on the other.",
+  "max_gap_s": 4.0,
+  "entry": {
+    "N": {
+      "x": [
+        540,
+        2000
+      ],
+      "y": [
+        -500,
+        264
+      ]
+    },
+    "S": {
+      "x": [
+        90,
+        200
+      ],
+      "y": [
+        -500,
+        226
+      ]
+    },
+    "W": {
+      "x": [
+        270,
+        380
+      ],
+      "y": [
+        -500,
+        222
+      ]
+    },
+    "E": {
+      "x": [
+        -2000,
+        130
+      ],
+      "y": [
+        230,
+        2000
+      ]
+    }
+  },
+  "exit": {
+    "N": {
+      "x": [
+        520,
+        2000
+      ],
+      "y": [
+        275,
+        2000
+      ]
+    },
+    "S": {
+      "x": [
+        160,
+        270
+      ],
+      "y": [
+        -500,
+        224
+      ]
+    },
+    "W": {
+      "x": [
+        290,
+        380
+      ],
+      "y": [
+        -500,
+        222
+      ]
+    },
+    "E": {
+      "x": [
+        -2000,
+        130
+      ],
+      "y": [
+        230,
+        2000
+      ]
+    }
+  },
+  "median": [
+    [
+      265,
+      228
+    ],
+    [
+      700,
+      283
+    ]
+  ]
+}

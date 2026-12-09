@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saturation flow from trajectories</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="out/sites.js"></script>
+<script>
+  // which street: ?site=Name in the address, otherwise the first one found
+  window.SITE = new URLSearchParams(location.search).get("site") || (window.SITES || [])[0] || "";
+  document.write('<script src="out/' + encodeURIComponent(SITE) + '/satflow_data.js"><\/script>');
+</script>
+<script src="satflow_calc.js"></script>
+<style>
+  :root { color-scheme: light; --bg: #f4f4f2; --panel: #ffffff; --ink: #191919; --ink2: #666666; --rule: #dddddb; --grid: #ececea;
+          --s1: #257de0; --muted-mark: #b9b9b6; --warn: #b26a00; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --bg: #121212; --panel: #191919; --ink: #efefef; --ink2: #9c9c9c; --rule: #333333; --grid: #262626;
+            --s1: #338ced; --muted-mark: #555555; --warn: #d28e05; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 13px/1.45 system-ui, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 17px; margin: 0 0 2px; font-weight: 600; }
+  h2 { font-size: 13px; margin: 0 0 2px; font-weight: 600; }
+  .sub { color: var(--ink2); margin: 0 0 12px; }
+  .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 12px; }
+  .controls label { display: flex; flex-direction: column; gap: 3px; color: var(--ink2); font-size: 12px; }
+  .controls label.row { flex-direction: row; align-items: center; gap: 6px; padding-bottom: 5px; }
+  select, input[type=number] { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 6px; }
+  input[type=number] { width: 74px; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+  .tile .k { color: var(--ink2); font-size: 12px; }
+  .tile .v { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .tile .v small { font-size: 13px; font-weight: 400; color: var(--ink2); }
+  .tile .d { color: var(--ink2); font-size: 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .cap { color: var(--ink2); font-size: 12px; margin: 0 0 6px; }
+  svg { display: block; width: 100%; height: 230px; overflow: visible; }
+  svg text { fill: var(--ink2); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .note { border-left: 3px solid var(--warn); padding: 8px 12px; margin-bottom: 12px; }
+  .note b { color: var(--ink); }
+  #rasterBox { max-height: 460px; overflow-y: auto; position: relative; }
+  #raster { display: block; width: 100%; }
+  .legend { display: flex; gap: 14px; color: var(--ink2); font-size: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--panel); padding: 5px 8px; border-radius: 5px; font-size: 12px;
+         white-space: pre; display: none; z-index: 10; font-variant-numeric: tabular-nums; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 3px 8px; border-bottom: 1px solid var(--rule); }
+  th { color: var(--ink2); font-weight: 500; font-size: 12px; } th:first-child, td:first-child { text-align: left; }
+  details summary { cursor: pointer; color: var(--ink2); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .tiles { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Saturation flow from trajectories</h1>
+  <p class="sub" id="sub"></p>
+
+  <div class="card controls">
+    <label>Street <select id="siteSel"></select></label>
+    <label>Approach <select id="approach"></select></label>
+    <label>Lane <select id="lane"></select></label>
+    <label>Queued vehicles are <select id="method">
+      <option value="platoon">the platoon up to the first long headway</option>
+      <option value="stopped">those the tracker saw standing still</option></select></label>
+    <label title="A gap this long with no crossings marks the red interval">Red gap ≥ (s) <input type="number" id="redGap" min="3" max="60" step="1"></label>
+    <label title="Leading vehicles dropped for start-up reaction time (HCM: 4 per lane)">Skip first <input type="number" id="skip" min="1" max="20" step="1"></label>
+    <label title="Platoon method: the queue ends at the first headway longer than this">Headway cutoff (s) <input type="number" id="cutoff" min="0.5" max="10" step="0.25"></label>
+    <label title="Never treat more than this many vehicles per cycle as queued (0 = no limit)">Max queue position <input type="number" id="maxPos" min="0" max="60" step="1"></label>
+    <label title="Cycles with fewer usable headways are ignored">Min headways / cycle <input type="number" id="minSat" min="1" max="30" step="1"></label>
+    <label id="nLanesWrap" title="Lanes cannot be separated on this approach; the pooled flow is divided by this">Lanes pooled <input type="number" id="nLanes" min="1" max="5" step="1"></label>
+    <label class="row"><input type="checkbox" id="excludeSide"> ignore vehicles that came from the side street</label>
+  </div>
+
+  <div class="card note" id="note"></div>
+
+  <div class="tiles">
+    <div class="card tile"><div class="k">Saturation flow rate</div><div class="v" id="tS">–</div><div class="d" id="tSd"></div></div>
+    <div class="card tile"><div class="k">Saturation headway</div><div class="v" id="tH">–</div><div class="d" id="tHd"></div></div>
+    <div class="card tile"><div class="k">Cycles used</div><div class="v" id="tC">–</div><div class="d" id="tCd"></div></div>
+    <div class="card tile"><div class="k">How much the answer moves with the cutoff</div><div class="v" id="tR">–</div><div class="d" id="tRd"></div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h2>Headway by queue position</h2><p class="cap">Mean time gap to the vehicle ahead, for the 2nd, 3rd, … vehicle of each used cycle. A real queue discharge starts high and levels off at the saturation headway (dashed).</p><svg id="cPos"></svg></div>
+    <div class="card"><h2>Sensitivity to the headway cutoff</h2><p class="cap">Saturation flow recomputed for a range of cutoffs, other settings unchanged. A flat line would mean a robust estimate; a slope means the cutoff is driving the answer.</p><svg id="cSens"></svg></div>
+    <div class="card"><h2>Distribution of saturation headways</h2><p class="cap">Every headway that went into the estimate, in 0.25 s bins.</p><svg id="cHist"></svg></div>
+    <div class="card"><h2>Saturation flow by hour</h2><p class="cap">Same settings, cycles grouped by clock hour. Hours with fewer than 5 used cycles are omitted.</p><svg id="cHour"></svg></div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px">
+    <h2>Discharge pattern, cycle by cycle</h2>
+    <p class="cap">One row per detected cycle, oldest at the top; each dot is a vehicle crossing the line, timed from the first vehicle of that cycle. Hover a dot for its clock time to check it against the video.</p>
+    <div class="legend"><span><i style="background:var(--s1)"></i>counted as a saturation headway</span><span><i style="background:var(--muted-mark)"></i>not counted</span>
+      <label><input type="checkbox" id="usedOnly"> show used cycles only</label></div>
+    <div id="rasterBox"><canvas id="raster"></canvas></div>
+  </div>
+
+  <div class="card">
+    <details><summary>Table view: by hour</summary><table id="tbl"></table></details>
+  </div>
+</div>
+<div id="tip"></div>
+
+<script>
+"use strict";
+
+// street selector: every street with an output folder; changing it reloads the page for that street
+(function () { const sel = document.getElementById("siteSel"); if (!sel) return;
+  sel.innerHTML = (window.SITES || []).map(s => `<option${s === window.SITE ? " selected" : ""}>${s}</option>`).join("");
+  sel.onchange = () => { location.search = "?site=" + encodeURIComponent(sel.value); }; })();
+const D = window.SATFLOW_DATA, $ = id => document.getElementById(id), css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const tip = $("tip");
+const showTip = (e, text) => { tip.textContent = text; tip.style.display = "block";
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (e.clientY + 14) + "px"; };
+const hideTip = () => tip.style.display = "none";
+const t0 = D ? new Date(D.start_clock.replace(" ", "T")) : null;
+const clock = s => new Date(t0.getTime() + s * 1000).toTimeString().slice(0, 8);
+let A, P, R;
+
+function niceTicks(lo, hi, n) {
+  const span = hi - lo || 1, step0 = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step0;
+  const step = step0 * (err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1), out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+// Minimal SVG chart: pts [{x, y, tip}], type "line" | "bar". x is numeric; xfmt labels the ticks.
+function chart(svg, o) {
+  const W = svg.clientWidth || 560, H = 230, m = { l: 44, r: 14, t: 24, b: 34 }, pts = o.pts;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
+  if (!pts.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">Not enough data with these settings</text>`; return; }
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y).concat(o.ref != null ? [o.ref] : []);
+  const pad = o.type === "bar" ? (o.barStep || 1) * 0.6 : 0;
+  const x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad || 1;
+  const yLo = o.yZero ? 0 : Math.min(...ys), yHi = Math.max(...ys), yt = niceTicks(yLo - (o.yZero ? 0 : (yHi - yLo) * 0.15), yHi + (yHi - yLo || 1) * 0.1, 4);
+  const y0 = o.yZero ? 0 : Math.min(yt[0], yLo), y1 = Math.max(yt[yt.length - 1], yHi);
+  const X = v => m.l + (v - x0) / (x1 - x0 || 1) * (W - m.l - m.r), Y = v => H - m.b - (v - y0) / (y1 - y0 || 1) * (H - m.t - m.b);
+  const el = (n, a, txt) => { const e = document.createElementNS("http://www.w3.org/2000/svg", n); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; };
+  for (const v of yt) { el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: css("--grid") }); el("text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end" }, o.yfmt ? o.yfmt(v) : v); }
+  const xt = o.xTicks || niceTicks(Math.min(...xs), Math.max(...xs), 7);
+  for (const v of xt) el("text", { x: X(v), y: H - m.b + 15, "text-anchor": "middle" }, o.xfmt ? o.xfmt(v) : v);
+  el("text", { x: (m.l + W - m.r) / 2, y: H - 3, "text-anchor": "middle" }, o.xLabel);
+  el("text", { x: 4, y: 10, "text-anchor": "start" }, o.yLabel);
+  if (o.ref != null) { el("line", { x1: m.l, x2: W - m.r, y1: Y(o.ref), y2: Y(o.ref), stroke: css("--ink2"), "stroke-dasharray": "4 3" });
+    el("text", { x: W - m.r, y: Y(o.ref) - 5, "text-anchor": "end" }, o.refLabel); }
+  if (o.type === "bar") {
+    const bw = Math.max(2, Math.abs(X((o.barStep || 1)) - X(0)) - 2);
+    for (const p of pts) { const r = el("rect", { x: X(p.x) - bw / 2, y: Y(p.y), width: bw, height: Math.max(0, Y(y0) - Y(p.y)), rx: 3, fill: css("--s1") });
+      r.onmousemove = e => showTip(e, p.tip); r.onmouseleave = hideTip; }
+  } else {
+    el("polyline", { points: pts.map(p => `${X(p.x)},${Y(p.y)}`).join(" "), fill: "none", stroke: css("--s1"), "stroke-width": 2, "stroke-linejoin": "round" });
+    for (const p of pts) { el("circle", { cx: X(p.x), cy: Y(p.y), r: p.mark ? 6 : 4, fill: css("--s1"), stroke: css("--panel"), "stroke-width": 2 });
+      const hit = el("circle", { cx: X(p.x), cy: Y(p.y), r: 12, fill: "transparent" }); hit.onmousemove = e => showTip(e, p.tip); hit.onmouseleave = hideTip; }
+  }
+}
+
+function drawRaster() {
+  const cv = $("raster"), rows = R.cycles.filter(c => !$("usedOnly").checked || c.used).sort((a, b) => a.t0 - b.t0);
+  const W = $("rasterBox").clientWidth, rh = 6, mL = 64, mT = 18, span = 60, H = mT + rows.length * rh + 6, dpr = devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px";
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const X = s => mL + s / span * (W - mL - 10);
+  g.font = "11px system-ui"; g.fillStyle = css("--ink2"); g.textAlign = "center";
+  for (let s = 0; s <= span; s += 10) { g.fillText(s + " s", X(s), 11); g.fillStyle = css("--grid"); g.fillRect(X(s), mT, 1, H - mT); g.fillStyle = css("--ink2"); }
+  g.textAlign = "right";
+  const hits = [];
+  rows.forEach((c, r) => {
+    const y = mT + r * rh + rh / 2;
+    if (r % 12 === 0) { g.fillStyle = css("--ink2"); g.fillText(clock(c.t0), mL - 8, y + 4); }
+    c.veh.forEach((v, i) => { const s = v.t - c.t0; if (s > span) return;
+      const on = c.used && i >= P.skip && i < c.queued;
+      g.fillStyle = on ? css("--s1") : css("--muted-mark"); g.beginPath(); g.arc(X(s), y, 2.2, 0, 7); g.fill();
+      hits.push([X(s), y, `${clock(v.t)}  ${A.lanes[c.lane]}\nvehicle ${i + 1} of cycle · ${D.cls[v.cls]}` + (v.h != null ? `\nheadway ${v.h.toFixed(2)} s` : "") + (v.stopped ? "\nseen standing still earlier" : "")]); });
+  });
+  cv.onmousemove = e => { const b = cv.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top; let best = null, bd = 64;
+    for (const h of hits) { const d = (h[0] - mx) ** 2 + (h[1] - my) ** 2; if (d < bd) { bd = d; best = h; } }
+    best ? showTip(e, best[2]) : hideTip(); };
+  cv.onmouseleave = hideTip;
+}
+
+function render() {
+  R = SatFlow.analyse(A, P);
+  const perLane = A.pooled ? ` · pooled flow ÷ ${P.nLanes} lanes` : "", nAll = R.cycles.length;
+  $("tS").innerHTML = R.s ? `${Math.round(R.s).toLocaleString()} <small>veh/h/ln</small>` : "–";
+  $("tSd").textContent = R.s ? "3600 ÷ saturation headway" + perLane : "No cycle has enough queued vehicles with these settings";
+  $("tH").innerHTML = R.h ? `${R.hPerLane.toFixed(2)} <small>s</small>` : "–";
+  $("tHd").textContent = R.h ? `${R.nHeadways.toLocaleString()} headways pooled` + (R.startupLost != null ? ` · start-up lost time ≥ ${R.startupLost.toFixed(1)} s` : "") : "";
+  $("tC").innerHTML = `${R.nCycles} <small>of ${nAll}</small>`;
+  $("tCd").textContent = R.nCycles < 15 ? "HCM asks for at least 15 cycles" : `cycles with ≥ ${P.minSat} usable headways`;
+  const cuts = A.pooled ? [1.5, 2, 2.5, 3, 3.5, 4] : [2.5, 3, 3.5, 4, 5, 6, 8];
+  const sens = cuts.map(c => ({ c, r: SatFlow.analyse(A, { ...P, method: "platoon", cutoff: c }) })).filter(o => o.r.s && o.r.nCycles >= 5);
+  if (P.method === "platoon" && sens.length > 1) { const v = sens.map(o => o.r.s);
+    $("tR").innerHTML = `${Math.round(Math.min(...v)).toLocaleString()}–${Math.round(Math.max(...v)).toLocaleString()}`;
+    $("tRd").textContent = `veh/h/ln for cutoffs ${sens[0].c}–${sens[sens.length - 1].c} s`;
+  } else { $("tR").textContent = "–"; $("tRd").textContent = P.method === "stopped" ? "cutoff is not used by this method" : ""; }
+
+  chart($("cPos"), { type: "line", pts: R.byPos.map(b => ({ x: b.pos, y: b.mean * (A.pooled ? P.nLanes : 1), tip: `vehicle ${b.pos}\nmean headway ${(b.mean * (A.pooled ? P.nLanes : 1)).toFixed(2)} s\n${b.n} cycles` })),
+    xLabel: "position in the cycle", yLabel: A.pooled ? "seconds (per-lane equivalent)" : "seconds", ref: R.hPerLane, refLabel: R.h ? `saturation headway ${R.hPerLane.toFixed(2)} s` : "", yfmt: v => v.toFixed(2) });
+  chart($("cSens"), { type: "line", pts: sens.map(o => ({ x: o.c, y: o.r.s, mark: P.method === "platoon" && o.c === P.cutoff, tip: `cutoff ${o.c} s\n${Math.round(o.r.s)} veh/h/ln\n${o.r.nCycles} cycles, ${o.r.nHeadways} headways` })),
+    xLabel: "headway cutoff (s)", yLabel: "veh/h/ln", xTicks: sens.map(o => o.c), yfmt: v => v.toLocaleString() });
+  const bins = new Map(), L = A.pooled ? P.nLanes : 1;
+  for (const h of R.headways) { const b = Math.min(6, Math.floor(h * L / 0.25) * 0.25); bins.set(b, (bins.get(b) || 0) + 1); }
+  chart($("cHist"), { type: "bar", barStep: 0.25, yZero: true, pts: [...bins].sort((a, b) => a[0] - b[0]).map(([b, n]) => ({ x: b + 0.125, y: n, tip: `${b.toFixed(2)}–${(b + 0.25).toFixed(2)} s${b >= 6 ? " and longer" : ""}\n${n} headways` })),
+    xLabel: "headway (s)" + (A.pooled ? ", per-lane equivalent" : ""), yLabel: "headways", xTicks: [0, 1, 2, 3, 4, 5, 6].filter(v => v <= Math.max(...bins.keys(), 0) + 0.5), xfmt: v => v });
+  const hrs = SatFlow.byHour(A, P, R), h0 = t0.getHours() + t0.getMinutes() / 60, good = hrs.filter(r => r.cycles >= 5);
+  chart($("cHour"), { type: "bar", barStep: 1, yZero: true, pts: good.map(r => ({ x: r.hour, y: r.s, tip: `${clock(r.hour * 3600).slice(0, 5)}–${clock((r.hour + 1) * 3600).slice(0, 5)}\n${Math.round(r.s)} veh/h/ln\n${r.cycles} cycles, ${r.n} headways` })),
+    xLabel: "hour starting", yLabel: "veh/h/ln", xTicks: good.map(r => r.hour), xfmt: v => clock(v * 3600).slice(0, 5), yfmt: v => v.toLocaleString() });
+  $("tbl").innerHTML = "<tr><th>Hour starting</th><th>Cycles used</th><th>Headways</th><th>Sat. headway (s)</th><th>Sat. flow (veh/h/ln)</th></tr>" +
+    hrs.map(r => `<tr><td>${clock(r.hour * 3600).slice(0, 5)}</td><td>${r.cycles}</td><td>${r.n}</td><td>${r.h.toFixed(2)}</td><td>${Math.round(r.s).toLocaleString()}</td></tr>`).join("") +
+    (R.h ? `<tr><td><b>All day</b></td><td>${R.nCycles}</td><td>${R.nHeadways}</td><td>${R.hPerLane.toFixed(2)}</td><td>${Math.round(R.s).toLocaleString()}</td></tr>` : "");
+  drawRaster();
+}
+
+const FIELDS = ["redGap", "skip", "cutoff", "maxPos", "minSat", "nLanes"];
+function loadApproach() {
+  A = D.approaches[+$("approach").value]; P = SatFlow.defaults(A);
+  $("lane").innerHTML = A.pooled ? `<option value="-1">All lanes pooled</option>` :
+    `<option value="-1">All lanes together</option>` + A.lanes.map((n, i) => `<option value="${i}">${n}</option>`).join("");
+  $("lane").value = A.pooled ? -1 : 0; P.lane = +$("lane").value;
+  for (const f of FIELDS) $(f).value = P[f];
+  $("method").value = P.method; $("excludeSide").checked = P.excludeSide; $("nLanesWrap").style.display = A.pooled ? "" : "none";
+  const n = A.events.length, st = A.events.filter(e => e[3]).length;
+  $("note").innerHTML = `<b>${A.note}</b> ${n.toLocaleString()} crossings; the tracker saw ${Math.round(100 * st / n)}% of them standing still beforehand. ` +
+    `Signal timing is not known: cycles are inferred from gaps in the crossings. Treat the result as an estimate and read the sensitivity chart before quoting a number.`;
+  render();
+}
+if (!D || !window.SatFlow) { document.querySelector(".tiles").insertAdjacentHTML("beforebegin", "<div class=\"card note\"><b>No saturation flow data for this street yet.</b> Run <code>satflow.py</code> for it first.</div>"); }
+else {
+  $("sub").textContent = `${D.site || window.SITE}. Video starting ${D.start_clock}, ${(D.duration_s / 3600).toFixed(1)} hours. Crossing times come from tracked vehicles at a measurement line; change any setting to recompute.`;
+  $("approach").innerHTML = D.approaches.map((a, i) => `<option value="${i}">${a.name}</option>`).join("");
+  $("approach").onchange = loadApproach;
+  $("lane").onchange = () => { P.lane = +$("lane").value; render(); };
+  $("method").onchange = () => { P.method = $("method").value; render(); };
+  $("excludeSide").onchange = () => { P.excludeSide = $("excludeSide").checked; render(); };
+  $("usedOnly").onchange = drawRaster;
+  for (const f of FIELDS) $(f).onchange = () => { const v = parseFloat($(f).value); if (isFinite(v)) { P[f] = v; render(); } };
+  addEventListener("resize", render);
+  loadApproach();
+}
+</script>
+</body>
+</html>

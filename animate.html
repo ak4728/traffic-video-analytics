@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Street trajectory animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="out/sites.js"></script>
+<script>
+  // every street that has been analysed and georeferenced gets loaded
+  for (const s of window.SITES || []) document.write('<script src="out/' + encodeURIComponent(s) + '/animation.js"><\/script>');
+</script>
+<style>
+  :root { --panel: #ffffff; --ink: #191919; --ink2: #666666; --rule: #dddddb; --accent: #257de0;
+          --nb: #257de0; --sb: #f47230; --cross: #00b894; --other: #8a8a8a; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 13px/1.4 system-ui, "Segoe UI", sans-serif; color: var(--ink); display: grid; grid-template-rows: 1fr auto; }
+  #stage { position: relative; min-height: 0; }
+  #map { position: absolute; inset: 0; background: #1d1d1d; }
+  #fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 450; }
+  .box { position: absolute; z-index: 500; background: rgba(255,255,255,.94); border-radius: 8px; padding: 9px 12px; box-shadow: 0 1px 6px rgba(0,0,0,.3); }
+  #clockBox { top: 10px; left: 54px; }
+  #clock { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  #date { color: var(--ink2); font-size: 12px; }
+  #legend { top: 10px; right: 10px; min-width: 210px; }
+  #legend h2 { font-size: 12px; margin: 0 0 5px; color: var(--ink2); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
+  #legend label { display: flex; align-items: center; gap: 7px; padding: 2px 0; cursor: pointer; }
+  #legend i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+  #legend .n { margin-left: auto; color: var(--ink2); font-variant-numeric: tabular-nums; }
+  #legend hr { border: none; border-top: 1px solid var(--rule); margin: 7px 0; }
+  #legend select { font: inherit; width: 100%; padding: 3px 5px; border: 1px solid var(--rule); border-radius: 5px; margin-bottom: 6px; }
+  footer { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--panel); border-top: 1px solid var(--rule); }
+  button, footer select { font: inherit; padding: 5px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); color: var(--ink); cursor: pointer; }
+  #play { background: var(--accent); border-color: var(--accent); color: #fff; min-width: 74px; }
+  #seek { flex: 1; min-width: 120px; accent-color: var(--accent); }
+  footer .lab { color: var(--ink2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; padding: 5px 8px; border-radius: 5px; font-size: 12px; white-space: pre; display: none; z-index: 1000; }
+  #empty { position: absolute; inset: 0; z-index: 900; display: none; align-items: center; justify-content: center; background: rgba(255,255,255,.96); text-align: center; padding: 24px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="map"></div>
+  <canvas id="fx"></canvas>
+  <div class="box" id="clockBox"><div id="clock">--:--:--</div><div id="date"></div></div>
+  <div class="box" id="legend">
+    <select id="site" title="Jump to a street"></select>
+    <h2>On screen now</h2>
+    <div id="dirs"></div>
+    <hr>
+    <label><input type="checkbox" id="labels"> name each vehicle</label>
+    <label><input type="checkbox" id="trails" checked> trails</label>
+  </div>
+  <div id="empty"><div><h2>No georeferenced trajectories yet</h2><p>Save control points in the georef tool, then run <code>analyze.py</code>. It writes <code>out/&lt;street&gt;/animation.js</code>.</p></div></div>
+</div>
+<footer>
+  <button id="play">Pause</button>
+  <select id="speed" title="Playback speed">
+    <option value="1">1× real time</option><option value="5" selected>5×</option><option value="20">20×</option><option value="60">60× (1 min / s)</option><option value="300">300×</option>
+  </select>
+  <span class="lab" id="tStart"></span>
+  <input type="range" id="seek" min="0" step="1" value="0" aria-label="Time of day">
+  <span class="lab" id="tEnd"></span>
+</footer>
+<div id="tip"></div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const GROUPS = [   // direction -> legend group; cross-street directions share one colour and are told apart by label
+  { key: "NB", label: "NB", color: "#257de0", dirs: ["NB"] },
+  { key: "SB", label: "SB", color: "#f47230", dirs: ["SB"] },
+  { key: "X", label: "EB / WB (cross traffic)", color: "#00b894", dirs: ["EB", "WB"] },
+  { key: "O", label: "direction unknown", color: "#8a8a8a", dirs: [""] },
+];
+const TRAIL_S = 4, BUCKET = 60;
+const sites = Object.values(window.STREET_ANIM || {});
+const pad = n => String(n).padStart(2, "0");
+const hms = s => { s = Math.max(0, Math.floor(s)); return `${pad(Math.floor(s / 3600) % 24)}:${pad(Math.floor(s / 60) % 60)}${""}:${pad(s % 60)}`; };
+
+// ---------- decode ----------
+// Each site keeps its own tracks; `day0` is seconds after midnight of its start, so streets
+// recorded at different times line up on a shared time-of-day clock.
+for (const S of sites) {
+  const [d, tm] = S.start_clock.split(" "), [h, m, s] = tm.split(":").map(Number);
+  S.date = d; S.day0 = h * 3600 + m * 60 + s;
+  S.groupOf = S.dirs.map(dn => GROUPS.findIndex(g => g.dirs.includes(dn)));
+  S.buckets = [];
+  S.T = S.tracks.map(([t0, dir, cls, q], id) => {
+    const n = q.length / 2, e = new Float32Array(n), no = new Float32Array(n);
+    let ce = 0, cn = 0;
+    for (let i = 0; i < n; i++) { ce += q[2 * i]; cn += q[2 * i + 1]; e[i] = ce / 10; no[i] = cn / 10; }
+    const tr = { t0, t1: t0 + n - 1, dir, cls, e, n: no, id };
+    for (let b = Math.floor(t0 / BUCKET); b <= Math.floor(tr.t1 / BUCKET); b++) (S.buckets[b] = S.buckets[b] || []).push(tr);
+    return tr;
+  });
+  delete S.tracks;
+}
+const dayStart = sites.length ? Math.min(...sites.map(S => S.day0)) : 0;
+const dayEnd = sites.length ? Math.max(...sites.map(S => S.day0 + S.duration_s)) : 1;
+
+// ---------- map ----------
+const map = L.map("map", { maxZoom: 22, zoomSnap: 0.25 }).setView([40.15, -74.22], 15);
+const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  { maxZoom: 22, maxNativeZoom: 19, attribution: "Imagery © Esri, Maxar, Earthstar Geographics" }).addTo(map);
+const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 22, maxNativeZoom: 19, attribution: "© OpenStreetMap contributors" });
+L.control.layers({ "Satellite": sat, "Street map": osm }, null, { position: "bottomright" }).addTo(map);
+L.control.scale({ imperial: true, position: "bottomleft" }).addTo(map);
+function flyTo(S) { map.setView([S.origin.lat, S.origin.lon], 19.5); }
+for (const S of sites) L.marker([S.origin.lat, S.origin.lon], { opacity: 0 }).bindTooltip(S.name, { permanent: true, direction: "top", offset: [0, -60] }).addTo(map);
+
+// ---------- state ----------
+let T = dayStart, playing = true, lastFrame = null, onScreen = [];
+const shown = Object.fromEntries(GROUPS.map(g => [g.key, true]));
+$("dirs").innerHTML = GROUPS.map(g => `<label><input type="checkbox" data-k="${g.key}" checked><i style="background:${g.color}"></i>${g.label}<span class="n" id="n${g.key}">0</span></label>`).join("");
+$("dirs").querySelectorAll("input").forEach(c => c.onchange = () => { shown[c.dataset.k] = c.checked; });
+$("site").innerHTML = sites.map((S, i) => `<option value="${i}">${S.name}</option>`).join("");
+$("site").onchange = () => flyTo(sites[+$("site").value]);
+$("seek").min = Math.floor(dayStart); $("seek").max = Math.floor(dayEnd);
+$("tStart").textContent = hms(dayStart); $("tEnd").textContent = hms(dayEnd);
+$("seek").oninput = () => { T = +$("seek").value; };
+$("play").onclick = () => { playing = !playing; $("play").textContent = playing ? "Pause" : "Play"; };
+addEventListener("keydown", e => { if (e.code === "Space" && e.target.tagName !== "SELECT") { e.preventDefault(); $("play").click(); } });
+
+// ---------- drawing ----------
+const cv = $("fx"), g = cv.getContext("2d");
+function resize() { const r = cv.getBoundingClientRect(); cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio; }
+new ResizeObserver(resize).observe(cv);
+
+function posAt(tr, t) {           // linear interpolation between the 1-second samples
+  const f = Math.min(Math.max(t - tr.t0, 0), tr.t1 - tr.t0), i = Math.min(Math.floor(f), tr.e.length - 2), a = f - i;
+  return [tr.e[i] + (tr.e[i + 1] - tr.e[i]) * a, tr.n[i] + (tr.n[i + 1] - tr.n[i]) * a];
+}
+function frame(now) {
+  if (lastFrame != null && playing) { T += Math.min(0.1, (now - lastFrame) / 1000) * +$("speed").value; if (T > dayEnd) T = dayStart; }
+  lastFrame = now;
+  g.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  g.clearRect(0, 0, cv.width, cv.height);
+  const counts = Object.fromEntries(GROUPS.map(k => [k.key, 0])), labels = $("labels").checked, trails = $("trails").checked;
+  onScreen = [];
+  for (const S of sites) {
+    const t = T - S.day0; if (t < 0 || t > S.duration_s) continue;
+    // metres -> screen is linear at this scale: project the origin and one metre each way
+    const o = map.latLngToContainerPoint([S.origin.lat, S.origin.lon]);
+    const pe = map.latLngToContainerPoint([S.origin.lat, S.origin.lon + 100 / S.m_per_deg[1]]), pn = map.latLngToContainerPoint([S.origin.lat + 100 / S.m_per_deg[0], S.origin.lon]);
+    const ex = (pe.x - o.x) / 100, ey = (pe.y - o.y) / 100, nx = (pn.x - o.x) / 100, ny = (pn.y - o.y) / 100;
+    const scr = p => [o.x + p[0] * ex + p[1] * nx, o.y + p[0] * ey + p[1] * ny];
+    const r = Math.max(2.5, Math.min(7, 1.1 * Math.hypot(ex, ey)));       // roughly a car's half-width in pixels
+    for (const tr of S.buckets[Math.floor(t / BUCKET)] || []) {
+      if (t < tr.t0 || t > tr.t1) continue;
+      const G = GROUPS[S.groupOf[tr.dir]]; counts[G.key]++;
+      if (!shown[G.key]) continue;
+      const [x, y] = scr(posAt(tr, t));
+      if (trails) {
+        g.beginPath(); g.moveTo(x, y);
+        for (let k = 1; k <= TRAIL_S; k++) { if (t - k < tr.t0) break; g.lineTo(...scr(posAt(tr, t - k))); }
+        g.strokeStyle = G.color; g.globalAlpha = 0.55; g.lineWidth = Math.max(1.5, r * 0.6); g.lineCap = "round"; g.lineJoin = "round"; g.stroke(); g.globalAlpha = 1;
+      }
+      g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = G.color; g.fill(); g.lineWidth = 1.5; g.strokeStyle = "#fff"; g.stroke();
+      const name = `${S.name}${S.dirs[tr.dir] ? " · " + S.dirs[tr.dir] : ""}`;
+      if (labels) { g.font = "600 11px system-ui"; g.lineWidth = 3; g.strokeStyle = "rgba(0,0,0,.75)"; g.fillStyle = "#fff"; g.strokeText(name, x + r + 4, y + 4); g.fillText(name, x + r + 4, y + 4); }
+      onScreen.push([x, y, `${name}\n${S.cls[tr.cls]} · track ${tr.id + 1}`]);
+    }
+  }
+  for (const k of GROUPS) $("n" + k.key).textContent = counts[k.key];
+  $("clock").textContent = hms(T);
+  if (document.activeElement !== $("seek")) $("seek").value = Math.floor(T);
+  requestAnimationFrame(frame);
+}
+map.on("mousemove", e => {
+  const p = e.containerPoint; let best = null, bd = 196;
+  for (const v of onScreen) { const d = (v[0] - p.x) ** 2 + (v[1] - p.y) ** 2; if (d < bd) { bd = d; best = v; } }
+  const tip = $("tip");
+  if (best) { tip.textContent = best[2]; tip.style.display = "block"; tip.style.left = (e.originalEvent.clientX + 12) + "px"; tip.style.top = (e.originalEvent.clientY + 14) + "px"; }
+  else tip.style.display = "none";
+});
+map.on("mouseout", () => $("tip").style.display = "none");
+
+if (!sites.length) $("empty").style.display = "flex";
+else { $("date").textContent = [...new Set(sites.map(S => S.date))].join(", ") + " · " + sites.map(S => S.name).join(", "); flyTo(sites[0]); resize(); requestAnimationFrame(frame); }
+</script>
+</body>
+</html>

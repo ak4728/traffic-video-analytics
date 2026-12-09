@@ -1,0 +1,21 @@
+{
+  "start_clock": "2025-04-29 06:59:56",
+  "min_points": 8,
+  "min_travel_px": 40,
+  "lines": [
+    {
+      "name": "NB (moving right, toward camera side)",
+      "p1": [480, 245],
+      "p2": [540, 420],
+      "count_direction": "right",
+      "direction": "NB"
+    },
+    {
+      "name": "SB (moving left, far side)",
+      "p1": [480, 235],
+      "p2": [480, 300],
+      "count_direction": "left",
+      "direction": "SB"
+    }
+  ]
+}

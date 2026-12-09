@@ -1,0 +1,10 @@
+# PyTorch: install the build that matches your GPU first, e.g. for CUDA 12.8
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+torch
+torchvision
+ultralytics
+lap
+opencv-python
+numpy
+pandas
+matplotlib
