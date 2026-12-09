@@ -91,3 +91,9 @@ Everything is in `out/Aldrich Rd/`.
 | `camera_motion.csv`, `reference.jpg` | Camera drift and the reference view |
 
 Count-line totals for the 12 hours: 18,454 northbound and 14,388 southbound.
+
+## Licence
+
+Copyright (C) 2026 ak4728
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License, version 3, as published by the Free Software Foundation. It is distributed without any warranty. See [LICENSE](LICENSE) for the full text.
