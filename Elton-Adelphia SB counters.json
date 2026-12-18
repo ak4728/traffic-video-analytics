@@ -1,0 +1,36 @@
+{
+ "start_clock": "2025-04-24 07:00:00",
+ "clock_check": {"video_s": 43225.9, "clock": "2025-04-24 19:00:00"},
+ "note": "Compared with a data collection company's count for 07:45-08:45 (the company's figures are not published): the counters were 3% high on the US 9 SB ramp, 6% high on US 9 SB through, 5% high on EB through, 14% high on WB through, 12% low on US 9 NB through, 11% low on EB right and 31% low on WB left. A third of the WB left turns were counted as SB through instead. The turning-movement table further down, from entry and exit gates, is closer to the company's count; use it where the two differ.",
+ "counters": [
+   {"name": "US 9 SB through", "movements": ["SBT"], "direction": "SB", "point": "bottom", "p1": [520, 258], "p2": [520, 335], "count_direction": "right", "skip_if_came_from": {"far side leftward": 7, "west leg entry": 120}},
+   {"name": "US 9 SB to jughandle", "movements": ["SB ramp"], "direction": "SB", "point": "bottom", "p1": [450, 335], "p2": [450, 475], "count_direction": "right"},
+   {"name": "US 9 NB through", "movements": ["NBT"], "direction": "NB", "point": "bottom", "p1": [500, 234], "p2": [500, 264], "count_direction": "left", "skip_if_seen_in": {"WB lanes": 150}, "skip_if_goes_on_to": {"Elton-Adelphia WB through": 40, "near side rightward": 6.5}},
+   {"name": "Elton-Adelphia EB through", "movements": ["EBT"], "direction": "EB", "point": "bottom", "p1": [520, 236], "p2": [520, 257], "count_direction": "right"},
+   {"name": "Elton-Adelphia WB through", "movements": ["WBT"], "direction": "WB", "point": "bottom", "p1": [160, 225], "p2": [160, 244], "count_direction": "left", "min_length_px": 26},
+   {"name": "EB right turn onto US 9 SB", "movements": ["EBR"], "direction": "EB", "point": "bottom", "p1": [520, 258], "p2": [520, 335], "count_direction": "right", "only_if_came_from": {"west leg entry": 120}},
+   {"name": "WB left turn onto US 9 SB", "movements": ["WBL"], "direction": "WB", "point": "bottom", "p1": [520, 258], "p2": [520, 335], "count_direction": "right", "only_if_came_from": {"far side leftward": 7}},
+   {"name": "far side leftward", "report": false, "point": "bottom", "p1": [470, 234], "p2": [470, 262], "count_direction": "left"},
+   {"name": "west leg entry", "report": false, "point": "bottom", "p1": [40, 225], "p2": [40, 252], "count_direction": "right", "min_length_px": 24},
+   {"name": "near side rightward", "report": false, "point": "bottom", "p1": [450, 255], "p2": [450, 340], "count_direction": "right"}],
+ "zones": [
+   {"name": "WB lanes", "point": "bottom", "points": [[535, 236], [640, 236], [640, 251.2], [590, 250.2], [570, 248.7], [535, 246.6]], "within": [[535, 236], [640, 236], [640, 268], [535, 268]], "min_frames": 3, "min_share": 0.5}],
+ "movements": {
+  "legs": {"N": "US 9 SB (from the north)", "E": "Elton-Adelphia WB (from the east)", "S": "US 9 NB (from the south)", "W": "Elton-Adelphia EB (from the west)"},
+  "phases": {"US 9": ["N", "S"], "EB": ["W"], "WB": ["E"]},
+  "entries": [
+    {"name": "west side", "legs": ["N", "W"], "point": "bottom", "p1": [160, 215], "p2": [160, 280], "count_direction": "right"},
+    {"name": "far side", "legs": ["S", "E"], "default": "S", "point": "bottom", "p1": [470, 234], "p2": [470, 262], "count_direction": "left"}],
+  "evidence": [
+    {"name": "EB approach", "leg": "W", "strong": true, "point": "bottom", "p1": [30, 222], "p2": [30, 240], "count_direction": "right", "min_length_px": 24},
+    {"name": "SB approach", "leg": "N", "point": "bottom", "p1": [100, 208], "p2": [100, 221], "count_direction": "right"},
+    {"zone": "WB lanes", "leg": "E", "seconds": 150}],
+  "exits": [
+    {"name": "S", "point": "bottom", "p1": [520, 258], "p2": [520, 335], "count_direction": "right"},
+    {"name": "ramp", "point": "bottom", "p1": [450, 335], "p2": [450, 475], "count_direction": "right"},
+    {"name": "E", "point": "bottom", "p1": [520, 236], "p2": [520, 257], "count_direction": "right"},
+    {"name": "W", "point": "bottom", "p1": [160, 221], "p2": [160, 240], "count_direction": "left", "min_length_px": 26},
+    {"name": "N", "hard_to_see": true, "point": "bottom", "p1": [160, 205], "p2": [160, 221], "count_direction": "left"}],
+  "turns": {"N>W": "SBR", "N>S": "SBT", "N>ramp": "SB ramp", "E>N": "WBR", "E>W": "WBT", "E>S": "WBL", "S>E": "NBR", "S>N": "NBT", "W>S": "EBR", "W>E": "EBT", "W>N": "EBL"},
+  "lost_goes_to": {"W": "N", "S": "N", "E": "N"},
+  "cannot_see": ["SBR", "NBR"]}}

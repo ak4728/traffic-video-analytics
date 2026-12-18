@@ -1,0 +1,40 @@
+{
+ "start_clock": "2025-04-22 07:00:01",
+ "clock_check": {"video_s": 43201.8, "clock": "2025-04-22 19:00:00"},
+ "tracks": "tracks_linked.csv",
+ "note": "Nothing on this street has been compared with another count. US 9 SB approach is counted ahead of the stop line, where the lanes are seen over the median barrier, and includes the right turns into Aldrich Rd. The right-turn counter only has turns that one track followed round the corner. Ten turns followed that way were looked at in the video and all ten were real right turns; it misses those whose track broke on the corner, so it runs low: in 07:00–09:00 it had 64 where the entry and exit gates found 109. The Aldrich Rd EB approach counter also runs low, 1,157 against 1,375 from the gates in those two hours, because some eastbound vehicles are first seen only after its line. US 9 NB through leaves out vehicles that came from either Aldrich Rd approach a moment earlier (eastbound left turns swing wide over its line), so it depends on the westbound approach being in the picture. About 1 in 20 southbound and 1 in 7 eastbound counts had to bridge a gap in the track, because near-side traffic passes in front of them.",
+ "counters": [
+  {"name": "US 9 NB through", "movements": ["NBT"], "point": "bottom", "p1": [218, 226], "p2": [218, 320], "count_direction": "right", "skip_if_came_from": {"Aldrich Rd WB approach": 30, "Aldrich Rd EB approach": 30}},
+  {"name": "US 9 SB approach", "movements": ["SBR", "SBT"], "point": "bottom", "p1": [400, 226], "p2": [400, 264], "count_direction": "left"},
+  {"name": "US 9 NB past the intersection", "movements": ["NBT", "EBL", "WBR"], "point": "bottom", "p1": [330, 238], "p2": [330, 400], "count_direction": "right"},
+  {"name": "Aldrich Rd EB approach", "movements": ["EBR", "EBT", "EBL"], "point": "bottom", "p1": [300, 202], "p2": [300, 224.5], "count_direction": "left"},
+  {"name": "Aldrich Rd WB approach", "movements": ["WBR", "WBT", "WBL"], "point": "bottom", "p1": [85, 242], "p2": [85, 272], "count_direction": "right"},
+  {"name": "Aldrich Rd leaving east", "movements": ["NBR", "EBT"], "point": "bottom", "p1": [85, 228], "p2": [85, 252], "count_direction": "left"},
+  {"name": "Aldrich Rd WB through", "movements": ["WBT"], "point": "bottom", "p1": [305, 204], "p2": [305, 230], "count_direction": "right"},
+  {"name": "US 9 SB right turn into Aldrich Rd", "movements": ["SBR"], "point": "bottom", "p1": [345, 204], "p2": [345, 230], "count_direction": "right", "after_a_turn": true, "only_if_came_from": {"US 9 SB approach": 60}}
+ ],
+ "movements": {
+  "legs": {"N": "US 9 SB (from the north)", "E": "Aldrich Rd WB (from the east)", "S": "US 9 NB (from the south)", "W": "Aldrich Rd EB (from the west)"},
+  "phases": {"US 9": ["N", "S"], "Aldrich Rd": ["E", "W"]},
+  "max_trip_s": 90,
+  "entries": [
+   {"name": "SB approach", "legs": ["N"], "before_stop_line": true, "point": "bottom", "p1": [400, 226], "p2": [400, 264], "count_direction": "left"},
+   {"name": "EB approach", "legs": ["W"], "point": "bottom", "p1": [300, 202], "p2": [300, 224.5], "count_direction": "left"},
+   {"name": "near side", "legs": ["S", "E"], "default": "S", "point": "bottom", "p1": [190, 222], "p2": [190, 295], "count_direction": "right"},
+   {"name": "NB right turn", "legs": ["S"], "point": "bottom", "p1": [92, 233], "p2": [122, 233], "count_direction": "down"}
+  ],
+  "evidence": [
+   {"name": "WB approach", "leg": "E", "strong": true, "seconds": 40, "point": "bottom", "p1": [85, 242], "p2": [85, 272], "count_direction": "right"},
+   {"name": "NB approach", "leg": "S", "strong": true, "seconds": 40, "point": "bottom", "p1": [138, 204], "p2": [138, 235], "count_direction": "right"}
+  ],
+  "exits": [
+   {"name": "N", "point": "bottom", "p1": [330, 238], "p2": [330, 400], "count_direction": "right"},
+   {"name": "W", "point": "bottom", "p1": [305, 204], "p2": [305, 230], "count_direction": "right"},
+   {"name": "W", "point": "bottom", "p1": [345, 204], "p2": [345, 230], "count_direction": "right", "after_a_turn": true},
+   {"name": "E", "point": "bottom", "p1": [85, 228], "p2": [85, 252], "count_direction": "left"},
+   {"name": "S", "hard_to_see": true, "point": "bottom", "p1": [200, 202], "p2": [200, 225], "count_direction": "left"}
+  ],
+  "turns": {"N>W": "SBR", "N>S": "SBT", "E>N": "WBR", "E>W": "WBT", "E>S": "WBL", "S>E": "NBR", "S>N": "NBT", "W>S": "EBR", "W>E": "EBT", "W>N": "EBL"},
+  "lost_goes_to": {"N": "S", "W": "S", "E": "S"}
+ }
+}

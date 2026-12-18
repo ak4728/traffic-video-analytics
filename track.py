@@ -3,6 +3,7 @@
     .venv\\Scripts\\python.exe track.py "Aldrich Rd"
     .venv\\Scripts\\python.exe track.py "Aldrich Rd" --hours 07:00-09:00 14:00-15:00
     .venv\\Scripts\\python.exe track.py "Aldrich Rd" --start 600 --end 900 --out out\\clip.csv --save-video out\\clip.mp4
+    .venv\\Scripts\\python.exe track.py "Elton-Adelphia SB" --detect-only --conf 0.1      (then link.py)
 
 --hours runs the detector only on the picked clock-time windows instead of the whole
 video, which takes proportionally less time. The video's start time comes from --clock,
@@ -11,6 +12,12 @@ relative to the whole video, so the later steps work unchanged.
 
 Output: out/<street>/tracks_raw.csv (frame, time_s, track_id, cls, conf, x1, y1, x2, y2).
 Then run stabilize.py and analyze.py to turn it into counts and trajectories.
+
+--detect-only skips the tracker and saves every box the detector finds to
+out/<street>/detections_raw.csv (the same columns without track_id). link.py then joins
+those boxes into tracks_raw.csv. Use this where vehicles cross the view fast: the built-in
+tracker (ByteTrack) needs a vehicle's box to overlap itself from one frame to the next, and
+at 10 frames a second a vehicle at speed moves too far for that, so it is never tracked.
 """
 import argparse
 import csv
@@ -57,10 +64,16 @@ def main():
     ap.add_argument("--imgsz", type=int, default=960)
     ap.add_argument("--conf", type=float, default=0.15, help="detector confidence floor (the tracker applies its own thresholds on top)")
     ap.add_argument("--tracker", default="bytetrack.yaml")
+    ap.add_argument("--agnostic-nms", action="store_true",
+                    help="keep one box per vehicle even when the detector labels it twice (e.g. car and truck); "
+                         "stops such a vehicle from being tracked, and counted, as two")
     ap.add_argument("--start", type=float, default=0, help="start time in seconds into the video (ignored with --hours)")
     ap.add_argument("--end", type=float, default=None, help="end time in seconds into the video (ignored with --hours)")
     ap.add_argument("--device", default="0")
     ap.add_argument("--save-video", default=None, help="also write an annotated video (slow; use on short clips)")
+    ap.add_argument("--detect-only", action="store_true",
+                    help="save all detections without tracking (out/<street>/detections_raw.csv); link.py then builds the tracks")
+    ap.add_argument("--batch", type=int, default=8, help="frames per detector call with --detect-only")
     args = ap.parse_args()
     site = pick(args.site)
 
@@ -80,7 +93,7 @@ def main():
         windows = [(int(args.start * fps), min(total, int(args.end * fps)) if args.end else total)]
     n_total = sum(b - a for a, b in windows)
 
-    out = Path(args.out) if args.out else site.out / "tracks_raw.csv"
+    out = Path(args.out) if args.out else site.out / ("detections_raw.csv" if args.detect_only else "tracks_raw.csv")
     if out.exists() and not args.overwrite:
         raise SystemExit(f"{out} already exists - add --overwrite to replace it, or --out to write somewhere else")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -97,8 +110,8 @@ def main():
     rows = done = max_id = 0
     with open(out, "w", newline="") as fh:
         cw = csv.writer(fh)
-        cw.writerow(["frame", "time_s", "track_id", "cls", "conf", "x1", "y1", "x2", "y2"])
-        for f0, f1 in windows:
+        cw.writerow(["frame", "time_s"] + ([] if args.detect_only else ["track_id"]) + ["cls", "conf", "x1", "y1", "x2", "y2"])
+        for f0, f1 in windows if not args.detect_only else []:
             # every window starts with a clean tracker; ids carry on from the last window so they never repeat
             cap.set(cv2.CAP_PROP_POS_FRAMES, f0)
             for trk in getattr(getattr(model, "predictor", None), "trackers", None) or []:
@@ -110,7 +123,8 @@ def main():
                     print(f"\nvideo ended early at frame {frame_idx}")
                     break
                 res = model.track(frame, persist=True, tracker=args.tracker, classes=list(VEHICLE_CLASSES),
-                                  imgsz=args.imgsz, conf=args.conf, device=args.device, quantize=quantize, verbose=False)[0]
+                                  imgsz=args.imgsz, conf=args.conf, device=args.device, quantize=quantize,
+                                  agnostic_nms=args.agnostic_nms, verbose=False)[0]
                 boxes = res.boxes
                 if boxes.id is not None:
                     for tid, c, cf, (x1, y1, x2, y2) in zip(boxes.id.int().tolist(), boxes.cls.int().tolist(),
@@ -136,6 +150,38 @@ def main():
                     eta = (n_total - done) / rate / 60
                     print(f"\r{done}/{n_total} frames  {rate:.0f} fps  ETA {eta:.0f} min  rows {rows}", end="", flush=True)
                     fh.flush()
+
+        for f0, f1 in windows if args.detect_only else []:
+            cap.set(cv2.CAP_PROP_POS_FRAMES, f0)
+            frame_idx = f0
+            while frame_idx < f1:
+                frames = []
+                while len(frames) < args.batch and frame_idx + len(frames) < f1:
+                    ok, frame = cap.read()
+                    if not ok:
+                        break
+                    frames.append(frame)
+                if not frames:
+                    print(f"\nvideo ended early at frame {frame_idx}")
+                    break
+                results = model.predict(frames, classes=list(VEHICLE_CLASSES), imgsz=args.imgsz, conf=args.conf, device=args.device,
+                                        quantize=quantize, agnostic_nms=args.agnostic_nms, verbose=False)
+                for k, res in enumerate(results):
+                    boxes = res.boxes
+                    for c, cf, (x1, y1, x2, y2) in zip(boxes.cls.int().tolist(), boxes.conf.tolist(), boxes.xyxy.tolist()):
+                        cw.writerow([frame_idx + k, f"{(frame_idx + k) / fps:.1f}", VEHICLE_CLASSES[c], f"{cf:.2f}",
+                                     f"{x1:.1f}", f"{y1:.1f}", f"{x2:.1f}", f"{y2:.1f}"])
+                        rows += 1
+                        if writer:
+                            cv2.rectangle(frames[k], (int(x1), int(y1)), (int(x2), int(y2)), (0, 220, 0), 1)
+                    if writer:
+                        writer.write(frames[k])
+                frame_idx += len(frames)
+                if (done + len(frames)) // 500 > done // 500:
+                    rate = (done + len(frames)) / (time.time() - t0)
+                    print(f"\r{done + len(frames)}/{n_total} frames  {rate:.0f} fps  ETA {(n_total - done - len(frames)) / rate / 60:.0f} min  rows {rows}", end="", flush=True)
+                    fh.flush()
+                done += len(frames)
 
     cap.release()
     if writer:

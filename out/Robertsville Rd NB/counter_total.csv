@@ -1,0 +1,8 @@
+counter,car,truck,bus,motorcycle,bicycle,total,tracked,bridged,paired
+US 9 NB through,18773,1377,78,11,0,20239,19901,287,51
+US 9 SB,20732,1848,130,4,0,22714,20434,2207,73
+US 9 NB past the intersection,22176,1503,128,16,2,23825,23787,25,13
+Robertsville Rd WB approach,8544,834,26,4,3,9411,9361,49,1
+Robertsville Rd EB approach,6755,364,28,0,0,7147,5812,1318,17
+Robertsville Rd leaving east,3701,277,16,1,0,3995,3966,29,0
+Robertsville Rd leaving west,3160,457,16,6,2,3641,3582,53,6

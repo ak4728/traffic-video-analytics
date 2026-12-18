@@ -4,6 +4,7 @@
     <site> georef.json              control points saved by the georef tool
     <site> lines.json               count lines
     <site> satflow.json             saturation flow approaches
+    <site> counters.json            virtual counters
     out/<site>/                     everything computed for that street
     out/<site>/<site> trajectories.csv, <site> tracks.csv   the trajectory deliverables
 """
@@ -23,6 +24,8 @@ class Site:
         self.georef = ROOT / f"{self.name} georef.json"
         self.lines = ROOT / f"{self.name} lines.json"
         self.satflow = ROOT / f"{self.name} satflow.json"
+        self.counters = ROOT / f"{self.name} counters.json"
+        self.refcount = ROOT / f"{self.name} reference count.csv"      # optional: somebody else's count to compare with
         self.raw = self.out / "tracks_raw.csv"
         if not self.raw.exists() and self.raw.with_name("tracks_raw.csv.gz").exists():
             self.raw = self.raw.with_name("tracks_raw.csv.gz")     # the published, compressed copy; pandas reads it directly
@@ -47,4 +50,5 @@ def write_index():
     import json
     out = ROOT / "out"
     names = sorted(d.name for d in out.iterdir() if d.is_dir() and (d / "reference.jpg").exists())
-    (out / "sites.js").write_text("window.SITES = " + json.dumps(names) + ";")
+    counted = [n for n in names if (out / n / "counter_data.js").exists()]       # streets counters.html can show
+    (out / "sites.js").write_text("window.SITES = " + json.dumps(names) + ";\nwindow.COUNTER_SITES = " + json.dumps(counted) + ";")

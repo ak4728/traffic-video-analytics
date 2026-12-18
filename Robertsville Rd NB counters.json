@@ -1,0 +1,39 @@
+{
+ "start_clock": "2025-04-29 06:59:59",
+ "clock_check": {"video_s": 43223.0, "clock": "2025-04-29 18:59:58"},
+ "tracks": "tracks_linked.csv",
+ "note": "Nothing on this street has been compared with another count. The camera looks along US 9, so the far side is small in the picture: about 1 in 10 southbound counts and 1 in 5 on the eastbound approach had to bridge a gap in the track. US 9 SB is southbound through traffic plus the right turns from Robertsville Rd eastbound; left turns from the westbound approach join further on and are not in it. It leaves out vehicles that go on to leave by the east leg, because eastbound through traffic crosses the same line. US 9 NB through leaves out vehicles that came from the westbound approach a moment earlier. Right turns from US 9 northbound are made before the vehicles come into view and are not counted anywhere. In 07:00–09:00 the counters and the entry and exit gates agree within 1% on northbound through and on southbound; the westbound approach counter is 6% under the gates.",
+ "counters": [
+  {"name": "US 9 NB through", "movements": ["NBT"], "p1": [275, 232], "p2": [275, 300], "count_direction": "right", "point": "bottom", "skip_if_came_from": {"Robertsville Rd WB approach": 40}},
+  {"name": "US 9 SB", "movements": ["SBT", "EBR"], "p1": [400, 243], "p2": [400, 259.5], "count_direction": "left", "point": "bottom", "skip_if_goes_on_to": {"Robertsville Rd leaving east": 15}},
+  {"name": "US 9 NB past the intersection", "movements": ["NBT", "EBL", "WBR"], "p1": [520, 284], "p2": [520, 445], "count_direction": "right", "point": "center"},
+  {"name": "Robertsville Rd WB approach", "movements": ["WBR", "WBT", "WBL"], "p1": [60, 232], "p2": [60, 340], "count_direction": "right", "point": "bottom"},
+  {"name": "Robertsville Rd EB approach", "movements": ["EBR", "EBT", "EBL"], "p1": [590, 262], "p2": [590, 287.5], "count_direction": "left", "point": "bottom"},
+  {"name": "Robertsville Rd leaving east", "movements": ["NBR", "EBT"], "p1": [60, 220], "p2": [60, 245], "count_direction": "left", "point": "bottom"},
+  {"name": "Robertsville Rd leaving west", "movements": ["WBT"], "p1": [560, 281], "p2": [560, 300.5], "count_direction": "right", "point": "bottom"}
+ ],
+ "movements": {
+  "legs": {"N": "US 9 SB (from the north)", "E": "Robertsville Rd WB (from the east)", "S": "US 9 NB (from the south)", "W": "Robertsville Rd EB (from the west)"},
+  "phases": {"US 9": ["N", "S"], "WB": ["E"], "EB": ["W"]},
+  "entries": [
+   {"name": "far side", "legs": ["N", "W"], "default": "N", "point": "bottom", "p1": [555, 262], "p2": [555, 304], "count_direction": "left"},
+   {"name": "near side", "legs": ["S", "E"], "default": "S", "point": "bottom", "p1": [275, 232], "p2": [275, 430], "count_direction": "right"}
+  ],
+  "evidence": [
+   {"name": "EB lanes at the edge", "leg": "W", "strong": true, "seconds": 60, "p1": [610, 262], "p2": [610, 290.5], "count_direction": "left", "point": "bottom"},
+   {"name": "EB lanes, second line", "leg": "W", "strong": true, "seconds": 60, "p1": [590, 262], "p2": [590, 287.5], "count_direction": "left", "point": "bottom"},
+   {"name": "SB lanes at the edge", "leg": "N", "strong": true, "seconds": 20, "p1": [610, 290.5], "p2": [610, 325], "count_direction": "left", "point": "bottom"},
+   {"name": "SB lanes, second line", "leg": "N", "strong": true, "seconds": 20, "p1": [590, 287.5], "p2": [590, 322], "count_direction": "left", "point": "bottom"},
+   {"name": "WB approach", "leg": "E", "strong": true, "seconds": 40, "p1": [60, 232], "p2": [60, 340], "count_direction": "right", "point": "bottom"},
+   {"name": "NB approach", "leg": "S", "strong": true, "seconds": 40, "p1": [150, 198], "p2": [150, 226], "count_direction": "right", "point": "bottom"}
+  ],
+  "exits": [
+   {"name": "N", "point": "center", "p1": [520, 284], "p2": [520, 445], "count_direction": "right"},
+   {"name": "W", "point": "bottom", "p1": [560, 281], "p2": [560, 300.5], "count_direction": "right"},
+   {"name": "E", "point": "bottom", "p1": [60, 220], "p2": [60, 245], "count_direction": "left"},
+   {"name": "S", "hard_to_see": true, "point": "bottom", "p1": [275, 212], "p2": [275, 237], "count_direction": "left"}
+  ],
+  "turns": {"N>S": "SBT", "E>N": "WBR", "E>W": "WBT", "E>S": "WBL", "S>E": "NBR", "S>N": "NBT", "W>S": "EBR", "W>E": "EBT", "W>N": "EBL"},
+  "lost_goes_to": {"N": "S", "W": "S", "E": "S"}
+ }
+}

@@ -14,5 +14,21 @@ __pycache__/
 out/*/tracks_raw.csv
 out/*/* trajectories.csv
 
+# tracks from link.py kept beside the older tracks_raw.csv of a street (published gzipped)
+out/*/tracks_linked.csv
+
 # progress logs from tracking runs
 out/*/track.log
+
+# every detection from track.py --detect-only (large; link.py turns it into tracks_raw.csv)
+out/*/detections_raw.csv
+
+# annotated check clips from counter.py --check (about 20 MB a minute)
+out/*/counter_check/*.mp4
+# check clips of the movement script are large and can be rebuilt
+out/*/movement_check/*.mp4
+
+# somebody else's counts (a data collection company's) are theirs: they stay on this computer and are never published
+* reference count.csv
+out/*/provided_counts/
+out/*/movement_reference.js

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Virtual counter counts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="out/sites.js"></script>
+<script>
+  window.SITE = new URLSearchParams(location.search).get("site") || (window.COUNTER_SITES || [])[0] || (window.SITES || [])[0] || "";
+  document.write('<script src="out/' + encodeURIComponent(SITE) + '/counter_data.js"><\/script>');
+  document.write('<script src="out/' + encodeURIComponent(SITE) + '/movement_data.js"><\/script>');    // only there if movements.py was run
+  document.write('<script src="out/' + encodeURIComponent(SITE) + '/movement_reference.js"><\/script>');   // somebody else's count to compare with: stays on the computer it was typed into, never published
+</script>
+<style>
+  /* --s0..--s7: one colour per counter, in the order of the counters file (the same order counter.py uses
+     for its pictures and check clips). Light and dark steps were each checked against their own surface. */
+  :root { color-scheme: light; --bg: #f4f4f2; --panel: #ffffff; --ink: #191919; --ink2: #666666; --rule: #dddddb; --grid: #ececea; --warn: #b26a00; --accent: #257de0;
+          --s0: #257de0; --s1: #f47230; --s2: #00b894; --s3: #f2a600; --s4: #ee7fac; --s5: #008a17; --s6: #6a4ce2; --s7: #ec4647; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --bg: #121212; --panel: #191919; --ink: #efefef; --ink2: #9c9c9c; --rule: #333333; --grid: #262626; --warn: #d28e05; --accent: #338ced;
+            --s0: #338ced; --s1: #e76624; --s2: #00a888; --s3: #d28e05; --s4: #e24d8b; --s5: #0aac23; --s6: #9887ef; --s7: #eb6263; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 13px/1.45 system-ui, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 17px; margin: 0 0 2px; font-weight: 600; }
+  h2 { font-size: 13px; margin: 0 0 2px; font-weight: 600; }
+  .sub, .cap { color: var(--ink2); margin: 0 0 10px; } .cap { font-size: 12px; margin-bottom: 6px; max-width: 980px; }
+  a { color: var(--accent); } code { font-size: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; }
+  .controls label { display: flex; flex-direction: column; gap: 3px; color: var(--ink2); font-size: 12px; }
+  select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 6px; }
+  .slicer { flex: 1 1 380px; min-width: 300px; }
+  .slicer .lab { display: flex; gap: 8px; align-items: baseline; font-size: 12px; color: var(--ink2); }
+  .slicer .lab b { color: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .slicer button { margin-left: auto; font: inherit; font-size: 12px; padding: 1px 8px; border: 1px solid var(--rule); border-radius: 5px; background: var(--panel); color: var(--ink2); cursor: pointer; }
+  .rng { position: relative; height: 22px; margin: 2px 8px 0; }
+  .rng .bar, .rng .fill { position: absolute; top: 9px; height: 4px; border-radius: 2px; }
+  .rng .bar { left: 0; right: 0; background: var(--rule); } .rng .fill { background: var(--accent); }
+  /* two range inputs stacked: only the thumbs take the pointer, so both stay draggable */
+  .rng input { position: absolute; left: -8px; width: calc(100% + 16px); top: 0; height: 22px; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+  .rng input::-webkit-slider-runnable-track { background: none; height: 22px; }
+  .rng input::-moz-range-track { background: none; }
+  .rng input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 16px; height: 16px; margin-top: 3px; border-radius: 50%; background: var(--panel); border: 3px solid var(--accent); cursor: ew-resize; }
+  .rng input::-moz-range-thumb { pointer-events: auto; width: 10px; height: 10px; border-radius: 50%; background: var(--panel); border: 3px solid var(--accent); cursor: ew-resize; }
+  .ticks { position: relative; height: 14px; margin: 0 8px; font-size: 11px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+  .ticks span { position: absolute; transform: translateX(-50%); }
+  .note { border-left: 3px solid var(--warn); }
+  /* the colour key that goes with a counter's name wherever the name appears */
+  i.key { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .tiles .card { margin-bottom: 0; }
+  .tile .k { color: var(--ink2); font-size: 12px; min-height: 2.9em; } .tile .d { color: var(--ink2); font-size: 12px; }
+  .tile .v { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  svg { display: block; width: 100%; overflow: visible; }
+  svg text { fill: var(--ink2); font-size: 11px; font-variant-numeric: tabular-nums; } svg text.dl { fill: var(--ink); }
+  #chart { height: 340px; outline: none; border-radius: 4px; } #chart:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+  .legend { display: flex; gap: 2px 6px; font-size: 12px; margin: 0 0 6px -6px; flex-wrap: wrap; }
+  .legend button { font: inherit; color: var(--ink2); background: none; border: 1px solid transparent; border-radius: 5px; padding: 1px 6px; cursor: pointer; }
+  .legend button:hover { border-color: var(--rule); } .legend button[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  th { color: var(--ink2); font-weight: 500; font-size: 12px; vertical-align: bottom; } th:first-child, td:first-child { text-align: left; }
+  #tbl th { white-space: normal; min-width: 86px; } #tbl th i.key { display: block; margin: 0 0 4px auto; } #tbl th:first-child { white-space: nowrap; }
+  th.grp { text-align: center; color: var(--ink); border-left: 1px solid var(--rule); } td.g0, th.g0 { border-left: 1px solid var(--rule); }
+  tbody tr:hover td { background: var(--grid); } tr.total td { font-weight: 600; } td .part { color: var(--ink2); font-weight: 400; }
+  td.dim, th.dim { color: var(--ink2); font-weight: 400; } h2.gap { margin-top: 18px; } #mvClip { display: block; width: 100%; max-width: 900px; border-radius: 4px; background: #111; margin-top: 8px; }
+  .pic { display: block; width: 100%; max-width: 900px; border-radius: 4px; }
+  .check { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px; align-items: start; margin-top: 10px; }
+  .check video, .check img { display: block; width: 100%; border-radius: 4px; background: #111; }
+  .check .cap { margin: 4px 0 0; }
+  #tip { position: fixed; pointer-events: none; display: none; grid-template-columns: max-content max-content max-content; gap: 2px 8px; align-items: center; background: var(--panel); color: var(--ink);
+         border: 1px solid var(--rule); border-radius: 6px; padding: 7px 10px; font-size: 12px; box-shadow: 0 2px 10px rgba(0, 0, 0, .18); z-index: 10; font-variant-numeric: tabular-nums; }
+  #tip .th { grid-column: 1 / -1; color: var(--ink2); margin-bottom: 2px; } #tip i { width: 12px; height: 3px; border-radius: 2px; }
+  #tip b { text-align: right; font-weight: 600; } #tip span { color: var(--ink2); }
+  @media (max-width: 900px) { .check { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Virtual counter counts</h1>
+  <p class="sub" id="sub"></p>
+  <div class="card controls">
+    <label>Street <select id="siteSel"></select></label>
+    <label>Interval <select id="step"><option value="4">Hourly</option><option value="1">15 minutes</option></select></label>
+    <div class="slicer"><div class="lab"><span>Time slice</span><b id="sliceLab"></b><button id="sliceReset" type="button">Whole count</button></div>
+      <div class="rng"><div class="bar"></div><div class="fill" id="sliceFill"></div>
+        <input type="range" id="from" step="1" aria-label="Slice start"><input type="range" id="to" step="1" aria-label="Slice end"></div>
+      <div class="ticks" id="sliceTicks"></div></div>
+  </div>
+  <div class="card note" id="note"></div>
+  <div id="main">
+    <div class="tiles" id="tiles"></div>
+    <div class="card"><h2 id="chTitle">Vehicles per hour by counter</h2>
+      <p class="cap">Each point is one interval, placed at its start time. Click a name to hide or show its line; move over the chart, or focus it and use the left and right arrow keys, to read the values.</p>
+      <div class="legend" id="legend"></div>
+      <svg id="chart" tabindex="0" role="img" aria-label="Line chart of vehicles per interval for each counter. The same numbers are in the counts table below."></svg></div>
+    <div class="card"><h2 id="tblTitle">Counts</h2>
+      <p class="cap" id="tblCap"></p>
+      <div class="scroll"><table id="tbl"></table></div><p class="cap" id="tblBlind"></p></div>
+    <div class="card" id="mvCard"><h2 id="mvTitle">Turning movements from entry and exit gates</h2>
+      <p class="cap" id="mvCap"></p>
+      <div class="scroll"><table id="mvTbl"></table></div>
+      <h2 class="gap" id="mvHowTitle">How each movement was settled</h2>
+      <p class="cap">Seen = one track crossed an entry gate and then an exit gate. Matched = the track was lost after the entry gate, and an untracked vehicle left by an exit gate just when this one would have got there.
+        Exit predicted = it came in and was never seen leaving, so it is taken to have left by the exit the camera sees badly. Entry from signal = it was only seen leaving; its approach is the one the signal was serving at that moment.
+        Reference columns appear only on a computer that holds somebody else's count of the same day to compare with; that count is not published. Greyed movements happen outside the picture, so the few that are counted are not a count of them.</p>
+      <div class="scroll"><table id="mvHow"></table></div><p class="cap" id="mvChecked"></p>
+      <div id="mvSideWrap"><h2 class="gap" id="mvSideTitle">The counters and the gates side by side</h2>
+        <p class="cap">Both methods read the same tracks and reason differently: a counter is one line, the gates pair an entry with an exit. Where they agree the number is safer; where they part, one of them is wrong.
+          The movements beside each counter are the ones it is meant to count.</p>
+        <div class="scroll"><table id="mvSide"></table></div><p class="cap" id="mvSideCap"></p></div>
+      <div id="mvPicWrap"><h2 class="gap">Paths by movement</h2>
+        <p class="cap">One panel per approach, each path coloured by where the vehicle went. A path is the vehicle's own stretch of track between its gates, not everything the tracker kept under the same number. Solid white lines are the entry gates, dashed ones the exit gates.</p>
+        <a id="mvPicLink" target="_blank"><img class="pic" id="mvPic" style="max-width:1100px" alt="Vehicle paths over the camera view, one panel per approach, coloured by movement"></a></div>
+      <div id="mvClipWrap"><h2 class="gap">Check the movements against the video</h2>
+        <p class="cap">Every vehicle is boxed in its approach's colour and labelled with its movement. A thin box means part of the movement was predicted rather than seen. Running totals and the signal phase are at the top left.</p>
+        <div class="controls"><label>Clip starting <select id="mvClipSel"></select></label></div>
+        <video id="mvClip" controls muted playsinline preload="metadata"></video><p class="cap" id="mvClipCap"></p></div></div>
+    <div class="card"><h2 id="clsTitle">Vehicle classes and how they were counted</h2>
+      <p class="cap">Share of each counter's vehicles in the time slice; hover a cell for the number of vehicles. Heavy = truck + bus. The detector labels many pickups and large SUVs "truck", so read the truck share as an upper bound.
+        Tracked = followed without a break across the line. Bridged = lost just before the line and found again after it, counted at the time it would have crossed. Paired = a track that ended before the line matched to one
+        that started after it by lane position and timing. Bridged and paired counts are the least certain.</p>
+      <div class="scroll"><table id="cls"></table></div></div>
+    <div class="card" id="picCard"><h2>Where the counters are</h2>
+      <p class="cap">The counter lines over the camera view, each with a sample of the paths it counted over the whole count. Dashed grey lines and outlines are helpers used by the counters' rules; they are not counts themselves.</p>
+      <a id="picLink" target="_blank"><img class="pic" id="pic" alt="Camera view with the counter lines and the paths each one counted"></a></div>
+    <div class="card" id="chkCard"><h2>Check a minute against the video</h2>
+      <p class="cap">Left: one minute of the video with the counters drawn in. A vehicle's box lights up in its counter's colour as it is counted and the running totals are shown, so you can count along by eye.
+        Right: what a one-pixel slit along the chosen counter saw, 15 seconds per row. Every passing vehicle is a smear and every count is a tick above it; a grey tick is a vehicle going the other way or one the counter's rules left out.
+        A smear without a tick is a missed vehicle, two ticks on one smear a double count. Strips of far-side counters also show near-side traffic passing in front.</p>
+      <div class="controls"><label>Minute starting <select id="chkMin"></select></label><label>Strip for counter <select id="chkCtr"></select></label></div>
+      <div class="check">
+        <div><video id="clip" controls muted playsinline preload="metadata"></video><p class="cap" id="clipCap"></p></div>
+        <div><a id="stripLink" target="_blank"><img id="strip" alt=""></a><p class="cap" id="stripCap"></p></div>
+      </div></div>
+  </div>
+</div>
+<div id="tip" role="status"></div>
+<script>
+"use strict";
+const D = window.COUNTER_DATA, $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const fmt = n => Math.round(n).toLocaleString();
+(function () { const sel = $("siteSel"), list = (window.COUNTER_SITES && COUNTER_SITES.length ? COUNTER_SITES : window.SITES || []).slice();
+  if (SITE && !list.includes(SITE)) list.push(SITE);
+  for (const s of list) { const o = document.createElement("option"); o.textContent = s; o.selected = s === SITE; sel.appendChild(o); }
+  sel.onchange = () => { location.search = "?site=" + encodeURIComponent(sel.value); }; })();
+
+if (!D) { $("note").innerHTML = "<b>No counter data for this street yet.</b> Write a <code>&lt;street&gt; counters.json</code> and run <code>counter.py</code> for it first."; $("main").style.display = "none"; }
+else {
+  const t0 = new Date(D.start), NQ = D.rows.length, N = D.cols.length, HOW = ["tracked", "bridged", "paired"];
+  const dir = "out/" + encodeURIComponent(D.site) + "/";
+  const clock = q => new Date(t0.getTime() + q * 900e3).toTimeString().slice(0, 5);
+  // a counter keeps its colour whatever is hidden or sliced; past eight counters the rest share the neutral ink
+  const color = i => i < 8 ? `var(--s${i})` : "var(--ink2)", key = i => `<i class="key" style="background:${color(i)}"></i>`;
+  const sum = (m, a, b) => { const s = new Array(N).fill(0); if (m) for (let q = a; q < b; q++) m[q].forEach((v, i) => s[i] += v); return s; };
+  const step = () => +$("step").value, cap = s => s[0].toUpperCase() + s.slice(1);
+  // stretches where the camera had turned a counter's line out of the picture: [first 15-minute interval, one past the last]
+  const BL = D.cols.map(name => (D.blind || {})[name] || []), blindIn = (i, a, b) => BL[i].some(([s, e]) => s < b && e > a);
+  const blindText = (i, a, b) => BL[i].filter(([s, e]) => s < b && e > a).map(([s, e]) => `${clock(Math.max(s, a))}–${Math.min(e, b) >= NQ ? D.clock_end.slice(11, 16) : clock(Math.min(e, b))}`).join(", ");
+  const NOSEE = "the camera had turned and this counter's line was not in the picture";
+  // the time slice [QA, QB) in 15-minute steps; everything on the page is computed inside it
+  let QA = 0, QB = NQ, G = null, hover = null;
+  const hidden = new Set();
+  const sliceLabel = () => QA === 0 && QB === NQ ? "Whole count" : `${clock(QA)}–${clock(QB)}`;
+
+  // slicer: two handles on one track, in 15-minute steps
+  for (const id of ["from", "to"]) { $(id).min = 0; $(id).max = NQ; }
+  { let h = ""; for (let q = 0; q <= NQ; q += 4) if (new Date(t0.getTime() + q * 900e3).getMinutes() === 0 || q === 0) h += `<span style="left:${100 * q / NQ}%">${clock(q)}</span>`; $("sliceTicks").innerHTML = h; }
+  function paintSlicer() { $("sliceFill").style.left = 100 * QA / NQ + "%"; $("sliceFill").style.width = 100 * (QB - QA) / NQ + "%";
+    $("sliceLab").textContent = `${clock(QA)} – ${clock(QB)}  (${((QB - QA) / 4).toFixed(2).replace(/\.?0+$/, "")} h)`; }
+  $("from").oninput = $("to").oninput = e => {
+    let a = +$("from").value, b = +$("to").value;
+    if (e.target.id === "from") a = Math.min(a, b - 1); else b = Math.max(b, a + 1);      // handles cannot cross
+    QA = a; QB = b; $("from").value = a; $("to").value = b; render();
+  };
+  $("sliceReset").onclick = () => { QA = 0; QB = NQ; $("from").value = 0; $("to").value = NQ; render(); };
+  {   // optional slice and interval in the address: ?from=16:00&to=18:00&interval=15
+    const qs = new URLSearchParams(location.search), toQ = v => { const m = /^(\d{1,2}):(\d{2})$/.exec(v || ""); if (!m) return null;
+      return Math.round((new Date(t0).setHours(+m[1], +m[2], 0, 0) - t0.getTime()) / 900e3); };
+    const a = toQ(qs.get("from")), b = toQ(qs.get("to"));
+    if (qs.get("interval") === "15") $("step").value = "1";
+    if (a != null && a >= 0 && a < NQ) QA = a;
+    if (b != null && b > QA && b <= NQ) QB = b;
+    $("from").value = QA; $("to").value = QB;
+  }
+
+  function tiles() {
+    const tot = sum(D.rows, QA, QB);
+    $("tiles").innerHTML = D.cols.map((name, i) => {
+      let pk = -1, pv = -1;       // the counter's own busiest 60 minutes in the slice
+      for (let q = QA; q + 4 <= QB; q++) { if (blindIn(i, q, q + 4)) continue; const v = D.rows[q][i] + D.rows[q + 1][i] + D.rows[q + 2][i] + D.rows[q + 3][i]; if (v > pv) { pv = v; pk = q; } }
+      return `<div class="card tile"><div class="k">${key(i)}${esc(name)}</div><div class="v">${fmt(tot[i])}</div>` +
+        `<div class="d">${pk >= 0 ? `peak hour ${clock(pk)}–${clock(pk + 4)}: ${fmt(pv)}` : QB - QA < 4 ? "slice is shorter than one hour" : "no full hour in view"}</div>` +
+        (blindIn(i, QA, QB) ? `<div class="d">not in view ${blindText(i, QA, QB)}: not counted then</div>` : "") + `</div>`; }).join("");
+  }
+
+  const meas = document.createElement("canvas").getContext("2d");
+  const textW = s => { meas.font = "11px " + getComputedStyle(document.body).fontFamily; return meas.measureText(s).width; };
+  function chart() {
+    const svg = $("chart"), W = svg.clientWidth || 900, H = 340, st = step();
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    G = null; hover = null; $("tip").style.display = "none";
+    const starts = []; for (let q = QA; q + st <= QB; q += st) starts.push(q);          // full intervals only
+    const vis = D.cols.map((_, i) => i).filter(i => !hidden.has(i)), n = starts.length;
+    if (!n || !vis.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">${n ? "Every counter is hidden. Click a name above to show it." : "The slice is shorter than one hour. Set the interval to 15 minutes to see it."}</text>`; return; }
+    const ser = D.cols.map((_, i) => starts.map(q => { if (blindIn(i, q, q + st)) return null; let s = 0; for (let k = q; k < q + st; k++) s += D.rows[k][i]; return s; }));
+    // name the four biggest lines at their right-hand ends; the legend names them all
+    const size = i => ser[i].reduce((s, v) => s + (v || 0), 0), lab = W >= 760 ? vis.filter(i => ser[i][n - 1] != null).sort((a, b) => size(b) - size(a)).slice(0, 4) : [];
+    const m = { l: 46, r: lab.length ? Math.ceil(Math.max(...lab.map(i => textW(D.cols[i])))) + 24 : 16, t: 14, b: 30 }, pw = W - m.l - m.r;
+    const ymax = Math.max(1, ...vis.flatMap(i => ser[i].filter(v => v != null))), raw = ymax / 5, p10 = Math.pow(10, Math.floor(Math.log10(raw))), ld = raw / p10;
+    const ys = Math.max(1, p10 * (ld <= 1 ? 1 : ld <= 2 ? 2 : ld <= 2.5 ? 2.5 : ld <= 5 ? 5 : 10)), top = Math.ceil(ymax / ys) * ys;
+    const X = k => m.l + (n > 1 ? k / (n - 1) : 0.5) * pw, Y = v => H - m.b - v / top * (H - m.t - m.b);
+    let h = "";
+    for (let v = 0; v <= top + 1e-9; v += ys) h += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+    const cand = starts.map((_, k) => k).filter(k => st === 4 || n <= 5 || new Date(t0.getTime() + starts[k] * 900e3).getMinutes() === 0);
+    const every = Math.max(1, Math.ceil(44 * cand.length / pw));
+    cand.forEach((k, j) => { if (j % every === 0) h += `<text x="${X(k)}" y="${H - m.b + 16}" text-anchor="middle">${clock(starts[k])}</text>`; });
+    for (const i of vis) {
+      let run = [];                 // the line breaks where the counter was not in view
+      const flush = () => { if (run.length > 1) h += `<polyline points="${run.join(" ")}" fill="none" style="stroke:${color(i)}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`; run = []; };
+      ser[i].forEach((v, k) => { if (v == null) flush(); else run.push(`${X(k)},${Y(v)}`); }); flush();
+      if (n <= 16) ser[i].forEach((v, k) => { if (v != null) h += `<circle cx="${X(k)}" cy="${Y(v)}" r="4" style="fill:${color(i)};stroke:var(--panel)" stroke-width="2"/>`; });
+    }
+    if (lab.length) {             // labels keep their order and at least a line of space between them
+      const L = lab.map(i => ({ i, y0: Y(ser[i][n - 1]) })).sort((a, b) => a.y0 - b.y0);
+      L.forEach((o, k) => o.y = k ? Math.max(o.y0, L[k - 1].y + 14) : Math.max(o.y0, m.t + 4));
+      const over = L[L.length - 1].y - (H - m.b);
+      if (over > 0) { L[L.length - 1].y -= over; for (let k = L.length - 2; k >= 0; k--) L[k].y = Math.min(L[k].y, L[k + 1].y - 14); }
+      for (const o of L) h += `<line x1="${X(n - 1) + 7}" y1="${o.y0}" x2="${X(n - 1) + 13}" y2="${o.y}" style="stroke:${color(o.i)}" stroke-width="1.5" stroke-linecap="round"/>` +
+        `<text class="dl" x="${X(n - 1) + 17}" y="${o.y + 4}">${esc(D.cols[o.i])}</text>`;
+    }
+    svg.innerHTML = h + `<g id="cross"></g><rect x="${m.l - 10}" y="0" width="${pw + 20}" height="${H}" fill="transparent" pointer-events="all"/>`;
+    G = { starts, ser, vis, n, st, m, W, H, X, Y };
+  }
+  // one crosshair and one tooltip for all lines: the reader aims at a time, not at a line
+  const tip = $("tip");
+  function setHover(k, cx, cy) {
+    if (!G) return;
+    hover = k;
+    if (k == null) { $("cross").innerHTML = ""; tip.style.display = "none"; return; }
+    const x = G.X(k), q = G.starts[k], order = G.vis.slice().sort((a, b) => (G.ser[b][k] ?? -1) - (G.ser[a][k] ?? -1));
+    $("cross").innerHTML = `<line x1="${x}" x2="${x}" y1="${G.m.t}" y2="${G.H - G.m.b}" style="stroke:var(--ink2)" stroke-width="1"/>` +
+      G.vis.filter(i => G.ser[i][k] != null).map(i => `<circle cx="${x}" cy="${G.Y(G.ser[i][k])}" r="5" style="fill:${color(i)};stroke:var(--panel)" stroke-width="2"/>`).join("");
+    tip.innerHTML = `<div class="th">${clock(q)}–${clock(q + G.st)}</div>` + order.map(i => `<i style="background:${color(i)}"></i><b>${G.ser[i][k] == null ? "–" : fmt(G.ser[i][k])}</b><span>${esc(D.cols[i])}${G.ser[i][k] == null ? " (not in view)" : ""}</span>`).join("");
+    tip.style.display = "grid";
+    if (cx == null) { const r = $("chart").getBoundingClientRect(); cx = r.left + x; cy = r.top + G.m.t; }      // from the keyboard: beside the crosshair
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    tip.style.left = (cx + 14 + tw > innerWidth - 8 ? Math.max(8, cx - 14 - tw) : cx + 14) + "px";
+    tip.style.top = Math.max(8, Math.min(cy + 14, innerHeight - th - 8)) + "px";
+  }
+  { const svg = $("chart");
+    svg.addEventListener("pointermove", e => { if (!G) return; const x = e.clientX - svg.getBoundingClientRect().left;
+      if (x < G.m.l - 10 || x > G.W - G.m.r + 10) return setHover(null);
+      setHover(Math.max(0, Math.min(G.n - 1, G.n > 1 ? Math.round((x - G.m.l) / (G.W - G.m.l - G.m.r) * (G.n - 1)) : 0)), e.clientX, e.clientY); });
+    svg.addEventListener("pointerleave", () => setHover(null));
+    svg.addEventListener("blur", () => setHover(null));
+    svg.addEventListener("keydown", e => { if (!G) return;
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); const d = e.key === "ArrowRight" ? 1 : -1;
+        setHover(hover == null ? (d > 0 ? 0 : G.n - 1) : Math.max(0, Math.min(G.n - 1, hover + d))); }
+      else if (e.key === "Escape") setHover(null); }); }
+  function legend() {
+    $("legend").innerHTML = D.cols.map((name, i) => `<button type="button" data-i="${i}" aria-pressed="${!hidden.has(i)}">${key(i)}${esc(name)}</button>`).join("");
+    $("legend").querySelectorAll("button").forEach(b => b.onclick = () => { const i = +b.dataset.i; hidden.has(i) ? hidden.delete(i) : hidden.add(i); legend(); chart(); });
+  }
+
+  function table() {
+    const st = step(), tot = sum(D.rows, QA, QB);
+    let h = `<thead><tr><th>Interval start</th>${D.cols.map((name, i) => `<th>${key(i)}${esc(name)}</th>`).join("")}</tr></thead><tbody>`;
+    for (let q = QA; q < QB; q += st) { const b = Math.min(QB, q + st);
+      h += `<tr><td>${clock(q)}${b - q < st ? ` <span class="part">(${(b - q) * 15} min only)</span>` : ""}</td>${sum(D.rows, q, b).map((v, i) => blindIn(i, q, b) ? `<td class="dim" title="${NOSEE}">–</td>` : `<td>${fmt(v)}</td>`).join("")}</tr>`; }
+    h += `<tr class="total"><td>${sliceLabel()}</td>${tot.map((v, i) => blindIn(i, QA, QB) ? `<td title="without ${blindText(i, QA, QB)}">${fmt(v)}*</td>` : `<td>${fmt(v)}</td>`).join("")}</tr></tbody>`;
+    $("tblBlind").textContent = D.cols.some((_, i) => blindIn(i, QA, QB)) ? "– and *: " + NOSEE + " (or it depends on one that was not). Nothing is reported for those intervals, and a total marked * is without them." : "";
+    $("tbl").innerHTML = h;
+    $("tblTitle").textContent = (st === 4 ? "Hourly" : "15-minute") + " counts · " + sliceLabel();
+  }
+  function classTable() {
+    const pct = (v, t) => t ? (100 * v / t).toFixed(1) + "%" : "–", cell = (v, t, g) => `<td class="${g ? "g0" : ""}" title="${fmt(v)} vehicles">${pct(v, t)}</td>`;
+    const cls = D.classes.map(c => sum(D.by_class[c], QA, QB)), how = HOW.map(k => sum((D.by_how || {})[k], QA, QB)), heavy = D.classes.map((c, j) => c === "truck" || c === "bus" ? j : -1).filter(j => j >= 0);
+    let h = `<thead><tr><th></th><th></th><th class="grp" colspan="${D.classes.length + 1}">Class the detector assigned</th><th class="grp" colspan="${HOW.length}">How it was counted</th></tr>` +
+      `<tr><th>Counter</th><th>Vehicles</th>${D.classes.map((c, j) => `<th class="${j ? "" : "g0"}">${esc(cap(c))}</th>`).join("")}<th>Heavy</th>${HOW.map((k, j) => `<th class="${j ? "" : "g0"}">${cap(k)}</th>`).join("")}</tr></thead><tbody>`;
+    D.cols.forEach((name, i) => { const t = cls.reduce((s, c) => s + c[i], 0);
+      h += `<tr><td>${key(i)}${esc(name)}</td><td>${fmt(t)}</td>${cls.map((c, j) => cell(c[i], t, !j)).join("")}${cell(heavy.reduce((s, j) => s + cls[j][i], 0), t)}` +
+        (D.by_how ? how.map((w, j) => cell(w[i], t, !j)).join("") : `<td class="g0" colspan="${HOW.length}">re-run counter.py</td>`) + `</tr>`; });
+    $("cls").innerHTML = h + "</tbody>";
+    $("clsTitle").textContent = "Vehicle classes and how they were counted · " + sliceLabel();
+  }
+  // turning movements, if movements.py was run for this street; they may cover fewer hours than the counters
+  const MV = window.MOVEMENT_DATA && window.MOVEMENT_DATA.site === D.site ? window.MOVEMENT_DATA : null;
+  const REF = window.MOVEMENT_REFERENCE && window.MOVEMENT_REFERENCE.site === D.site ? window.MOVEMENT_REFERENCE : null;   // not published
+  function movements() {
+    if (!MV) { $("mvCard").style.display = "none"; return; }
+    const m0 = Math.round((new Date(MV.start).getTime() - t0.getTime()) / 900e3), mN = MV.rows.length, nc = MV.cols.length, st = step();
+    const a = Math.max(QA, m0), b = Math.min(QB, m0 + mN), off = (MV.cannot_see || []), dim = i => off.includes(MV.cols[i]) ? ' class="dim"' : "";
+    const msum = (m, a, b) => { const s = new Array(nc).fill(0); for (let q = a; q < b; q++) m[q - m0].forEach((v, i) => s[i] += v); return s; }, all = s => s.reduce((x, y) => x + y, 0);
+    $("mvCap").textContent = `Each vehicle is caught at an entry gate and at an exit gate, and the pair gives its movement. Worked out for ${clock(m0)}–${clock(m0 + mN)}` +
+      (off.length ? `; ${off.join(" and ")} cannot be seen from this camera.` : ".") + (REF && REF.source ? ` Reference count: ${REF.source}` : "");
+    if (a >= b) { $("mvTbl").innerHTML = `<tbody><tr><td>The time slice lies outside ${clock(m0)}–${clock(m0 + mN)}, the hours the movements were worked out for.</td></tr></tbody>`; $("mvHow").innerHTML = ""; $("mvSide").innerHTML = ""; return; }
+    let h = `<thead><tr><th>Interval start</th>${MV.cols.map((c, i) => `<th${dim(i)}>${esc(c)}</th>`).join("")}<th class="g0">All</th></tr></thead><tbody>`;
+    for (let q = a; q < b; q += st) { const e = Math.min(b, q + st), s = msum(MV.rows, q, e);
+      h += `<tr><td>${clock(q)}${e - q < st ? ` <span class="part">(${(e - q) * 15} min only)</span>` : ""}</td>${s.map((v, i) => `<td${dim(i)}>${fmt(v)}</td>`).join("")}<td class="g0">${fmt(all(s))}</td></tr>`; }
+    const tot = msum(MV.rows, a, b);
+    $("mvTbl").innerHTML = h + `<tr class="total"><td>${clock(a)}–${clock(b)}</td>${tot.map((v, i) => `<td${dim(i)}>${fmt(v)}</td>`).join("")}<td class="g0">${fmt(all(tot))}</td></tr></tbody>`;
+    // per movement: how it was settled in the slice, and the reference count where there is one
+    const how = MV.basis.map(k => msum(MV.by_basis[k], a, b));
+    let man = null, cnt = null, mspan = "";
+    if (REF) {
+      const use = REF.start.map((s, k) => { const [hh, mm] = s.split(":").map(Number); return [Math.round((new Date(t0).setHours(hh, mm, 0, 0) - t0.getTime()) / 900e3), k]; }).filter(([q]) => q >= a && q < b);
+      if (use.length) { man = MV.cols.map(c => { const j = REF.cols.indexOf(c); return j < 0 ? null : use.reduce((s, [, k]) => s + REF.rows[k][j], 0); });
+        cnt = MV.cols.map((_, i) => use.reduce((s, [q]) => s + MV.rows[q - m0][i], 0));
+        mspan = `${use.length} interval${use.length > 1 ? "s" : ""} from ${clock(use[0][0])} to ${clock(use[use.length - 1][0] + 1)}`; }
+    }
+    const pct = (v, t) => t ? Math.round(100 * v / t) + "%" : "–", sign = v => (v > 0 ? "+" : v < 0 ? "−" : "") + fmt(Math.abs(v));
+    h = `<thead><tr><th></th><th></th><th class="grp" colspan="${MV.basis.length}">Share of its vehicles settled this way</th>${man ? `<th class="grp" colspan="4">Reference count, ${mspan}</th>` : ""}</tr>` +
+      `<tr><th>Movement</th><th>Vehicles</th>${MV.basis.map((k, j) => `<th class="${j ? "" : "g0"}">${esc(cap(k))}</th>`).join("")}${man ? `<th class="g0">Reference</th><th>Counted here</th><th>Difference</th><th>%</th>` : ""}</tr></thead><tbody>`;
+    MV.cols.forEach((c, i) => { const d = dim(i);
+      h += `<tr><td${d}>${esc(c)}</td><td${d}>${fmt(tot[i])}</td>${how.map((w, j) => `<td class="${j ? "" : "g0 "}${d ? "dim" : ""}" title="${fmt(w[i])} vehicles">${pct(w[i], tot[i])}</td>`).join("")}` +
+        (man ? (man[i] == null ? `<td class="g0" colspan="4">not in the reference count</td>` : `<td class="g0${d ? " dim" : ""}">${fmt(man[i])}</td><td${d}>${fmt(cnt[i])}</td><td${d}>${sign(cnt[i] - man[i])}</td><td${d}>${man[i] ? sign(Math.round(100 * (cnt[i] - man[i]) / man[i])) + "%" : "–"}</td>`) : "") + `</tr>`; });
+    $("mvHow").innerHTML = h + "</tbody>";
+    $("mvHowTitle").textContent = "How each movement was settled" + (man ? ", and the reference count" : "") + ` · ${clock(a)}–${clock(b)}`;
+    // the virtual counters next to the gates, for the counters that say which movements they count
+    const side = MV.counters || [];
+    if (side.length) { let part = false;
+      h = `<thead><tr><th>Counter</th><th>Movements it counts</th><th class="g0">Counter</th><th>Entry and exit gates</th><th>Difference</th><th>%</th></tr></thead><tbody>`;
+      side.forEach(c => { const idx = c.movements.map(m => MV.cols.indexOf(m)).filter(i => i >= 0); let n = 0, g = 0, miss = 0;
+        for (let q = a; q < b; q++) { const v = c.rows[q - m0]; if (v == null) { miss++; continue; } n += v; idx.forEach(i => g += MV.rows[q - m0][i]); }
+        if (miss && miss < b - a) part = true;
+        h += `<tr><td>${esc(c.name)}</td><td>${esc(c.movements.join(" + "))}</td>` + (miss === b - a ? `<td class="g0 dim" colspan="4">its line was not in the picture then</td>` :
+          `<td class="g0">${fmt(n)}${miss ? "*" : ""}</td><td>${fmt(g)}${miss ? "*" : ""}</td><td>${sign(g - n)}</td><td>${n ? sign(Math.round(100 * (g - n) / n)) + "%" : "–"}</td>`) + `</tr>`; });
+      $("mvSide").innerHTML = h + "</tbody>";
+      $("mvSideTitle").textContent = `The counters and the gates side by side · ${clock(a)}–${clock(b)}`;
+      const odd = MV.disagree || [];
+      $("mvSideCap").textContent = (part ? "* Without the intervals in which the counter's line was not in the picture. " : "") + (odd.length ?
+        `Over ${clock(m0)}–${clock(m0 + mN)}, vehicles whose own track was also counted by a counter that is not meant to count their movement: ` + odd.map(r => `${fmt(r[2])} ${r[0]} by “${r[1]}”`).join(", ") + "." : "");
+    }
+  }
+  if (MV) {
+    if (!(MV.counters || []).length) $("mvSideWrap").style.display = "none";
+    if (MV.checked) $("mvChecked").textContent = `Before anything is paired, each track is checked against the way vehicles can travel: ${fmt(MV.checked.again)} crossings of a second entry gate by a vehicle already inside were not counted again, ` +
+      `${fmt(MV.checked.refused)} pairings were refused because the two tracks were in the picture at the same moment or the joined path runs a way that movement never does, and ${fmt(MV.checked.by_path)} approaches were settled by the path the vehicle took.`;
+    if (MV.picture) { $("mvPic").src = dir + MV.picture; $("mvPicLink").href = dir + MV.picture; } else $("mvPicWrap").style.display = "none";
+    if (MV.checks && MV.checks.length) {
+      $("mvClipSel").innerHTML = MV.checks.map(f => `<option value="${esc(f)}">${esc(f.slice(0, 2) + ":" + f.slice(2, 4) + ":" + f.slice(4, 6))}</option>`).join("");
+      $("mvClip").onerror = () => { $("mvClip").style.display = "none";   // check clips are too large to publish, so a copy of the page on the web has none
+        $("mvClipCap").textContent = "This clip is not here: check clips are large and are not published with the results. Running movements.py with --check and a clock time writes one."; };
+      ($("mvClipSel").onchange = () => { $("mvClip").style.display = ""; $("mvClipCap").textContent = ""; $("mvClip").src = dir + "movement_check/" + $("mvClipSel").value; })();
+    } else $("mvClipWrap").style.display = "none";
+  }
+  function render() { tiles(); chart(); table(); movements(); classTable(); paintSlicer();
+    $("chTitle").textContent = `Vehicles per ${step() === 4 ? "hour" : "15 minutes"} by counter`; }
+
+  $("sub").textContent = `${D.site} · ${D.clock_start.slice(0, 10)} · ${clock(0)}–${D.clock_end.slice(11, 16)} · ${N} counters`;
+  $("note").innerHTML = `<b>These are counts at fixed lines, not vehicles followed through the intersection.</b> Each counter is a short line drawn across the lanes of one movement, and a vehicle counts when it crosses in the counter's direction. ` +
+    `The counts are estimates: a vehicle hidden behind other traffic can be missed, and the table of how vehicles were counted shows how many were recovered from broken tracks. Check a minute against the video at the bottom of the page before relying on a number.` +
+    (D.note ? ` ${esc(D.note)}` : "") +
+    (D.blind ? ` <b>The camera turned during the day.</b> Not in the picture, and so not counted: ` + D.cols.map((name, i) => BL[i].length ? `${esc(name)} ${blindText(i, 0, NQ)}` : "").filter(Boolean).join("; ") + "." : "");
+  $("tblCap").innerHTML = `Vehicles counted in each interval. The same numbers as files: <a href="${dir}counter_hourly.csv">counter_hourly.csv</a>, <a href="${dir}counter_15min.csv">counter_15min.csv</a>, ` +
+    `and one row per counted vehicle in <a href="${dir}counter_events.csv">counter_events.csv</a>.`;
+  if (D.picture) { $("pic").src = dir + D.picture; $("picLink").href = dir + D.picture; } else $("picCard").style.display = "none";
+
+  if (D.checks && D.checks.length) {
+    $("chkMin").innerHTML = D.checks.map((c, i) => `<option value="${i}">${esc(c.t.slice(0, 5))}</option>`).join("");
+    $("chkCtr").innerHTML = D.cols.map((name, i) => `<option value="${i}">${esc(name)}</option>`).join("");
+    const gone = new Set();   // clips that would not load: they are too large to publish, so a copy of the page on the web has none
+    $("clip").onerror = () => { gone.add($("clip").getAttribute("src")); show(); };
+    const show = () => { const c = D.checks[+$("chkMin").value], name = D.cols[+$("chkCtr").value], strip = c.strips[name], cd = dir + "counter_check/";
+      const has = c.clip && !gone.has(cd + c.clip);
+      $("clip").style.display = has ? "" : "none"; if (has && $("clip").getAttribute("src") !== cd + c.clip) $("clip").src = cd + c.clip;
+      $("clipCap").textContent = has ? `Video from ${c.t}, all counters.` : c.clip ? `The clip for this minute is not here: check clips are large and are not published with the results. Running counter.py with --check ${c.t.slice(0, 5)} writes it. The strip on the right is published.`
+        : "No clip was written for this minute.";
+      $("strip").style.display = strip ? "" : "none"; if (strip) { $("strip").src = cd + strip; $("stripLink").href = cd + strip; $("strip").alt = `Check strip for ${name} from ${c.t}`; }
+      $("stripCap").textContent = strip ? `${name} from ${c.t}. Click the strip to open it full size.` : "No strip was written for this counter and minute."; };
+    $("chkMin").onchange = $("chkCtr").onchange = show; show();
+  } else $("chkCard").style.display = "none";
+
+  legend();
+  $("step").onchange = render;
+  addEventListener("resize", chart);
+  render();
+}
+</script>
+</body>
+</html>

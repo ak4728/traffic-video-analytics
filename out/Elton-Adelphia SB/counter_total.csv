@@ -1,0 +1,8 @@
+counter,car,truck,bus,motorcycle,bicycle,total,tracked,bridged,paired
+US 9 SB through,10080,1269,178,8,0,11535,11495,40,0
+US 9 SB to jughandle,1740,202,9,6,1,1958,1957,1,0
+US 9 NB through,10289,956,70,6,0,11321,10071,1092,158
+Elton-Adelphia EB through,4445,502,81,11,1,5040,4789,217,34
+Elton-Adelphia WB through,4550,410,122,0,0,5082,4869,180,33
+EB right turn onto US 9 SB,716,89,19,0,0,824,824,0,0
+WB left turn onto US 9 SB,1080,99,8,0,1,1188,1187,1,0

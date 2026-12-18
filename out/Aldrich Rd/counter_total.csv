@@ -1,0 +1,9 @@
+counter,car,truck,bus,motorcycle,bicycle,total,tracked,bridged,paired
+US 9 NB through,10766,816,115,4,1,11702,11634,48,20
+US 9 SB approach,15402,1695,227,4,0,17328,16321,910,97
+US 9 NB past the intersection,17414,1187,181,21,2,18805,18775,16,14
+Aldrich Rd EB approach,6411,239,82,0,0,6732,5803,832,97
+Aldrich Rd WB approach,3672,141,52,0,2,3867,3844,21,2
+Aldrich Rd leaving east,2620,91,52,0,0,2763,2664,88,11
+Aldrich Rd WB through,2277,83,36,1,0,2397,2279,113,5
+US 9 SB right turn into Aldrich Rd,842,65,9,0,0,916,813,103,0
