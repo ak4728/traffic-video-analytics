@@ -1,0 +1,9 @@
+counter,car,truck,bus,motorcycle,bicycle,total,tracked,bridged,paired
+US 9 NB through,5040,372,46,7,2,5467,5465,2,0
+US 9 NB right turn into Georgia Tavern Rd,664,37,6,0,0,707,698,9,0
+US 9 NB past the intersection,5582,439,55,8,2,6086,6082,4,0
+US 9 SB approach,4398,484,58,2,0,4942,4872,67,3
+Georgia Tavern Rd WB approach,1446,245,34,1,1,1727,1725,2,0
+Hulses Corner Rd EB approach,1284,64,24,0,0,1372,1233,134,5
+Georgia Tavern Rd leaving east,1251,96,15,0,0,1362,1358,4,0
+Hulses Corner Rd leaving west,586,104,12,0,0,702,693,9,0

@@ -64,7 +64,18 @@ Writes  out/<street>/movement_events.csv   one row per vehicle: movement, entry 
                 when nothing else is known). after_a_turn as for a counter (see counter.py), on any
                 gate. before_stop_line: true for a gate that vehicles also cross
                 on red and then wait behind: it is left out when the signal is worked out, and its lost
-                vehicles are not matched to exits by travel time (they fall to lost_goes_to)
+                vehicles are not matched to exits by travel time (they fall to lost_goes_to).
+                front_of_queue: true for a gate a car length or two ahead of the stop line, which the first
+                vehicles of a queue cross on red and the rest on green: it still counts towards the signal and
+                is matched by travel time, but one of its vehicles never seen leaving is taken to be a vehicle
+                seen leaving a little later with no entry (when the signal says its approach was moving), and
+                is not counted a second time.
+                turns_on_red: true for a gate that only right turns cross: they also go on red, so it is
+                left out when the signal is worked out. pair, max_gap_s as for a counter, on any gate.
+                skip_if_came_from / skip_if_goes_on_to {"other entry gate": seconds}: a vehicle whose track
+                also crossed the other entry gate within that many seconds before / after is left to that
+                gate (for a gate inside the intersection that tells which approach a vehicle came from,
+                when the gate at the edge of the picture serves two approaches)
   evidence      each either a gate (name, p1, p2, count_direction, ...) or {"zone": name, "seconds": n}, with
                 leg and optionally strong: a vehicle that passed it before the entry gate came from that leg
   exits         each: name, leg, p1, p2, count_direction, point, optionally min_length_px / max_length_px and
@@ -94,7 +105,7 @@ import pandas as pd
 
 import counter as C
 from analyze import INK
-from sitepaths import ROOT, pick, write_index
+from sitepaths import ROOT, pick, stretches, tracked, write_index
 
 SEEN, MATCHED, EXIT_GUESSED, ENTRY_GUESSED = "seen", "matched", "exit predicted", "entry from signal"
 BASIS = [SEEN, MATCHED, EXIT_GUESSED, ENTRY_GUESSED]
@@ -208,6 +219,17 @@ def analyse(cfg, d, veh, quiet=False):
         ev = gate_events(e, d, cfg)
         ent.append(ev.assign(gate=e["name"]))
     ent = pd.concat(ent, ignore_index=True).sort_values("time_s").reset_index(drop=True)
+    # a vehicle that two entry gates both see is left to one of them (a gate at the edge of the picture and one
+    # further in that tells its approach; a turn's gate that the outer through lane also clips)
+    left_to = np.zeros(len(ent), bool)
+    for e in mv["entries"]:
+        for rule, sign in (("skip_if_came_from", 1), ("skip_if_goes_on_to", -1)):
+            for other, seconds in e.get(rule, {}).items():
+                m = ent.reset_index()[(ent.gate == e["name"]).to_numpy()][["index", "chain", "time_s"]].merge(
+                    ent[ent.gate == other][["chain", "time_s"]], on="chain", suffixes=("", "_o"))
+                dt = sign * (m.time_s - m.time_s_o)
+                left_to[m["index"][(dt > 0) & (dt <= seconds)].unique()] = True
+    ent = ent[~left_to].reset_index(drop=True)
     legs_of = {e["name"]: list(e["legs"]) for e in mv["entries"]}
     default_of = {e["name"]: e.get("default", "") for e in mv["entries"]}
     ext = []
@@ -224,6 +246,8 @@ def analyse(cfg, d, veh, quiet=False):
     strong, weak = np.full(len(ent), "", object), np.full(len(ent), "", object)
     only = np.array([legs_of[g][0] if len(legs_of[g]) == 1 else "" for g in ent.gate], object)   # a gate of one approach
     waits = np.array([g in {e["name"] for e in mv["entries"] if e.get("before_stop_line")} for g in ent.gate], bool)
+    front = np.array([g in {e["name"] for e in mv["entries"] if e.get("front_of_queue")} for g in ent.gate], bool)
+    on_red = np.array([g in {e["name"] for e in mv["entries"] if e.get("turns_on_red")} for g in ent.gate], bool)
     for k, name in enumerate(ent.gate):
         weak[k] = default_of[name]
     for ev_spec in mv.get("evidence", []):
@@ -263,7 +287,7 @@ def analyse(cfg, d, veh, quiet=False):
     te = ent.time_s.to_numpy()
     known = np.where(only != "", only, np.where(strong != "", strong, np.where(implied != "", implied, weak)))
     wgt = np.where((only != "") | (strong != "") | (implied != ""), 2.0, 1.0)
-    use = (known != "") & ~waits                                      # a gate ahead of the stop line is crossed on red too
+    use = (known != "") & ~waits & ~on_red                            # a gate ahead of the stop line is crossed on red too
     ph = Phases(mv, te[use], known[use], wgt[use], d.time_s.max())
     phase_e = ph.at(te)
     origin = np.full(len(ent), "", object)
@@ -386,7 +410,7 @@ def analyse(cfg, d, veh, quiet=False):
     phase_x = ph.at(tx)
     waiting = {}                                                      # approach -> its vehicles seen at a gate ahead of the stop line and not since
     for n, r in enumerate(rows):
-        if r[4] == EXIT_GUESSED and waits[n]:
+        if r[4] == EXIT_GUESSED and (waits[n] or front[n]):
             waiting.setdefault(r[0], []).append(n)
     spoken = set()
     by_path = 0
@@ -466,10 +490,10 @@ def analyse(cfg, d, veh, quiet=False):
         for key, sp in sorted(span.items()):
             print(f"  {key[0]} -> {key[1]}: {sp[0] + 1:.1f}-{sp[1] - 2:.1f} s, usually {sp[2]:.1f} s")
         if check:
-            print(f"  path check: {int(again.sum()):,} crossings of a second entry gate by a vehicle already inside (not counted again), "
+            print(f"  path check: {int(again.sum() + left_to.sum()):,} crossings of a second entry gate by a vehicle already inside (not counted again), "
                   f"{refused['two places at once']:,} pairings refused because both tracks were in the picture at once, "
                   f"{refused['wrong way']:,} because the path does not fit the movement, {by_path:,} approaches settled by the path")
-    return v, {"ent": ent[~again].reset_index(drop=True), "ext": ext, "phases": ph, "limit": limit, "again": int(again.sum()),
+    return v, {"ent": ent[~again].reset_index(drop=True), "ext": ext, "phases": ph, "limit": limit, "again": int(again.sum() + left_to.sum()),
                "refused": refused, "by_path": by_path}
 
 
@@ -500,11 +524,15 @@ def tables(v, cfg, t_from, t_to):
     if hi - last < sliver:
         last -= quarter
     c = c[(c.clock >= first) & (c.clock < last + quarter)]
-    out = {}
+    grid = pd.date_range(first, last, freq="15min")
+    on = tracked(cfg, grid)                                 # with "hours" in the counters file only those were tracked
+    c = c[c.clock.dt.floor("15min").isin(grid[on])]
+    out = {"grid": grid, "on": on}                          # every 15 minutes from first to last, for the page; the tables have the tracked ones only
     for freq in ("15min", "h"):
         q = c.pivot_table(index=c.clock.dt.floor(freq), columns="movement", values="time_s", aggfunc="count", fill_value=0)
-        q = q.reindex(index=pd.date_range(first.floor(freq), last.floor(freq), freq=freq), columns=names, fill_value=0).rename_axis("interval_start")
-        out[freq] = q.astype(int)
+        full = pd.date_range(first.floor(freq), last.floor(freq), freq=freq)
+        q = q.reindex(index=full, columns=names, fill_value=0).rename_axis("interval_start")
+        out[freq] = q[full.isin(grid[on].floor(freq))].astype(int)
     return c, out, names
 
 
@@ -746,16 +774,20 @@ def main():
     if args.check:
         made = check_clips(site, cfg, c, d, extra, args.check, args.check_minutes)
         print(f"\n{len(made)} check clips -> {out / 'movement_check'}")
-    data = {"site": site.name, "start": tabs["15min"].index[0].isoformat(), "cols": names, "rows": tabs["15min"].to_numpy().tolist(),
+    grid = tabs["grid"]
+    data = {"site": site.name, "start": grid[0].isoformat(), "cols": names, "rows": tabs["15min"].reindex(grid, fill_value=0).to_numpy().tolist(),
             "basis": BASIS, "how": {n: [int(q) for q in how.loc[n, BASIS]] for n in names},
             "by_basis": {b: c[c.basis == b].pivot_table(index=c.clock[c.basis == b].dt.floor("15min"), columns="movement", values="time_s", aggfunc="count", fill_value=0)
-                         .reindex(index=tabs["15min"].index, columns=names, fill_value=0).astype(int).to_numpy().tolist() for b in BASIS},
+                         .reindex(index=grid, columns=names, fill_value=0).astype(int).to_numpy().tolist() for b in BASIS},
             "cannot_see": cfg["movements"].get("cannot_see", []), "legs": cfg["movements"].get("legs", {}),
-            "counters": [{"name": n, "movements": ms, "rows": [None if pd.isna(q) else int(q) for q in side[0][f"{n} | counter"]]} for n, ms in side[2].items()] if side else [],
+            "counters": [{"name": n, "movements": ms, "rows": [None if pd.isna(q) else int(q) for q in side[0][f"{n} | counter"].reindex(grid, fill_value=0)]}
+                         for n, ms in side[2].items()] if side else [],
             "disagree": [list(r) for r in side[1][:12]] if side else [],
             "checked": {"again": extra["again"], "refused": int(sum(extra["refused"].values())), "by_path": extra["by_path"]} if cfg["movements"].get("path_check", True) else None,
             "picture": "movements.png" if site.reference.exists() else None,
             "checks": sorted(p.name for p in (out / "movement_check").glob("*.mp4")) if (out / "movement_check").exists() else []}
+    if not tabs["on"].all():                                # only some hours were tracked: [first, one past last] 15-minute interval of each
+        data["tracked"] = stretches(tabs["on"])
     # somebody else's count is not ours to publish: it goes into a file of its own, which .gitignore keeps out of the repository
     ref_js = out / "movement_reference.js"
     if cmp_:

@@ -1,0 +1,117 @@
+{
+  "image": {
+    "w": 640,
+    "h": 480
+  },
+  "reference_image": "out/Georgia Tavern Rd/reference.jpg",
+  "mean_error_m": 1.15,
+  "note": "pairs are the source of truth: reference-view pixels (after the lens correction in \"lens\") are fitted to them.",
+  "how": "The control points were read off the satellite picture and the reference view, not clicked by hand: ends of the two crosswalks at the north-east corner, the end of the north median, a lane-line dash on the northbound side, the northbound stop line and the tip of the south median, and the far ends of the north crosswalk. The satellite picture resolves about 0.3 m, so each point is good to about 1 m near the camera and a few metres on the far side.",
+  "max_range_m": 90,
+  "lens": {
+    "center": [
+      320,
+      240
+    ],
+    "f": 300.0,
+    "k1": 0.3
+  },
+  "pairs": [
+    {
+      "px": [
+        86.4,
+        245
+      ],
+      "lat": 40.1672035,
+      "lon": -74.2367996
+    },
+    {
+      "px": [
+        89,
+        262
+      ],
+      "lat": 40.1672137,
+      "lon": -74.2368099
+    },
+    {
+      "px": [
+        104,
+        177.6
+      ],
+      "lat": 40.1670599,
+      "lon": -74.2366987
+    },
+    {
+      "px": [
+        82.4,
+        182.4
+      ],
+      "lat": 40.1670896,
+      "lon": -74.2366816
+    },
+    {
+      "px": [
+        36,
+        258
+      ],
+      "lat": 40.1672165,
+      "lon": -74.2367808
+    },
+    {
+      "px": [
+        462,
+        260.6
+      ],
+      "lat": 40.1671686,
+      "lon": -74.2369236
+    },
+    {
+      "px": [
+        546,
+        298
+      ],
+      "lat": 40.1671956,
+      "lon": -74.2369419
+    },
+    {
+      "px": [
+        243,
+        152
+      ],
+      "lat": 40.1668691,
+      "lon": -74.2368219
+    },
+    {
+      "px": [
+        161,
+        155.6
+      ],
+      "lat": 40.1668993,
+      "lon": -74.2366997
+    },
+    {
+      "px": [
+        226,
+        153
+      ],
+      "lat": 40.1668677,
+      "lon": -74.2367879
+    },
+    {
+      "px": [
+        443,
+        180
+      ],
+      "lat": 40.1670091,
+      "lon": -74.2370628
+    },
+    {
+      "px": [
+        430,
+        176
+      ],
+      "lat": 40.1669887,
+      "lon": -74.2370531
+    }
+  ]
+}

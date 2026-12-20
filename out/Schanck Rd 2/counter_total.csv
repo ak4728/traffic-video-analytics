@@ -1,0 +1,8 @@
+counter,car,truck,bus,motorcycle,bicycle,total,tracked,bridged,paired
+US 9 NB through at the stop line,4652,177,44,1,0,4874,4820,54,0
+US 9 NB right turn into South St,1849,55,10,0,0,1914,1880,34,0
+US 9 NB leaving the intersection,4955,277,47,3,0,5282,5267,13,2
+South St WB approach,2252,182,44,4,7,2489,2349,93,47
+Schanck Rd leaving west,913,57,22,2,1,995,993,2,0
+South St leaving east,3447,150,22,2,0,3621,3059,347,215
+US 9 SB through,4263,206,43,0,0,4512,4309,203,0

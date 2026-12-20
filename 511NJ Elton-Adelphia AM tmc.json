@@ -1,0 +1,4 @@
+{
+ "source": "gates",
+ "note": "A 511NJ traffic camera on the south-east corner, looking north-west across the intersection. The picture is small (768 x 432) and heavily compressed, so vehicles on the far side are often missed. These movements come from entry and exit gates (movements.py) placed where vehicles are actually tracked: northbound and westbound traffic at the near edge of the picture, southbound and eastbound traffic in the middle of the intersection. US 9 has no left turns at this signal. Southbound and northbound right turns cannot be counted from here. Westbound left and right turns leave on the far side and are undercounted (the ones not seen leaving are counted as through). One hour, 07:45-08:45."
+}

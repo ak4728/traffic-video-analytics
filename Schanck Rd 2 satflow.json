@@ -1,0 +1,187 @@
+{
+  "stopped_px_per_s": 2.0,
+  "approaches": [
+    {
+      "name": "South St WB (near side, just past the stop line)",
+      "note": "Measured a few metres past the stop line, where the bottom of each vehicle's box crosses. A signal pole stands between the queue and the line, so a vehicle is rarely followed from the queue to the line; queued vehicles are inferred from the discharge platoon. Only 07:00-09:00 and 16:00-18:00 were tracked.",
+      "point": "bottom",
+      "p1": [
+        240,
+        164
+      ],
+      "p2": [
+        240,
+        214
+      ],
+      "count_direction": "right",
+      "lanes": [
+        {
+          "name": "Left 1 (median side)",
+          "u": [
+            0.0,
+            0.16
+          ]
+        },
+        {
+          "name": "Left 2",
+          "u": [
+            0.16,
+            0.31
+          ]
+        },
+        {
+          "name": "Through 1",
+          "u": [
+            0.31,
+            0.49
+          ]
+        },
+        {
+          "name": "Through 2",
+          "u": [
+            0.49,
+            0.73
+          ]
+        },
+        {
+          "name": "Right (kerb side)",
+          "u": [
+            0.73,
+            1.0
+          ]
+        }
+      ],
+      "queue_method": "platoon"
+    },
+    {
+      "name": "US 9 NB (toward the camera, past the intersection)",
+      "note": "Measured as vehicles leave the intersection, where the bottom of each vehicle's box crosses, because the stop line is far from the camera; queued vehicles are inferred from the discharge platoon. South St westbound through traffic crosses the same spot in lane 1 on its own green and is marked as side-street traffic. Only 07:00-09:00 and 16:00-18:00 were tracked.",
+      "point": "bottom",
+      "p1": [
+        560,
+        190
+      ],
+      "p2": [
+        560,
+        350
+      ],
+      "count_direction": "right",
+      "lanes": [
+        {
+          "name": "Lane 1 (median)",
+          "u": [
+            0.0,
+            0.15
+          ]
+        },
+        {
+          "name": "Lane 2",
+          "u": [
+            0.15,
+            0.29
+          ]
+        },
+        {
+          "name": "Lane 3",
+          "u": [
+            0.29,
+            0.59
+          ]
+        },
+        {
+          "name": "Lane 4 (kerb side)",
+          "u": [
+            0.59,
+            1.0
+          ]
+        }
+      ],
+      "mainline_origin": {
+        "x": [
+          250,
+          2000
+        ],
+        "y": [
+          -500,
+          2000
+        ]
+      },
+      "queue_method": "platoon"
+    },
+    {
+      "name": "US 9 SB (entering the picture, past the stop line)",
+      "note": "Measured where vehicles come into the picture at the right edge, already past the stop line; the queue is out of view, so queued vehicles are inferred from the discharge platoon. Schanck Rd eastbound vehicles cross the same spot on their own green and are left out (taken from the vehicle paths). Boxes are still partly cut by the picture edge here, so the lanes do not separate cleanly: the edges between lanes 2 and 3 are approximate. Only 07:00-09:00 and 16:00-18:00 were tracked.",
+      "point": "bottom",
+      "p1": [
+        590,
+        165
+      ],
+      "p2": [
+        590,
+        210
+      ],
+      "count_direction": "left",
+      "origin": [
+        "N"
+      ],
+      "lanes": [
+        {
+          "name": "Lane 1 (median)",
+          "u": [
+            0.575,
+            1.0
+          ]
+        },
+        {
+          "name": "Lane 2",
+          "u": [
+            0.48,
+            0.575
+          ]
+        },
+        {
+          "name": "Lane 3 (kerb side)",
+          "u": [
+            0.0,
+            0.48
+          ]
+        }
+      ],
+      "queue_method": "platoon"
+    },
+    {
+      "name": "Schanck Rd EB through (past the intersection)",
+      "note": "Through traffic only, measured past the intersection where the two through lanes separate well, where the bottom of each vehicle's box crosses; the stop line and queue are at and beyond the right edge of the picture, so queued vehicles are inferred from the discharge platoon. The left and right turns have too few queued cycles to measure. Only 07:00-09:00 and 16:00-18:00 were tracked.",
+      "point": "bottom",
+      "p1": [
+        330,
+        150
+      ],
+      "p2": [
+        330,
+        185
+      ],
+      "count_direction": "left",
+      "origin": [
+        "W"
+      ],
+      "lanes": [
+        {
+          "name": "Through lane 1 (centre-line side)",
+          "u": [
+            0.425,
+            1.0
+          ]
+        },
+        {
+          "name": "Through lane 2 (kerb side)",
+          "u": [
+            0.0,
+            0.425
+          ]
+        }
+      ],
+      "queue_method": "platoon"
+    }
+  ]
+}

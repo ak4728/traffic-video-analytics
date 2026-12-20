@@ -1,0 +1,26 @@
+{
+  "start_clock": "2025-04-22 06:59:59",
+  "clock_check": {"video_s": 43225.1, "clock": "2025-04-22 19:00:00"},
+  "hours": ["07:00-09:00", "16:00-18:00"],
+  "northbound_bearing": 319,
+  "min_points": 8,
+  "min_travel_px": 40,
+  "lines": [
+    {
+      "name": "NB (near side, leaving the intersection)",
+      "p1": [380, 210],
+      "p2": [640, 219],
+      "count_direction": "down",
+      "point": "bottom",
+      "direction": "NB"
+    },
+    {
+      "name": "SB (far side, leaving the intersection)",
+      "p1": [480, 154],
+      "p2": [480, 170],
+      "count_direction": "left",
+      "point": "bottom",
+      "direction": "SB"
+    }
+  ]
+}

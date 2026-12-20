@@ -14,13 +14,18 @@
 //      lane). Headways of the remaining queued vehicles are saturation headways.
 //   5. Saturation headway h = total time / number of those headways, pooled over cycles with at
 //      least `minSat` usable headways. Saturation flow s = 3600 / h per lane.
+//
+// A crossing is a row [time_s, lateral position 0-1, lane, stopped earlier, from side street, class]; rows made from
+// the vehicle paths (satflow.py --source vehicles) carry two more: movement (index into the data's "movements") and
+// 1 if the vehicle was seen crossing, 0 if its path was filled in there. Settings: `lane` < 0 takes every lane (cycles
+// are still found lane by lane); `excludeSide` leaves out side-street traffic; `movement` >= 0 keeps one movement only.
 (function (root) {
   "use strict";
 
   function defaults(approach) {
     const pooled = approach.pooled, L = approach.n_lanes || 1;
     return { method: approach.queue_method || "platoon", redGap: pooled ? 12 : 15, skip: pooled ? 4 * L : 4,
-             cutoff: pooled ? 4 / L + 0.5 : 4.0, maxPos: pooled ? 10 * L : 10, minSat: pooled ? 4 * L : 4, nLanes: L, excludeSide: true, lane: -1 };
+             cutoff: pooled ? 4 / L + 0.5 : 4.0, maxPos: pooled ? 10 * L : 10, minSat: pooled ? 4 * L : 4, nLanes: L, excludeSide: true, lane: -1, movement: -1 };
   }
 
   // -> { cycles: [...], h, s, nHeadways, nCycles, byPos: [{pos, mean, n}], headways: [...], startupLost }
@@ -28,12 +33,12 @@
     const laneIds = approach.pooled ? [0] : approach.lanes.map((_, i) => i).filter(i => p.lane < 0 || p.lane === i);
     const cycles = [];
     for (const lane of laneIds) {
-      const ev = approach.events.filter(e => e[2] === lane && !(p.excludeSide && e[4]));
+      const ev = approach.events.filter(e => e[2] === lane && !(p.excludeSide && e[4]) && !(p.movement >= 0 && e[6] !== p.movement));
       let cur = null;
       for (let i = 0; i < ev.length; i++) {
         const gap = i ? ev[i][0] - ev[i - 1][0] : Infinity;
         if (gap >= p.redGap) { cur = { lane, t0: ev[i][0], gapBefore: gap, veh: [] }; cycles.push(cur); }
-        cur.veh.push({ t: ev[i][0], h: cur.veh.length ? gap : null, stopped: !!ev[i][3], cls: ev[i][5] });
+        cur.veh.push({ t: ev[i][0], h: cur.veh.length ? gap : null, stopped: !!ev[i][3], cls: ev[i][5], mov: ev[i][6], seen: ev[i][7] });
       }
     }
     let sumT = 0, nH = 0;
@@ -90,10 +95,10 @@
     for (const a0 of w.SATFLOW_DATA.approaches) {
       const a = { ...a0, events: a0.events.filter(e => e[0] >= from && e[0] < to) };
       console.log("\n" + a.name);
-      const lanes = a.pooled ? [-1] : a.lanes.map((_, i) => i);
+      const lanes = a.pooled ? [-1] : a.lanes.map((_, i) => i).concat(a.lanes.length > 1 ? [-1] : []);
       for (const lane of lanes) for (const method of ["stopped", "platoon"]) {
         const p = { ...defaults(a), lane, method }, r = analyse(a, p);
-        console.log(`  ${(a.pooled ? "all lanes" : a.lanes[lane]).padEnd(24)} ${method.padEnd(8)} ` + (r.h
+        console.log(`  ${(lane < 0 ? "all lanes" : a.lanes[lane]).padEnd(24)} ${method.padEnd(8)} ` + (r.h
           ? `s = ${Math.round(r.s)} veh/h/ln   h = ${r.hPerLane.toFixed(2)} s   (${r.nCycles} cycles, ${r.nHeadways} headways)`
           : "not enough queued cycles"));
       }

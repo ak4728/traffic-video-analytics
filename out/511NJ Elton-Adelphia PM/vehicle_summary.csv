@@ -1,0 +1,10 @@
+movement,gates,same_path,two_halves,continues,counted,complete_pct,filled_pct,usual_path
+SBR,0,0,0,0,0,,,
+SBT,447,0,0,0,447,35.3,26.5,vehicles followed from gate to gate
+WBR,97,0,0,0,97,50.5,36.0,vehicles followed from gate to gate
+WBT,203,0,0,0,203,39.9,30.6,vehicles followed from gate to gate
+WBL,45,0,0,0,45,86.7,10.5,vehicles followed from gate to gate
+NBT,798,3,0,0,795,51.9,30.3,vehicles followed from gate to gate
+EBR,15,0,0,0,15,0.0,17.8,vehicles seen leaving
+EBT,467,0,0,0,467,0.0,11.0,vehicles seen leaving
+EBL,399,1,0,1,397,44.3,43.9,vehicles followed from gate to gate

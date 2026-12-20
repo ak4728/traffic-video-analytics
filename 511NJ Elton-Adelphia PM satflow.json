@@ -1,0 +1,181 @@
+{
+ "stopped_px_per_s": 2.0,
+ "approaches": [
+  {
+   "name": "US 9 NB (entering the picture, past the stop line)",
+   "note": "The northbound stop line is below the bottom-left corner of the picture, so vehicles are measured as they come into view, a few car lengths past it; queued vehicles are inferred from the discharge platoon. The footage is low quality: a vehicle the detector misses makes the gap around it look longer, so these values lean low. One hour, 16:45-17:45, after dark.",
+   "point": "bottom",
+   "p1": [
+    110,
+    290
+   ],
+   "p2": [
+    400,
+    368
+   ],
+   "count_direction": "up",
+   "lanes": [
+    {
+     "name": "Lane 1 (median)",
+     "u": [
+      0.0,
+      0.24
+     ]
+    },
+    {
+     "name": "Lane 2",
+     "u": [
+      0.24,
+      0.46
+     ]
+    },
+    {
+     "name": "Lane 3",
+     "u": [
+      0.46,
+      0.74
+     ]
+    },
+    {
+     "name": "Lane 4 (kerb side)",
+     "u": [
+      0.74,
+      1.0
+     ]
+    }
+   ],
+   "queue_method": "platoon"
+  },
+  {
+   "name": "US 9 SB (mid-intersection)",
+   "note": "The southbound stop line is on the far side, where vehicles are too small to be detected, so they are measured in the middle of the intersection; queued vehicles are inferred from the discharge platoon. The footage is low quality: a vehicle the detector misses makes the gap around it look longer, so these values lean low. One hour, 16:45-17:45, after dark.",
+   "point": "bottom",
+   "p1": [
+    205,
+    172
+   ],
+   "p2": [
+    205,
+    220
+   ],
+   "count_direction": "left",
+   "lanes": [
+    {
+     "name": "Lane 1 (median)",
+     "u": [
+      0.48,
+      1.0
+     ]
+    },
+    {
+     "name": "Lane 2 (kerb side)",
+     "u": [
+      0.0,
+      0.48
+     ]
+    }
+   ],
+   "queue_method": "platoon"
+  },
+  {
+   "name": "Elton-Adelphia Rd WB (at the stop line)",
+   "note": "Measured where the bottom of each vehicle's box crosses, about at the stop line; the queue runs out of the picture to the right, so queued vehicles are inferred from the discharge platoon. The footage is low quality: a vehicle the detector misses makes the gap around it look longer, so these values lean low. One hour, 16:45-17:45, after dark.",
+   "point": "bottom",
+   "p1": [
+    650,
+    240
+   ],
+   "p2": [
+    650,
+    400
+   ],
+   "count_direction": "left",
+   "lanes": [
+    {
+     "name": "Lane 1 (left turn)",
+     "u": [
+      0.5,
+      1.0
+     ]
+    },
+    {
+     "name": "Lane 2 (through)",
+     "u": [
+      0.24,
+      0.5
+     ]
+    },
+    {
+     "name": "Lane 3 (kerb side)",
+     "u": [
+      0.0,
+      0.24
+     ]
+    }
+   ],
+   "queue_method": "platoon"
+  },
+  {
+   "name": "Elton-Adelphia Rd EB left turn (mid-intersection)",
+   "note": "The eastbound stop line is on the far side, so the two left-turn lanes are measured part-way through the turn; queued vehicles are inferred from the discharge platoon. The footage is low quality: a vehicle the detector misses makes the gap around it look longer, so these values lean low. One hour, 16:45-17:45, after dark.",
+   "point": "bottom",
+   "p1": [
+    330,
+    150
+   ],
+   "p2": [
+    330,
+    185
+   ],
+   "count_direction": "right",
+   "lanes": [
+    {
+     "name": "Lane 1 (inside of the turn)",
+     "u": [
+      0.0,
+      0.66
+     ]
+    },
+    {
+     "name": "Lane 2 (outside of the turn)",
+     "u": [
+      0.66,
+      1.0
+     ]
+    }
+   ],
+   "queue_method": "platoon"
+  },
+  {
+   "name": "Elton-Adelphia Rd EB through (mid-intersection)",
+   "note": "The eastbound stop line is on the far side, so through vehicles are measured in the middle of the intersection; queued vehicles are inferred from the discharge platoon. The footage is low quality: a vehicle the detector misses makes the gap around it look longer, so these values lean low. One hour, 16:45-17:45, after dark.",
+   "point": "bottom",
+   "p1": [
+    240,
+    262
+   ],
+   "p2": [
+    420,
+    262
+   ],
+   "count_direction": "down",
+   "lanes": [
+    {
+     "name": "Lane 1 (centre-line side)",
+     "u": [
+      0.5,
+      1.0
+     ]
+    },
+    {
+     "name": "Lane 2 (kerb side)",
+     "u": [
+      0.0,
+      0.5
+     ]
+    }
+   ],
+   "queue_method": "platoon"
+  }
+ ]
+}

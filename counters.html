@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Virtual counter counts</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="shell.js"></script>
 <script src="out/sites.js"></script>
 <script>
   window.SITE = new URLSearchParams(location.search).get("site") || (window.COUNTER_SITES || [])[0] || (window.SITES || [])[0] || "";
@@ -66,6 +67,7 @@
   #tbl th { white-space: normal; min-width: 86px; } #tbl th i.key { display: block; margin: 0 0 4px auto; } #tbl th:first-child { white-space: nowrap; }
   th.grp { text-align: center; color: var(--ink); border-left: 1px solid var(--rule); } td.g0, th.g0 { border-left: 1px solid var(--rule); }
   tbody tr:hover td { background: var(--grid); } tr.total td { font-weight: 600; } td .part { color: var(--ink2); font-weight: 400; }
+  tr.untracked td { text-align: center; color: var(--ink2); font-size: 12px; background: var(--grid); }
   td.dim, th.dim { color: var(--ink2); font-weight: 400; } h2.gap { margin-top: 18px; } #mvClip { display: block; width: 100%; max-width: 900px; border-radius: 4px; background: #111; margin-top: 8px; }
   .pic { display: block; width: 100%; max-width: 900px; border-radius: 4px; }
   .check { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px; align-items: start; margin-top: 10px; }
@@ -80,10 +82,10 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Virtual counter counts</h1>
+  <h1 data-standalone>Virtual counter counts</h1>
   <p class="sub" id="sub"></p>
   <div class="card controls">
-    <label>Street <select id="siteSel"></select></label>
+    <label data-standalone>Street <select id="siteSel"></select></label>
     <label>Interval <select id="step"><option value="4">Hourly</option><option value="1">15 minutes</option></select></label>
     <div class="slicer"><div class="lab"><span>Time slice</span><b id="sliceLab"></b><button id="sliceReset" type="button">Whole count</button></div>
       <div class="rng"><div class="bar"></div><div class="fill" id="sliceFill"></div>
@@ -162,22 +164,30 @@ else {
   const BL = D.cols.map(name => (D.blind || {})[name] || []), blindIn = (i, a, b) => BL[i].some(([s, e]) => s < b && e > a);
   const blindText = (i, a, b) => BL[i].filter(([s, e]) => s < b && e > a).map(([s, e]) => `${clock(Math.max(s, a))}–${Math.min(e, b) >= NQ ? D.clock_end.slice(11, 16) : clock(Math.min(e, b))}`).join(", ");
   const NOSEE = "the camera had turned and this counter's line was not in the picture";
+  // the hours that were tracked, each as [first 15-minute interval, one past the last]. The rest of the video was never looked at,
+  // so it is left out of every table and chart instead of being shown as a count of zero.
+  const TR = D.tracked && D.tracked.length ? D.tracked : [[0, NQ]], PART = TR.length > 1 || TR[0][0] > 0 || TR[0][1] < NQ;
+  const onIn = (T, a, b) => T.reduce((s, [x, y]) => s + Math.max(0, Math.min(b, y) - Math.max(a, x)), 0);          // tracked 15-minute intervals in [a, b)
+  const spanOf = (T, a, b) => T.map(([x, y]) => [Math.max(x, a), Math.min(y, b)]).filter(([x, y]) => y > x).map(([x, y]) => `${clock(x)}–${clock(y)}`).join(" and ") || `${clock(a)}–${clock(b)}`;
+  const nOn = (a, b) => onIn(TR, a, b), allOn = (a, b) => nOn(a, b) === b - a;
+  const gapRow = (a, b, cols) => `<tr class="untracked"><td colspan="${cols}">${clock(a)}–${clock(b)} was not tracked</td></tr>`;
   // the time slice [QA, QB) in 15-minute steps; everything on the page is computed inside it
   let QA = 0, QB = NQ, G = null, hover = null;
   const hidden = new Set();
-  const sliceLabel = () => QA === 0 && QB === NQ ? "Whole count" : `${clock(QA)}–${clock(QB)}`;
+  const sliceLabel = () => QA === 0 && QB === NQ && !PART ? "Whole count" : spanOf(TR, QA, QB);
+  if (PART) $("sliceReset").textContent = "All tracked hours";
 
   // slicer: two handles on one track, in 15-minute steps
   for (const id of ["from", "to"]) { $(id).min = 0; $(id).max = NQ; }
   { let h = ""; for (let q = 0; q <= NQ; q += 4) if (new Date(t0.getTime() + q * 900e3).getMinutes() === 0 || q === 0) h += `<span style="left:${100 * q / NQ}%">${clock(q)}</span>`; $("sliceTicks").innerHTML = h; }
   function paintSlicer() { $("sliceFill").style.left = 100 * QA / NQ + "%"; $("sliceFill").style.width = 100 * (QB - QA) / NQ + "%";
-    $("sliceLab").textContent = `${clock(QA)} – ${clock(QB)}  (${((QB - QA) / 4).toFixed(2).replace(/\.?0+$/, "")} h)`; }
+    $("sliceLab").textContent = `${clock(QA)} – ${clock(QB)}  (${(nOn(QA, QB) / 4).toFixed(2).replace(/\.?0+$/, "")} h${PART ? " tracked" : ""})`; }
   $("from").oninput = $("to").oninput = e => {
     let a = +$("from").value, b = +$("to").value;
     if (e.target.id === "from") a = Math.min(a, b - 1); else b = Math.max(b, a + 1);      // handles cannot cross
-    QA = a; QB = b; $("from").value = a; $("to").value = b; render();
+    QA = a; QB = b; $("from").value = a; $("to").value = b; render(); shareSlice();
   };
-  $("sliceReset").onclick = () => { QA = 0; QB = NQ; $("from").value = 0; $("to").value = NQ; render(); };
+  $("sliceReset").onclick = () => { QA = 0; QB = NQ; $("from").value = 0; $("to").value = NQ; render(); shareSlice(); };
   {   // optional slice and interval in the address: ?from=16:00&to=18:00&interval=15
     const qs = new URLSearchParams(location.search), toQ = v => { const m = /^(\d{1,2}):(\d{2})$/.exec(v || ""); if (!m) return null;
       return Math.round((new Date(t0).setHours(+m[1], +m[2], 0, 0) - t0.getTime()) / 900e3); };
@@ -187,12 +197,18 @@ else {
     if (b != null && b > QA && b <= NQ) QB = b;
     $("from").value = QA; $("to").value = QB;
   }
+  // the slice is one for all the tabs of index.html: shell.js carries it between them as clock seconds of the day
+  const day0 = t0.getHours() * 3600 + t0.getMinutes() * 60 + t0.getSeconds(), SH = window.Shell;
+  const shareSlice = () => { if (SH) QA === 0 && QB === NQ ? SH.setSlice(null) : SH.setSlice(day0 + QA * 900, day0 + QB * 900); };
+  const takeSlice = s => { const a = s ? Math.round((s.from - day0) / 900) : 0, b = s ? Math.round((s.to - day0) / 900) : NQ, out = b <= 0 || a >= NQ;      // a slice that misses this count altogether leaves it whole
+    QA = out ? 0 : Math.max(0, Math.min(NQ - 1, a)); QB = out ? NQ : Math.max(QA + 1, Math.min(NQ, b)); $("from").value = QA; $("to").value = QB; };
+  if (SH) { if (SH.getSlice()) takeSlice(SH.getSlice()); SH.onSlice(s => { takeSlice(s); render(); }); }
 
   function tiles() {
     const tot = sum(D.rows, QA, QB);
     $("tiles").innerHTML = D.cols.map((name, i) => {
       let pk = -1, pv = -1;       // the counter's own busiest 60 minutes in the slice
-      for (let q = QA; q + 4 <= QB; q++) { if (blindIn(i, q, q + 4)) continue; const v = D.rows[q][i] + D.rows[q + 1][i] + D.rows[q + 2][i] + D.rows[q + 3][i]; if (v > pv) { pv = v; pk = q; } }
+      for (let q = QA; q + 4 <= QB; q++) { if (!allOn(q, q + 4) || blindIn(i, q, q + 4)) continue; const v = D.rows[q][i] + D.rows[q + 1][i] + D.rows[q + 2][i] + D.rows[q + 3][i]; if (v > pv) { pv = v; pk = q; } }
       return `<div class="card tile"><div class="k">${key(i)}${esc(name)}</div><div class="v">${fmt(tot[i])}</div>` +
         `<div class="d">${pk >= 0 ? `peak hour ${clock(pk)}–${clock(pk + 4)}: ${fmt(pv)}` : QB - QA < 4 ? "slice is shorter than one hour" : "no full hour in view"}</div>` +
         (blindIn(i, QA, QB) ? `<div class="d">not in view ${blindText(i, QA, QB)}: not counted then</div>` : "") + `</div>`; }).join("");
@@ -204,9 +220,10 @@ else {
     const svg = $("chart"), W = svg.clientWidth || 900, H = 340, st = step();
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     G = null; hover = null; $("tip").style.display = "none";
-    const starts = []; for (let q = QA; q + st <= QB; q += st) starts.push(q);          // full intervals only
+    const starts = []; for (let q = QA; q + st <= QB; q += st) if (allOn(q, q + st)) starts.push(q);          // full intervals only, and only tracked ones
+    const jump = k => k > 0 && starts[k] !== starts[k - 1] + st;                          // hours that were not tracked lie between k - 1 and k
     const vis = D.cols.map((_, i) => i).filter(i => !hidden.has(i)), n = starts.length;
-    if (!n || !vis.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">${n ? "Every counter is hidden. Click a name above to show it." : "The slice is shorter than one hour. Set the interval to 15 minutes to see it."}</text>`; return; }
+    if (!n || !vis.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">${n ? "Every counter is hidden. Click a name above to show it." : !nOn(QA, QB) ? "Nothing in this slice was tracked." : "The slice is shorter than one hour. Set the interval to 15 minutes to see it."}</text>`; return; }
     const ser = D.cols.map((_, i) => starts.map(q => { if (blindIn(i, q, q + st)) return null; let s = 0; for (let k = q; k < q + st; k++) s += D.rows[k][i]; return s; }));
     // name the four biggest lines at their right-hand ends; the legend names them all
     const size = i => ser[i].reduce((s, v) => s + (v || 0), 0), lab = W >= 760 ? vis.filter(i => ser[i][n - 1] != null).sort((a, b) => size(b) - size(a)).slice(0, 4) : [];
@@ -219,10 +236,13 @@ else {
     const cand = starts.map((_, k) => k).filter(k => st === 4 || n <= 5 || new Date(t0.getTime() + starts[k] * 900e3).getMinutes() === 0);
     const every = Math.max(1, Math.ceil(44 * cand.length / pw));
     cand.forEach((k, j) => { if (j % every === 0) h += `<text x="${X(k)}" y="${H - m.b + 16}" text-anchor="middle">${clock(starts[k])}</text>`; });
+    starts.forEach((q, k) => { if (!jump(k)) return; const x = (X(k - 1) + X(k)) / 2;
+      h += `<line x1="${x}" x2="${x}" y1="${m.t}" y2="${H - m.b}" style="stroke:var(--ink2)" stroke-width="1" stroke-dasharray="3 4"/>` +
+        `<text x="${x}" y="${m.t + 9}" text-anchor="middle">${clock(starts[k - 1] + st)}–${clock(q)} not tracked</text>`; });
     for (const i of vis) {
       let run = [];                 // the line breaks where the counter was not in view
       const flush = () => { if (run.length > 1) h += `<polyline points="${run.join(" ")}" fill="none" style="stroke:${color(i)}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`; run = []; };
-      ser[i].forEach((v, k) => { if (v == null) flush(); else run.push(`${X(k)},${Y(v)}`); }); flush();
+      ser[i].forEach((v, k) => { if (jump(k)) flush(); if (v == null) flush(); else run.push(`${X(k)},${Y(v)}`); }); flush();
       if (n <= 16) ser[i].forEach((v, k) => { if (v != null) h += `<circle cx="${X(k)}" cy="${Y(v)}" r="4" style="fill:${color(i)};stroke:var(--panel)" stroke-width="2"/>`; });
     }
     if (lab.length) {             // labels keep their order and at least a line of space between them
@@ -270,8 +290,13 @@ else {
   function table() {
     const st = step(), tot = sum(D.rows, QA, QB);
     let h = `<thead><tr><th>Interval start</th>${D.cols.map((name, i) => `<th>${key(i)}${esc(name)}</th>`).join("")}</tr></thead><tbody>`;
-    for (let q = QA; q < QB; q += st) { const b = Math.min(QB, q + st);
-      h += `<tr><td>${clock(q)}${b - q < st ? ` <span class="part">(${(b - q) * 15} min only)</span>` : ""}</td>${sum(D.rows, q, b).map((v, i) => blindIn(i, q, b) ? `<td class="dim" title="${NOSEE}">–</td>` : `<td>${fmt(v)}</td>`).join("")}</tr>`; }
+    let skipped = null, shown = false;
+    for (let q = QA; q < QB; q += st) { const b = Math.min(QB, q + st), on = nOn(q, b);
+      if (!on) { if (skipped == null) skipped = q; continue; }
+      if (skipped != null && shown) h += gapRow(skipped, q, N + 1);
+      skipped = null; shown = true;
+      h += `<tr><td>${clock(q)}${on < st ? ` <span class="part">(${on * 15} min only)</span>` : ""}</td>${sum(D.rows, q, b).map((v, i) => blindIn(i, q, b) ? `<td class="dim" title="${NOSEE}">–</td>` : `<td>${fmt(v)}</td>`).join("")}</tr>`; }
+    if (!shown) h += `<tr class="untracked"><td colspan="${N + 1}">Nothing in this slice was tracked</td></tr>`;
     h += `<tr class="total"><td>${sliceLabel()}</td>${tot.map((v, i) => blindIn(i, QA, QB) ? `<td title="without ${blindText(i, QA, QB)}">${fmt(v)}*</td>` : `<td>${fmt(v)}</td>`).join("")}</tr></tbody>`;
     $("tblBlind").textContent = D.cols.some((_, i) => blindIn(i, QA, QB)) ? "– and *: " + NOSEE + " (or it depends on one that was not). Nothing is reported for those intervals, and a total marked * is without them." : "";
     $("tbl").innerHTML = h;
@@ -294,16 +319,21 @@ else {
   function movements() {
     if (!MV) { $("mvCard").style.display = "none"; return; }
     const m0 = Math.round((new Date(MV.start).getTime() - t0.getTime()) / 900e3), mN = MV.rows.length, nc = MV.cols.length, st = step();
+    const MT = MV.tracked && MV.tracked.length ? MV.tracked.map(([x, y]) => [x + m0, y + m0]) : [[m0, m0 + mN]], mSpan = (a, b) => spanOf(MT, a, b);      // the hours the movements cover
     const a = Math.max(QA, m0), b = Math.min(QB, m0 + mN), off = (MV.cannot_see || []), dim = i => off.includes(MV.cols[i]) ? ' class="dim"' : "";
     const msum = (m, a, b) => { const s = new Array(nc).fill(0); for (let q = a; q < b; q++) m[q - m0].forEach((v, i) => s[i] += v); return s; }, all = s => s.reduce((x, y) => x + y, 0);
-    $("mvCap").textContent = `Each vehicle is caught at an entry gate and at an exit gate, and the pair gives its movement. Worked out for ${clock(m0)}–${clock(m0 + mN)}` +
+    $("mvCap").textContent = `Each vehicle is caught at an entry gate and at an exit gate, and the pair gives its movement. Worked out for ${mSpan(m0, m0 + mN)}` +
       (off.length ? `; ${off.join(" and ")} cannot be seen from this camera.` : ".") + (REF && REF.source ? ` Reference count: ${REF.source}` : "");
-    if (a >= b) { $("mvTbl").innerHTML = `<tbody><tr><td>The time slice lies outside ${clock(m0)}–${clock(m0 + mN)}, the hours the movements were worked out for.</td></tr></tbody>`; $("mvHow").innerHTML = ""; $("mvSide").innerHTML = ""; return; }
+    if (a >= b || !onIn(MT, a, b)) { $("mvTbl").innerHTML = `<tbody><tr><td>The time slice lies outside ${mSpan(m0, m0 + mN)}, the hours the movements were worked out for.</td></tr></tbody>`; $("mvHow").innerHTML = ""; $("mvSide").innerHTML = ""; return; }
     let h = `<thead><tr><th>Interval start</th>${MV.cols.map((c, i) => `<th${dim(i)}>${esc(c)}</th>`).join("")}<th class="g0">All</th></tr></thead><tbody>`;
-    for (let q = a; q < b; q += st) { const e = Math.min(b, q + st), s = msum(MV.rows, q, e);
-      h += `<tr><td>${clock(q)}${e - q < st ? ` <span class="part">(${(e - q) * 15} min only)</span>` : ""}</td>${s.map((v, i) => `<td${dim(i)}>${fmt(v)}</td>`).join("")}<td class="g0">${fmt(all(s))}</td></tr>`; }
+    let skipped = null, shown = false;
+    for (let q = a; q < b; q += st) { const e = Math.min(b, q + st), s = msum(MV.rows, q, e), on = onIn(MT, q, e);
+      if (!on) { if (skipped == null) skipped = q; continue; }
+      if (skipped != null && shown) h += gapRow(skipped, q, nc + 2);
+      skipped = null; shown = true;
+      h += `<tr><td>${clock(q)}${on < st ? ` <span class="part">(${on * 15} min only)</span>` : ""}</td>${s.map((v, i) => `<td${dim(i)}>${fmt(v)}</td>`).join("")}<td class="g0">${fmt(all(s))}</td></tr>`; }
     const tot = msum(MV.rows, a, b);
-    $("mvTbl").innerHTML = h + `<tr class="total"><td>${clock(a)}–${clock(b)}</td>${tot.map((v, i) => `<td${dim(i)}>${fmt(v)}</td>`).join("")}<td class="g0">${fmt(all(tot))}</td></tr></tbody>`;
+    $("mvTbl").innerHTML = h + `<tr class="total"><td>${mSpan(a, b)}</td>${tot.map((v, i) => `<td${dim(i)}>${fmt(v)}</td>`).join("")}<td class="g0">${fmt(all(tot))}</td></tr></tbody>`;
     // per movement: how it was settled in the slice, and the reference count where there is one
     const how = MV.basis.map(k => msum(MV.by_basis[k], a, b));
     let man = null, cnt = null, mspan = "";
@@ -320,7 +350,7 @@ else {
       h += `<tr><td${d}>${esc(c)}</td><td${d}>${fmt(tot[i])}</td>${how.map((w, j) => `<td class="${j ? "" : "g0 "}${d ? "dim" : ""}" title="${fmt(w[i])} vehicles">${pct(w[i], tot[i])}</td>`).join("")}` +
         (man ? (man[i] == null ? `<td class="g0" colspan="4">not in the reference count</td>` : `<td class="g0${d ? " dim" : ""}">${fmt(man[i])}</td><td${d}>${fmt(cnt[i])}</td><td${d}>${sign(cnt[i] - man[i])}</td><td${d}>${man[i] ? sign(Math.round(100 * (cnt[i] - man[i]) / man[i])) + "%" : "–"}</td>`) : "") + `</tr>`; });
     $("mvHow").innerHTML = h + "</tbody>";
-    $("mvHowTitle").textContent = "How each movement was settled" + (man ? ", and the reference count" : "") + ` · ${clock(a)}–${clock(b)}`;
+    $("mvHowTitle").textContent = "How each movement was settled" + (man ? ", and the reference count" : "") + ` · ${mSpan(a, b)}`;
     // the virtual counters next to the gates, for the counters that say which movements they count
     const side = MV.counters || [];
     if (side.length) { let part = false;
@@ -331,10 +361,10 @@ else {
         h += `<tr><td>${esc(c.name)}</td><td>${esc(c.movements.join(" + "))}</td>` + (miss === b - a ? `<td class="g0 dim" colspan="4">its line was not in the picture then</td>` :
           `<td class="g0">${fmt(n)}${miss ? "*" : ""}</td><td>${fmt(g)}${miss ? "*" : ""}</td><td>${sign(g - n)}</td><td>${n ? sign(Math.round(100 * (g - n) / n)) + "%" : "–"}</td>`) + `</tr>`; });
       $("mvSide").innerHTML = h + "</tbody>";
-      $("mvSideTitle").textContent = `The counters and the gates side by side · ${clock(a)}–${clock(b)}`;
+      $("mvSideTitle").textContent = `The counters and the gates side by side · ${mSpan(a, b)}`;
       const odd = MV.disagree || [];
       $("mvSideCap").textContent = (part ? "* Without the intervals in which the counter's line was not in the picture. " : "") + (odd.length ?
-        `Over ${clock(m0)}–${clock(m0 + mN)}, vehicles whose own track was also counted by a counter that is not meant to count their movement: ` + odd.map(r => `${fmt(r[2])} ${r[0]} by “${r[1]}”`).join(", ") + "." : "");
+        `Over ${mSpan(m0, m0 + mN)}, vehicles whose own track was also counted by a counter that is not meant to count their movement: ` + odd.map(r => `${fmt(r[2])} ${r[0]} by “${r[1]}”`).join(", ") + "." : "");
     }
   }
   if (MV) {
@@ -352,9 +382,10 @@ else {
   function render() { tiles(); chart(); table(); movements(); classTable(); paintSlicer();
     $("chTitle").textContent = `Vehicles per ${step() === 4 ? "hour" : "15 minutes"} by counter`; }
 
-  $("sub").textContent = `${D.site} · ${D.clock_start.slice(0, 10)} · ${clock(0)}–${D.clock_end.slice(11, 16)} · ${N} counters`;
+  $("sub").textContent = `${D.site} · ${D.clock_start.slice(0, 10)} · ${PART ? spanOf(TR, 0, NQ) + " tracked" : `${clock(0)}–${D.clock_end.slice(11, 16)}`} · ${N} counters`;
   $("note").innerHTML = `<b>These are counts at fixed lines, not vehicles followed through the intersection.</b> Each counter is a short line drawn across the lanes of one movement, and a vehicle counts when it crosses in the counter's direction. ` +
     `The counts are estimates: a vehicle hidden behind other traffic can be missed, and the table of how vehicles were counted shows how many were recovered from broken tracks. Check a minute against the video at the bottom of the page before relying on a number.` +
+    (PART ? ` <b>Only ${spanOf(TR, 0, NQ)} of this video were tracked.</b> The rest of the day is left out of every table and chart; it is not a count of zero.` : "") +
     (D.note ? ` ${esc(D.note)}` : "") +
     (D.blind ? ` <b>The camera turned during the day.</b> Not in the picture, and so not counted: ` + D.cols.map((name, i) => BL[i].length ? `${esc(name)} ${blindText(i, 0, NQ)}` : "").filter(Boolean).join("; ") + "." : "");
   $("tblCap").innerHTML = `Vehicles counted in each interval. The same numbers as files: <a href="${dir}counter_hourly.csv">counter_hourly.csv</a>, <a href="${dir}counter_15min.csv">counter_15min.csv</a>, ` +

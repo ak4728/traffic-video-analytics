@@ -1,0 +1,203 @@
+{
+  "image": {
+    "w": 640,
+    "h": 480
+  },
+  "reference_image": "out/Schanck Rd 2/reference.jpg",
+  "mean_error_m": 0.0,
+  "note": "pairs are the source of truth: reference-view pixels (after the lens correction in \"lens\") are fitted to them.",
+  "how": "These control points were not clicked by hand. The camera's position, height, direction, focal length and lens bend were fitted so that the lanes the vehicles drive in the picture fall on the lanes of the satellite picture: the US 9 northbound lanes from their stop line to past the camera, the South St approach lanes, the westbound and eastbound through paths between South St and the Schanck Rd connector, and the US 9 southbound lanes on the far side. The points are points of that fit, so their own error is 0; against the lanes the fit is within about 1 to 2 m near the camera and 2 to 4 m on the far side and at the far ends.",
+  "max_range_m": 60,
+  "lens": {
+    "center": [
+      320,
+      240
+    ],
+    "f": 257.6,
+    "k1": 0.1223
+  },
+  "camera": {
+    "lat": 40.240309,
+    "lon": -74.276049,
+    "height_m": 3.4,
+    "looking_deg_from_north": 141.5
+  },
+  "pairs": [
+    {
+      "px": [
+        380.0,
+        154.3
+      ],
+      "lat": 40.2398631,
+      "lon": -74.2757542
+    },
+    {
+      "px": [
+        480.0,
+        181.0
+      ],
+      "lat": 40.2400376,
+      "lon": -74.2760083
+    },
+    {
+      "px": [
+        580.0,
+        212.8
+      ],
+      "lat": 40.2401075,
+      "lon": -74.2760969
+    },
+    {
+      "px": [
+        430.0,
+        176.0
+      ],
+      "lat": 40.2400632,
+      "lon": -74.2759567
+    },
+    {
+      "px": [
+        540.0,
+        215.8
+      ],
+      "lat": 40.2401449,
+      "lon": -74.2760675
+    },
+    {
+      "px": [
+        400.0,
+        177.2
+      ],
+      "lat": 40.2401023,
+      "lon": -74.2759398
+    },
+    {
+      "px": [
+        520.0,
+        230.0
+      ],
+      "lat": 40.2401849,
+      "lon": -74.2760565
+    },
+    {
+      "px": [
+        130.0,
+        175.5
+      ],
+      "lat": 40.2402613,
+      "lon": -74.2757764
+    },
+    {
+      "px": [
+        130.0,
+        194.7
+      ],
+      "lat": 40.2402774,
+      "lon": -74.275859
+    },
+    {
+      "px": [
+        300.0,
+        184.0
+      ],
+      "lat": 40.2401941,
+      "lon": -74.275906
+    },
+    {
+      "px": [
+        450.0,
+        202.3
+      ],
+      "lat": 40.2401609,
+      "lon": -74.2760112
+    },
+    {
+      "px": [
+        580.0,
+        200.5
+      ],
+      "lat": 40.2400467,
+      "lon": -74.2761073
+    },
+    {
+      "px": [
+        420.0,
+        171.0
+      ],
+      "lat": 40.2400356,
+      "lon": -74.2759317
+    },
+    {
+      "px": [
+        330.0,
+        222.2
+      ],
+      "lat": 40.2402375,
+      "lon": -74.2759804
+    },
+    {
+      "px": [
+        500.0,
+        267.4
+      ],
+      "lat": 40.2402316,
+      "lon": -74.2760519
+    },
+    {
+      "px": [
+        600.0,
+        193.5
+      ],
+      "lat": 40.2399565,
+      "lon": -74.2761453
+    },
+    {
+      "px": [
+        600.0,
+        183.2
+      ],
+      "lat": 40.2397891,
+      "lon": -74.2761847
+    },
+    {
+      "px": [
+        500.0,
+        167.7
+      ],
+      "lat": 40.2397961,
+      "lon": -74.276005
+    },
+    {
+      "px": [
+        420.0,
+        150.8
+      ],
+      "lat": 40.2395017,
+      "lon": -74.275688
+    },
+    {
+      "px": [
+        230.0,
+        158.7
+      ],
+      "lat": 40.2401494,
+      "lon": -74.2757099
+    },
+    {
+      "px": [
+        380.0,
+        169.4
+      ],
+      "lat": 40.2400731,
+      "lon": -74.2758958
+    },
+    {
+      "px": [
+        245.0,
+        153.8
+      ],
+      "lat": 40.2400989,
+      "lon": -74.2756522
+    }
+  ]
+}

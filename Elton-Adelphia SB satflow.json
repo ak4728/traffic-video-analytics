@@ -1,0 +1,142 @@
+{
+  "stopped_px_per_s": 2.0,
+  "approaches": [
+    {
+      "name": "US 9 SB (west-side gate, under the signal mast)",
+      "note": "Measured as southbound vehicles leave the intersection, where the bottom of each vehicle's box crosses the west-side entry gate of movements.py; the queue is far away, so queued vehicles are inferred from the discharge platoon. Eastbound vehicles cross the same line on their own green and are left out. The right lane carries the vehicles for the ramp.",
+      "p1": [
+        160,
+        205
+      ],
+      "p2": [
+        160,
+        290
+      ],
+      "count_direction": "right",
+      "point": "bottom",
+      "lanes": [
+        {
+          "name": "Lane 1 (median)",
+          "u": [
+            0.0,
+            0.29
+          ]
+        },
+        {
+          "name": "Lane 2",
+          "u": [
+            0.29,
+            0.36
+          ]
+        },
+        {
+          "name": "Lane 3",
+          "u": [
+            0.36,
+            0.48
+          ]
+        },
+        {
+          "name": "Right lane (to the ramp)",
+          "u": [
+            0.48,
+            1.0
+          ]
+        }
+      ],
+      "origin": [
+        "N"
+      ],
+      "queue_method": "platoon"
+    },
+    {
+      "name": "Elton-Adelphia EB (west-side gate, under the signal mast)",
+      "note": "Measured where eastbound vehicles cross the west-side entry gate of movements.py, far from the camera; the lanes are a few pixels apart there. US 9 SB crosses the same line on its own green and is left out. US 9 NB is not measured from this camera: its only line is on the far carriageway well before the intersection, its lanes cannot be told apart there, and the answer moved by a third with the headway cutoff; the 511NJ camera at the same intersection measures it.",
+      "p1": [
+        160,
+        205
+      ],
+      "p2": [
+        160,
+        290
+      ],
+      "count_direction": "right",
+      "point": "bottom",
+      "lanes": [
+        {
+          "name": "Lane 1 (left turn)",
+          "u": [
+            0.0,
+            0.265
+          ]
+        },
+        {
+          "name": "Lane 2 (left and through)",
+          "u": [
+            0.265,
+            0.35
+          ]
+        },
+        {
+          "name": "Lane 3 (through)",
+          "u": [
+            0.35,
+            0.415
+          ]
+        },
+        {
+          "name": "Right turn",
+          "u": [
+            0.415,
+            1.0
+          ]
+        }
+      ],
+      "origin": [
+        "W"
+      ],
+      "queue_method": "platoon"
+    },
+    {
+      "name": "Elton-Adelphia WB (far-side gate)",
+      "note": "Measured where westbound vehicles cross the far-side entry gate of movements.py, far from the camera, where the through lane and the through and right lane lie a pixel or two apart: some vehicles will be put in the wrong one of the two, so read the all-lanes figure. Few cycles queue in the left-turn lane, and about one crossing in nine was not seen. US 9 NB crosses the same line and is left out.",
+      "p1": [
+        470,
+        230
+      ],
+      "p2": [
+        470,
+        265
+      ],
+      "count_direction": "left",
+      "point": "bottom",
+      "lanes": [
+        {
+          "name": "Lane 1 (left turn)",
+          "u": [
+            0.37,
+            1.0
+          ]
+        },
+        {
+          "name": "Lane 2 (through)",
+          "u": [
+            0.325,
+            0.37
+          ]
+        },
+        {
+          "name": "Lane 3 (through and right)",
+          "u": [
+            0.0,
+            0.325
+          ]
+        }
+      ],
+      "origin": [
+        "E"
+      ],
+      "queue_method": "platoon"
+    }
+  ]
+}

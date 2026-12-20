@@ -1,0 +1,2467 @@
+clock,approach,movement,from_leg,to_leg,cls,basis
+2026-12-18 16:45:00,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:45:00,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:45:01,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:45:01,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:45:01,NB,NB T,S,N,car,seen
+2026-12-18 16:45:02,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:45:02,SB,SB T,N,S,car,seen
+2026-12-18 16:45:02,NB,NB T,S,N,car,seen
+2026-12-18 16:45:02,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:45:02,NB,NB T,S,N,car,seen
+2026-12-18 16:45:03,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:45:03,SB,SB T,N,S,car,seen
+2026-12-18 16:45:03,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:45:03,SB,SB T,N,S,car,seen
+2026-12-18 16:45:04,SB,SB T,N,S,car,matched
+2026-12-18 16:45:06,NB,NB T,S,N,car,seen
+2026-12-18 16:45:06,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:45:06,SB,SB T,N,S,car,seen
+2026-12-18 16:45:06,SB,SB T,N,S,car,seen
+2026-12-18 16:45:07,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:45:07,SB,SB T,N,S,car,seen
+2026-12-18 16:45:07,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:45:08,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:45:09,NB,NB T,S,N,car,seen
+2026-12-18 16:45:09,SB,SB T,N,S,car,seen
+2026-12-18 16:45:09,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:45:09,NB,NB T,S,N,car,seen
+2026-12-18 16:45:10,SB,SB T,N,S,car,seen
+2026-12-18 16:45:11,NB,NB T,S,N,car,seen
+2026-12-18 16:45:12,NB,NB T,S,N,car,seen
+2026-12-18 16:45:12,SB,SB T,N,S,car,seen
+2026-12-18 16:45:14,SB,SB T,N,S,car,seen
+2026-12-18 16:45:14,NB,NB T,S,N,car,seen
+2026-12-18 16:45:14,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:45:14,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:45:15,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:45:16,SB,SB T,N,S,car,seen
+2026-12-18 16:45:16,NB,NB T,S,N,car,matched
+2026-12-18 16:45:17,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:45:17,SB,SB T,N,S,car,seen
+2026-12-18 16:45:18,NB,NB T,S,N,car,seen
+2026-12-18 16:45:20,NB,NB T,S,N,car,seen
+2026-12-18 16:45:20,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:45:22,SB,SB T,N,S,car,seen
+2026-12-18 16:45:22,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:45:23,SB,SB T,N,S,car,seen
+2026-12-18 16:45:23,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:45:24,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:45:26,SB,SB T,N,S,car,seen
+2026-12-18 16:45:27,NB,NB T,S,N,car,seen
+2026-12-18 16:45:28,NB,NB T,S,N,car,seen
+2026-12-18 16:45:30,NB,NB T,S,N,car,seen
+2026-12-18 16:45:32,SB,SB T,N,S,car,matched
+2026-12-18 16:45:33,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:45:37,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:45:43,EB,EB L,W,N,car,seen
+2026-12-18 16:45:45,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:45:46,EB,EB L,W,N,car,seen
+2026-12-18 16:45:46,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:45:47,EB,EB L,W,N,car,seen
+2026-12-18 16:45:47,EB,EB L,W,N,car,entry from signal
+2026-12-18 16:45:49,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:45:50,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:45:51,EB,EB L,W,N,car,matched
+2026-12-18 16:45:51,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:45:51,EB,EB R,W,S,car,entry from signal
+2026-12-18 16:45:52,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:45:53,EB,EB L,W,N,car,seen
+2026-12-18 16:45:54,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:45:55,EB,EB L,W,N,car,seen
+2026-12-18 16:45:55,EB,EB L,W,N,car,matched
+2026-12-18 16:45:55,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:45:56,EB,EB L,W,N,car,entry from signal
+2026-12-18 16:45:57,EB,EB L,W,N,car,seen
+2026-12-18 16:45:58,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:45:58,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:45:59,EB,EB L,W,N,car,seen
+2026-12-18 16:46:01,EB,EB L,W,N,car,seen
+2026-12-18 16:46:02,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:46:02,EB,EB L,W,N,car,seen
+2026-12-18 16:46:03,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:46:04,EB,EB L,W,N,car,seen
+2026-12-18 16:46:04,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:46:05,EB,EB L,W,N,car,entry from signal
+2026-12-18 16:46:05,EB,EB L,W,N,car,matched
+2026-12-18 16:46:06,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:46:06,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:46:07,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:46:09,EB,EB L,W,N,car,seen
+2026-12-18 16:46:10,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:46:10,EB,EB L,W,N,car,seen
+2026-12-18 16:46:11,EB,EB L,W,N,car,seen
+2026-12-18 16:46:11,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:46:12,EB,EB L,W,N,car,entry from signal
+2026-12-18 16:46:13,EB,EB L,W,N,car,seen
+2026-12-18 16:46:18,EB,EB L,W,N,car,seen
+2026-12-18 16:46:19,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:46:21,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:46:21,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:46:22,EB,EB L,W,N,car,entry from signal
+2026-12-18 16:46:23,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:46:28,WB,WB L,E,S,car,seen
+2026-12-18 16:46:30,WB,WB T,E,W,car,matched
+2026-12-18 16:46:32,WB,WB T,E,W,car,seen
+2026-12-18 16:46:34,WB,WB L,E,S,car,entry from signal
+2026-12-18 16:46:36,WB,WB R,E,N,car,entry from signal
+2026-12-18 16:46:38,WB,WB R,E,N,car,entry from signal
+2026-12-18 16:46:41,WB,WB R,E,N,car,entry from signal
+2026-12-18 16:46:42,WB,WB R,E,N,car,seen
+2026-12-18 16:46:42,WB,WB R,E,N,car,entry from signal
+2026-12-18 16:46:44,WB,WB T,E,W,car,seen
+2026-12-18 16:46:45,WB,WB R,E,N,car,matched
+2026-12-18 16:46:49,WB,WB R,E,N,car,matched
+2026-12-18 16:46:53,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:47:10,WB,WB L,E,S,car,seen
+2026-12-18 16:47:11,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:47:13,WB,WB R,E,N,car,entry from signal
+2026-12-18 16:47:21,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:47:30,WB,WB R,E,N,car,seen
+2026-12-18 16:47:33,NB,NB T,S,N,car,matched
+2026-12-18 16:47:33,NB,NB T,S,N,car,seen
+2026-12-18 16:47:34,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:47:34,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:47:34,NB,NB T,S,N,car,seen
+2026-12-18 16:47:35,SB,SB T,N,S,car,matched
+2026-12-18 16:47:35,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:47:36,SB,SB T,N,S,car,seen
+2026-12-18 16:47:36,NB,NB T,S,N,car,seen
+2026-12-18 16:47:36,NB,NB T,S,N,car,seen
+2026-12-18 16:47:37,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:47:37,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:47:37,SB,SB T,N,S,car,seen
+2026-12-18 16:47:37,NB,NB T,S,N,car,seen
+2026-12-18 16:47:38,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:47:38,SB,SB T,N,S,car,seen
+2026-12-18 16:47:38,SB,SB T,N,S,car,matched
+2026-12-18 16:47:38,NB,NB T,S,N,car,seen
+2026-12-18 16:47:39,NB,NB T,S,N,car,matched
+2026-12-18 16:47:39,NB,NB T,S,N,car,seen
+2026-12-18 16:47:39,SB,SB T,N,S,car,seen
+2026-12-18 16:47:40,NB,NB T,S,N,car,seen
+2026-12-18 16:47:40,SB,SB T,N,S,car,seen
+2026-12-18 16:47:41,NB,NB T,S,N,car,seen
+2026-12-18 16:47:41,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:47:42,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:47:42,SB,SB T,N,S,car,seen
+2026-12-18 16:47:42,NB,NB T,S,N,car,seen
+2026-12-18 16:47:42,NB,NB T,S,N,car,matched
+2026-12-18 16:47:42,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:47:42,SB,SB T,N,S,car,seen
+2026-12-18 16:47:43,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:47:43,NB,NB T,S,N,car,matched
+2026-12-18 16:47:44,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:47:44,WB,WB L,E,S,car,entry from signal
+2026-12-18 16:47:44,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:47:44,SB,SB T,N,S,car,seen
+2026-12-18 16:47:45,NB,NB T,S,N,car,matched
+2026-12-18 16:47:45,NB,NB T,S,N,car,seen
+2026-12-18 16:47:45,SB,SB T,N,S,car,seen
+2026-12-18 16:47:45,SB,SB T,N,S,car,seen
+2026-12-18 16:47:47,NB,NB T,S,N,car,matched
+2026-12-18 16:47:48,NB,NB T,S,N,car,seen
+2026-12-18 16:47:49,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:47:49,NB,NB T,S,N,car,seen
+2026-12-18 16:47:49,SB,SB T,N,S,car,seen
+2026-12-18 16:47:50,NB,NB T,S,N,car,seen
+2026-12-18 16:47:50,NB,NB T,S,N,car,seen
+2026-12-18 16:47:51,NB,NB T,S,N,car,seen
+2026-12-18 16:47:53,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:47:53,NB,NB T,S,N,car,seen
+2026-12-18 16:47:54,NB,NB T,S,N,car,seen
+2026-12-18 16:47:54,NB,NB T,S,N,car,seen
+2026-12-18 16:47:54,SB,SB T,N,S,car,seen
+2026-12-18 16:47:55,SB,SB T,N,S,car,matched
+2026-12-18 16:47:56,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:47:57,NB,NB T,S,N,car,seen
+2026-12-18 16:47:58,SB,SB T,N,S,truck,entry from signal
+2026-12-18 16:47:59,SB,SB T,N,S,bus,seen
+2026-12-18 16:47:59,NB,NB T,S,N,car,seen
+2026-12-18 16:47:59,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:47:59,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:48:00,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:48:00,SB,SB T,N,S,car,seen
+2026-12-18 16:48:01,NB,NB T,S,N,car,seen
+2026-12-18 16:48:03,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:48:06,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:48:06,SB,SB T,N,S,car,seen
+2026-12-18 16:48:09,SB,SB T,N,S,car,seen
+2026-12-18 16:48:10,NB,NB T,S,N,car,seen
+2026-12-18 16:48:12,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:48:13,SB,SB T,N,S,car,seen
+2026-12-18 16:48:16,SB,SB T,N,S,car,seen
+2026-12-18 16:48:16,SB,SB T,N,S,car,seen
+2026-12-18 16:48:18,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:48:18,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:48:19,SB,SB T,N,S,car,seen
+2026-12-18 16:48:22,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:48:29,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:48:32,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:32,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:33,EB,EB R,W,S,car,entry from signal
+2026-12-18 16:48:33,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:34,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:35,EB,EB L,W,N,car,matched
+2026-12-18 16:48:35,EB,EB L,W,N,car,seen
+2026-12-18 16:48:35,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:35,EB,EB L,W,N,car,entry from signal
+2026-12-18 16:48:36,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:37,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:37,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:40,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:40,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:41,EB,EB L,W,N,car,entry from signal
+2026-12-18 16:48:41,EB,EB L,W,N,car,matched
+2026-12-18 16:48:42,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:42,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:43,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:43,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:48:43,EB,EB L,W,N,car,seen
+2026-12-18 16:48:44,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:44,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:45,EB,EB L,W,N,car,seen
+2026-12-18 16:48:46,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:47,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:48,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:49,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:48:49,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:50,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:50,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:48:52,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:52,EB,EB L,W,N,car,seen
+2026-12-18 16:48:54,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:48:55,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:55,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:55,EB,EB R,W,S,car,entry from signal
+2026-12-18 16:48:57,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:48:58,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:49:00,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:49:01,EB,EB L,W,N,car,seen
+2026-12-18 16:49:03,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:49:04,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:49:06,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:49:12,WB,WB T,E,W,car,seen
+2026-12-18 16:49:13,WB,WB T,E,W,car,seen
+2026-12-18 16:49:15,WB,WB T,E,W,car,matched
+2026-12-18 16:49:17,WB,WB T,E,W,car,matched
+2026-12-18 16:49:17,WB,WB L,E,S,car,matched
+2026-12-18 16:49:19,WB,WB L,E,S,car,matched
+2026-12-18 16:49:20,WB,WB L,E,S,car,entry from signal
+2026-12-18 16:49:21,WB,WB L,E,S,car,matched
+2026-12-18 16:49:22,WB,WB T,E,W,car,matched
+2026-12-18 16:49:23,WB,WB R,E,N,car,matched
+2026-12-18 16:49:25,WB,WB R,E,N,car,seen
+2026-12-18 16:49:26,WB,WB R,E,N,car,matched
+2026-12-18 16:49:27,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:49:29,WB,WB R,E,N,car,matched
+2026-12-18 16:49:31,WB,WB R,E,N,car,seen
+2026-12-18 16:49:33,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:49:33,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:49:37,WB,WB L,E,S,car,seen
+2026-12-18 16:49:37,WB,WB R,E,N,car,matched
+2026-12-18 16:49:39,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:49:42,WB,WB L,E,S,car,seen
+2026-12-18 16:49:47,SB,SB T,N,S,car,seen
+2026-12-18 16:49:58,NB,NB T,S,N,car,seen
+2026-12-18 16:49:58,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:49:59,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:49:59,NB,NB T,S,N,car,matched
+2026-12-18 16:49:59,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:50:00,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:50:00,NB,NB T,S,N,car,matched
+2026-12-18 16:50:00,SB,SB T,N,S,car,seen
+2026-12-18 16:50:01,NB,NB T,S,N,car,seen
+2026-12-18 16:50:02,SB,SB T,N,S,car,seen
+2026-12-18 16:50:02,NB,NB T,S,N,car,matched
+2026-12-18 16:50:02,NB,NB T,S,N,car,seen
+2026-12-18 16:50:02,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:50:02,SB,SB T,N,S,car,matched
+2026-12-18 16:50:03,SB,SB T,N,S,car,matched
+2026-12-18 16:50:03,NB,NB T,S,N,car,seen
+2026-12-18 16:50:04,SB,SB T,N,S,car,seen
+2026-12-18 16:50:04,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:50:04,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:50:04,SB,SB T,N,S,car,seen
+2026-12-18 16:50:05,NB,NB T,S,N,car,matched
+2026-12-18 16:50:05,SB,SB T,N,S,car,matched
+2026-12-18 16:50:06,NB,NB T,S,N,car,seen
+2026-12-18 16:50:06,NB,NB T,S,N,car,seen
+2026-12-18 16:50:07,NB,NB T,S,N,car,seen
+2026-12-18 16:50:07,SB,SB T,N,S,car,seen
+2026-12-18 16:50:08,NB,NB T,S,N,car,seen
+2026-12-18 16:50:09,NB,NB T,S,N,car,seen
+2026-12-18 16:50:09,SB,SB T,N,S,car,matched
+2026-12-18 16:50:11,NB,NB T,S,N,car,seen
+2026-12-18 16:50:14,SB,SB T,N,S,car,seen
+2026-12-18 16:50:15,NB,NB T,S,N,car,matched
+2026-12-18 16:50:16,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:50:16,SB,SB T,N,S,car,seen
+2026-12-18 16:50:16,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:50:17,SB,SB T,N,S,car,matched
+2026-12-18 16:50:17,NB,NB T,S,N,car,seen
+2026-12-18 16:50:18,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:50:19,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:50:20,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:50:20,SB,SB T,N,S,car,seen
+2026-12-18 16:50:21,NB,NB T,S,N,car,seen
+2026-12-18 16:50:21,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:50:21,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:50:22,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:50:22,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:50:23,NB,NB T,S,N,car,matched
+2026-12-18 16:50:23,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:50:23,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:50:24,NB,NB T,S,N,car,matched
+2026-12-18 16:50:25,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:50:27,SB,SB T,N,S,car,seen
+2026-12-18 16:50:30,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:50:30,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:50:33,SB,SB T,N,S,car,seen
+2026-12-18 16:50:33,NB,NB T,S,N,car,matched
+2026-12-18 16:50:34,SB,SB T,N,S,car,seen
+2026-12-18 16:50:35,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:50:36,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:50:39,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:50:41,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:50:44,NB,NB T,S,N,car,seen
+2026-12-18 16:50:48,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:50:49,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:50:50,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:50:54,NB,NB T,S,N,car,seen
+2026-12-18 16:51:02,NB,NB T,S,N,car,matched
+2026-12-18 16:51:02,NB,NB T,S,N,car,seen
+2026-12-18 16:51:03,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:51:05,NB,NB T,S,N,car,seen
+2026-12-18 16:51:05,SB,SB T,N,S,car,seen
+2026-12-18 16:51:06,NB,NB T,S,N,car,seen
+2026-12-18 16:51:19,EB,EB L,W,N,car,seen
+2026-12-18 16:51:20,EB,EB R,W,S,car,entry from signal
+2026-12-18 16:51:21,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:21,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:51:23,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:51:23,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:24,EB,EB L,W,N,car,seen
+2026-12-18 16:51:25,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:51:26,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:26,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:27,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:27,EB,EB L,W,N,car,seen
+2026-12-18 16:51:29,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:29,EB,EB L,W,N,car,seen
+2026-12-18 16:51:29,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:30,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:51:31,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:32,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:33,EB,EB L,W,N,car,seen
+2026-12-18 16:51:34,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:34,EB,EB L,W,N,car,matched
+2026-12-18 16:51:35,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:36,EB,EB L,W,N,car,seen
+2026-12-18 16:51:36,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:37,EB,EB L,W,N,car,entry from signal
+2026-12-18 16:51:37,EB,EB L,W,N,car,matched
+2026-12-18 16:51:37,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:38,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:38,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:51:40,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:40,EB,EB L,W,N,car,seen
+2026-12-18 16:51:42,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:43,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:45,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:46,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:47,EB,EB L,W,N,car,matched
+2026-12-18 16:51:47,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:49,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:50,EB,EB L,W,N,car,seen
+2026-12-18 16:51:50,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:51:54,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:51:55,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:52:00,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:52:02,WB,WB L,E,S,car,matched
+2026-12-18 16:52:04,WB,WB T,E,W,car,matched
+2026-12-18 16:52:04,WB,WB L,E,S,car,seen
+2026-12-18 16:52:07,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:52:07,WB,WB L,E,S,car,matched
+2026-12-18 16:52:10,WB,WB R,E,N,car,entry from signal
+2026-12-18 16:52:11,WB,WB T,E,W,car,matched
+2026-12-18 16:52:12,SB,SB T,N,S,car,seen
+2026-12-18 16:52:13,WB,WB T,E,W,car,matched
+2026-12-18 16:52:14,WB,WB T,E,W,car,seen
+2026-12-18 16:52:17,WB,WB R,E,N,car,seen
+2026-12-18 16:52:20,WB,WB T,E,W,car,matched
+2026-12-18 16:52:20,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:52:23,WB,WB T,E,W,car,matched
+2026-12-18 16:52:23,WB,WB R,E,N,car,entry from signal
+2026-12-18 16:52:24,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:52:29,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:52:30,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:52:35,SB,SB T,N,S,car,seen
+2026-12-18 16:52:38,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:52:46,NB,NB T,S,N,car,seen
+2026-12-18 16:52:46,NB,NB T,S,N,car,seen
+2026-12-18 16:52:47,NB,NB T,S,N,car,seen
+2026-12-18 16:52:48,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:52:49,SB,SB T,N,S,car,matched
+2026-12-18 16:52:49,NB,NB T,S,N,car,seen
+2026-12-18 16:52:50,NB,NB T,S,N,car,seen
+2026-12-18 16:52:50,NB,NB T,S,N,car,matched
+2026-12-18 16:52:51,NB,NB T,S,N,car,matched
+2026-12-18 16:52:52,NB,NB T,S,N,car,matched
+2026-12-18 16:52:52,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:52:53,NB,NB T,S,N,car,matched
+2026-12-18 16:52:53,NB,NB T,S,N,car,matched
+2026-12-18 16:52:53,NB,NB T,S,N,car,seen
+2026-12-18 16:52:54,SB,SB T,N,S,car,seen
+2026-12-18 16:52:55,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:52:56,SB,SB T,N,S,car,seen
+2026-12-18 16:52:56,NB,NB T,S,N,car,seen
+2026-12-18 16:52:57,NB,NB T,S,N,car,matched
+2026-12-18 16:52:57,NB,NB T,S,N,car,seen
+2026-12-18 16:52:57,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:52:57,SB,SB T,N,S,car,seen
+2026-12-18 16:52:57,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:52:58,NB,NB T,S,N,car,matched
+2026-12-18 16:52:59,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:52:59,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:53:00,SB,SB T,N,S,car,seen
+2026-12-18 16:53:01,SB,SB T,N,S,car,seen
+2026-12-18 16:53:01,NB,NB T,S,N,truck,matched
+2026-12-18 16:53:01,SB,SB T,N,S,car,matched
+2026-12-18 16:53:03,NB,NB T,S,N,car,seen
+2026-12-18 16:53:03,NB,NB T,S,N,car,matched
+2026-12-18 16:53:05,NB,NB T,S,N,car,seen
+2026-12-18 16:53:07,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:53:07,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:53:09,SB,SB T,N,S,car,matched
+2026-12-18 16:53:09,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:53:10,SB,SB T,N,S,car,matched
+2026-12-18 16:53:14,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:53:16,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:53:16,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:53:17,NB,NB T,S,N,car,matched
+2026-12-18 16:53:17,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:53:21,SB,SB T,N,S,car,seen
+2026-12-18 16:53:21,NB,NB T,S,N,car,seen
+2026-12-18 16:53:22,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:53:23,NB,NB T,S,N,car,matched
+2026-12-18 16:53:23,NB,NB T,S,N,car,matched
+2026-12-18 16:53:24,NB,NB T,S,N,car,matched
+2026-12-18 16:53:26,NB,NB T,S,N,car,seen
+2026-12-18 16:53:27,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:53:28,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:53:30,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:53:33,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:53:33,NB,NB T,S,N,car,seen
+2026-12-18 16:53:34,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:53:35,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:53:38,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:53:39,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:53:40,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:53:42,SB,SB T,N,S,car,seen
+2026-12-18 16:53:44,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:53:47,NB,NB T,S,N,truck,matched
+2026-12-18 16:53:48,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:53:50,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:53:50,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:53:51,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:53:51,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:53:52,NB,NB T,S,N,car,seen
+2026-12-18 16:53:53,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:53:56,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:53:57,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:53:58,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:54:06,EB,EB L,W,N,car,seen
+2026-12-18 16:54:07,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:09,EB,EB L,W,N,car,entry from signal
+2026-12-18 16:54:09,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:11,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:11,EB,EB L,W,N,car,matched
+2026-12-18 16:54:11,EB,EB L,W,N,car,matched
+2026-12-18 16:54:12,EB,EB L,W,N,car,seen
+2026-12-18 16:54:12,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:14,EB,EB L,W,N,car,matched
+2026-12-18 16:54:14,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:15,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:15,EB,EB R,W,S,car,entry from signal
+2026-12-18 16:54:18,EB,EB L,W,N,car,matched
+2026-12-18 16:54:18,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:18,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:54:20,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:54:20,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:54:20,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:22,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:23,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:24,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:24,EB,EB L,W,N,car,seen
+2026-12-18 16:54:25,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:27,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:30,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:31,EB,EB L,W,N,car,entry from signal
+2026-12-18 16:54:32,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:33,EB,EB L,W,N,bus,exit predicted
+2026-12-18 16:54:37,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:39,EB,EB L,W,N,car,seen
+2026-12-18 16:54:42,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:42,EB,EB L,W,N,car,seen
+2026-12-18 16:54:43,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:54:45,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:54:48,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:54:52,WB,WB T,E,W,car,matched
+2026-12-18 16:54:52,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:54:53,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:54:54,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:54:55,WB,WB T,E,W,car,seen
+2026-12-18 16:54:55,WB,WB R,E,N,car,entry from signal
+2026-12-18 16:54:57,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:54:58,WB,WB R,E,N,car,entry from signal
+2026-12-18 16:54:58,WB,WB T,E,W,car,seen
+2026-12-18 16:54:58,WB,WB R,E,N,car,seen
+2026-12-18 16:55:03,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:55:05,WB,WB T,E,W,car,seen
+2026-12-18 16:55:08,WB,WB L,E,S,car,seen
+2026-12-18 16:55:09,WB,WB R,E,N,car,entry from signal
+2026-12-18 16:55:12,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:55:12,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:55:34,NB,NB T,S,N,car,matched
+2026-12-18 16:55:35,NB,NB T,S,N,car,seen
+2026-12-18 16:55:35,SB,SB T,N,S,car,seen
+2026-12-18 16:55:36,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:55:36,SB,SB T,N,S,car,seen
+2026-12-18 16:55:36,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:55:37,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:55:37,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:55:37,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:55:38,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:55:38,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:55:38,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:55:38,NB,NB T,S,N,car,seen
+2026-12-18 16:55:38,NB,NB T,S,N,car,seen
+2026-12-18 16:55:39,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:55:39,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:55:40,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:55:40,NB,NB T,S,N,car,seen
+2026-12-18 16:55:40,NB,NB T,S,N,car,matched
+2026-12-18 16:55:42,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:55:43,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:55:44,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:55:44,NB,NB T,S,N,car,matched
+2026-12-18 16:55:45,NB,NB T,S,N,truck,seen
+2026-12-18 16:55:45,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:55:47,NB,NB T,S,N,car,seen
+2026-12-18 16:55:47,NB,NB T,S,N,car,matched
+2026-12-18 16:55:49,NB,NB T,S,N,car,seen
+2026-12-18 16:55:50,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:55:50,SB,SB T,N,S,car,seen
+2026-12-18 16:55:51,NB,NB T,S,N,car,matched
+2026-12-18 16:55:51,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:55:52,SB,SB T,N,S,car,seen
+2026-12-18 16:55:52,NB,NB T,S,N,car,seen
+2026-12-18 16:55:52,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:55:54,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:55:54,SB,SB T,N,S,car,matched
+2026-12-18 16:55:57,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:55:57,NB,NB T,S,N,car,matched
+2026-12-18 16:55:57,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:55:57,SB,SB T,N,S,car,seen
+2026-12-18 16:55:58,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:55:59,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:56:01,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:56:04,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:56:05,SB,SB T,N,S,car,seen
+2026-12-18 16:56:06,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:56:06,SB,SB T,N,S,car,seen
+2026-12-18 16:56:06,NB,NB T,S,N,car,seen
+2026-12-18 16:56:07,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:56:07,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:56:14,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:56:17,NB,NB T,S,N,car,seen
+2026-12-18 16:56:17,NB,NB T,S,N,car,matched
+2026-12-18 16:56:21,NB,NB T,S,N,car,seen
+2026-12-18 16:56:26,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:56:27,SB,SB T,N,S,car,seen
+2026-12-18 16:56:33,NB,NB T,S,N,car,seen
+2026-12-18 16:56:33,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:56:34,NB,NB T,S,N,car,seen
+2026-12-18 16:56:35,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:56:39,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:56:40,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:56:42,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:56:56,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:56:57,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:56:57,EB,EB L,W,N,car,seen
+2026-12-18 16:56:58,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:56:59,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:56:59,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:57:01,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:57:01,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:57:02,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:57:02,EB,EB L,W,N,car,seen
+2026-12-18 16:57:02,EB,EB L,W,N,car,entry from signal
+2026-12-18 16:57:02,EB,EB L,W,N,car,matched
+2026-12-18 16:57:03,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:57:04,EB,EB L,W,N,car,matched
+2026-12-18 16:57:06,EB,EB L,W,N,car,matched
+2026-12-18 16:57:07,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:57:07,EB,EB L,W,N,car,seen
+2026-12-18 16:57:08,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:57:09,EB,EB L,W,N,car,seen
+2026-12-18 16:57:09,EB,EB L,W,N,car,seen
+2026-12-18 16:57:10,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:57:10,EB,EB L,W,N,car,matched
+2026-12-18 16:57:12,EB,EB L,W,N,car,seen
+2026-12-18 16:57:13,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:57:14,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:57:14,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:57:14,EB,EB L,W,N,car,matched
+2026-12-18 16:57:15,EB,EB L,W,N,car,seen
+2026-12-18 16:57:15,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:57:16,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:57:17,EB,EB L,W,N,car,seen
+2026-12-18 16:57:18,EB,EB L,W,N,car,seen
+2026-12-18 16:57:18,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:57:23,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:57:24,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:57:24,EB,EB L,W,N,car,entry from signal
+2026-12-18 16:57:24,EB,EB L,W,N,car,seen
+2026-12-18 16:57:24,EB,EB L,W,N,car,matched
+2026-12-18 16:57:26,EB,EB L,W,N,car,matched
+2026-12-18 16:57:27,EB,EB R,W,S,car,entry from signal
+2026-12-18 16:57:29,EB,EB L,W,N,car,matched
+2026-12-18 16:57:29,EB,EB L,W,N,car,seen
+2026-12-18 16:57:32,EB,EB L,W,N,car,seen
+2026-12-18 16:57:34,EB,EB L,W,N,car,entry from signal
+2026-12-18 16:57:39,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:57:40,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:57:40,WB,WB L,E,S,car,matched
+2026-12-18 16:57:41,WB,WB T,E,W,car,seen
+2026-12-18 16:57:43,WB,WB L,E,S,car,seen
+2026-12-18 16:57:45,WB,WB L,E,S,car,seen
+2026-12-18 16:57:47,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:57:48,WB,WB R,E,N,car,entry from signal
+2026-12-18 16:57:49,WB,WB L,E,S,car,seen
+2026-12-18 16:57:52,WB,WB R,E,N,car,entry from signal
+2026-12-18 16:57:55,WB,WB R,E,N,car,entry from signal
+2026-12-18 16:57:59,WB,WB T,E,W,car,seen
+2026-12-18 16:58:00,WB,WB T,E,W,car,exit predicted
+2026-12-18 16:58:02,WB,WB T,E,W,car,seen
+2026-12-18 16:58:03,WB,WB T,E,W,car,seen
+2026-12-18 16:58:06,WB,WB T,E,W,car,seen
+2026-12-18 16:58:22,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:58:22,NB,NB T,S,N,car,seen
+2026-12-18 16:58:23,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:58:23,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:58:23,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:58:23,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:58:24,NB,NB T,S,N,truck,matched
+2026-12-18 16:58:24,SB,SB T,N,S,car,seen
+2026-12-18 16:58:25,NB,NB T,S,N,car,seen
+2026-12-18 16:58:25,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:58:25,NB,NB T,S,N,car,matched
+2026-12-18 16:58:26,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:58:26,SB,SB T,N,S,car,seen
+2026-12-18 16:58:27,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:58:27,NB,NB T,S,N,car,seen
+2026-12-18 16:58:27,NB,NB T,S,N,car,matched
+2026-12-18 16:58:28,NB,NB T,S,N,car,seen
+2026-12-18 16:58:28,NB,NB T,S,N,car,seen
+2026-12-18 16:58:30,NB,NB T,S,N,car,seen
+2026-12-18 16:58:32,NB,NB T,S,N,car,matched
+2026-12-18 16:58:33,NB,NB T,S,N,car,seen
+2026-12-18 16:58:34,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:58:34,SB,SB T,N,S,car,seen
+2026-12-18 16:58:36,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:58:37,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:58:37,NB,NB T,S,N,car,seen
+2026-12-18 16:58:38,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:58:38,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:58:39,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:58:40,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:58:40,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:58:41,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:58:41,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:58:41,NB,NB T,S,N,car,matched
+2026-12-18 16:58:41,NB,NB T,S,N,truck,matched
+2026-12-18 16:58:42,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:58:44,NB,NB T,S,N,car,matched
+2026-12-18 16:58:46,SB,SB T,N,S,car,matched
+2026-12-18 16:58:46,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:58:48,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:58:49,NB,NB T,S,N,car,entry from signal
+2026-12-18 16:58:51,NB,NB T,S,N,car,matched
+2026-12-18 16:58:51,NB,NB T,S,N,car,exit predicted
+2026-12-18 16:58:54,NB,NB T,S,N,car,matched
+2026-12-18 16:58:56,NB,NB T,S,N,car,seen
+2026-12-18 16:58:57,SB,SB T,N,S,car,exit predicted
+2026-12-18 16:59:05,NB,NB T,S,N,car,seen
+2026-12-18 16:59:09,NB,NB T,S,N,car,matched
+2026-12-18 16:59:09,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:59:09,SB,SB T,N,S,car,seen
+2026-12-18 16:59:13,SB,SB T,N,S,car,seen
+2026-12-18 16:59:14,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:59:25,SB,SB T,N,S,car,entry from signal
+2026-12-18 16:59:45,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:59:45,EB,EB L,W,N,car,seen
+2026-12-18 16:59:48,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:59:50,EB,EB L,W,N,car,seen
+2026-12-18 16:59:50,EB,EB L,W,N,car,seen
+2026-12-18 16:59:50,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:59:51,EB,EB L,W,N,car,seen
+2026-12-18 16:59:52,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:59:53,EB,EB L,W,N,car,entry from signal
+2026-12-18 16:59:53,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:59:54,EB,EB L,W,N,car,matched
+2026-12-18 16:59:54,EB,EB L,W,N,car,seen
+2026-12-18 16:59:54,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:59:55,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:59:55,EB,EB L,W,N,car,matched
+2026-12-18 16:59:58,EB,EB L,W,N,car,exit predicted
+2026-12-18 16:59:58,EB,EB T,W,E,car,entry from signal
+2026-12-18 16:59:59,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:00:00,EB,EB L,W,N,car,seen
+2026-12-18 17:00:02,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:00:02,EB,EB L,W,N,car,seen
+2026-12-18 17:00:02,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:00:02,EB,EB L,W,N,car,seen
+2026-12-18 17:00:03,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:00:04,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:00:04,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:00:05,EB,EB L,W,N,car,seen
+2026-12-18 17:00:05,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:00:06,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:00:08,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:00:11,EB,EB L,W,N,car,matched
+2026-12-18 17:00:12,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:00:12,EB,EB L,W,N,car,seen
+2026-12-18 17:00:14,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:00:14,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:00:17,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:00:17,EB,EB T,W,E,truck,entry from signal
+2026-12-18 17:00:18,EB,EB L,W,N,car,seen
+2026-12-18 17:00:18,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:00:20,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:00:20,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:00:25,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:00:28,WB,WB R,E,N,car,seen
+2026-12-18 17:00:30,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:00:32,WB,WB T,E,W,car,matched
+2026-12-18 17:00:35,WB,WB T,E,W,car,seen
+2026-12-18 17:00:37,WB,WB R,E,N,car,matched
+2026-12-18 17:00:39,WB,WB R,E,N,car,seen
+2026-12-18 17:00:40,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:00:43,SB,SB T,N,S,car,seen
+2026-12-18 17:00:43,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:00:44,WB,WB R,E,N,car,seen
+2026-12-18 17:00:46,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:00:50,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:00:51,WB,WB R,E,N,car,seen
+2026-12-18 17:00:53,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:00:58,WB,WB R,E,N,car,seen
+2026-12-18 17:01:04,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:01:10,NB,NB T,S,N,car,seen
+2026-12-18 17:01:11,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:01:11,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:01:11,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:01:12,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:01:12,NB,NB T,S,N,car,seen
+2026-12-18 17:01:13,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:01:13,NB,NB T,S,N,car,matched
+2026-12-18 17:01:13,NB,NB T,S,N,car,matched
+2026-12-18 17:01:13,NB,NB T,S,N,car,seen
+2026-12-18 17:01:13,NB,NB T,S,N,car,seen
+2026-12-18 17:01:13,NB,NB T,S,N,car,seen
+2026-12-18 17:01:14,NB,NB T,S,N,car,matched
+2026-12-18 17:01:19,NB,NB T,S,N,car,matched
+2026-12-18 17:01:20,NB,NB T,S,N,car,matched
+2026-12-18 17:01:20,NB,NB T,S,N,car,seen
+2026-12-18 17:01:21,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:01:22,SB,SB T,N,S,car,seen
+2026-12-18 17:01:22,NB,NB T,S,N,car,matched
+2026-12-18 17:01:22,NB,NB T,S,N,car,seen
+2026-12-18 17:01:23,NB,NB T,S,N,car,matched
+2026-12-18 17:01:23,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:01:24,SB,SB T,N,S,car,seen
+2026-12-18 17:01:25,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:01:26,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:01:26,NB,NB T,S,N,car,seen
+2026-12-18 17:01:27,SB,SB T,N,S,car,seen
+2026-12-18 17:01:29,SB,SB T,N,S,car,seen
+2026-12-18 17:01:30,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:01:30,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:01:31,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:01:32,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:01:33,NB,NB T,S,N,car,matched
+2026-12-18 17:01:33,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:01:35,NB,NB T,S,N,truck,matched
+2026-12-18 17:01:35,SB,SB T,N,S,car,seen
+2026-12-18 17:01:36,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:01:37,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:01:39,NB,NB T,S,N,car,seen
+2026-12-18 17:01:39,SB,SB T,N,S,car,seen
+2026-12-18 17:01:40,NB,NB T,S,N,car,seen
+2026-12-18 17:01:41,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:01:41,NB,NB T,S,N,car,seen
+2026-12-18 17:01:41,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:01:42,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:01:42,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:01:43,NB,NB T,S,N,car,seen
+2026-12-18 17:01:43,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:01:45,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:01:54,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:01:58,SB,SB T,N,S,car,seen
+2026-12-18 17:02:08,EB,EB L,W,N,car,matched
+2026-12-18 17:02:11,EB,EB L,W,N,car,seen
+2026-12-18 17:02:12,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:12,EB,EB L,W,N,car,seen
+2026-12-18 17:02:13,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:02:14,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:15,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:18,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:18,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:20,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:02:20,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:20,EB,EB L,W,N,car,seen
+2026-12-18 17:02:21,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:22,EB,EB L,W,N,car,seen
+2026-12-18 17:02:23,EB,EB L,W,N,car,matched
+2026-12-18 17:02:24,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:02:24,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:25,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:26,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:26,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:02:26,EB,EB L,W,N,car,seen
+2026-12-18 17:02:27,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:29,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:02:30,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:32,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:33,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:34,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:35,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:35,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:02:35,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:37,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:02:50,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:02:50,WB,WB R,E,N,car,seen
+2026-12-18 17:02:54,WB,WB T,E,W,car,seen
+2026-12-18 17:02:55,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:03:02,SB,SB T,N,S,car,seen
+2026-12-18 17:03:02,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:03:03,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:03:05,WB,WB T,E,W,car,matched
+2026-12-18 17:03:05,WB,WB T,E,W,car,seen
+2026-12-18 17:03:07,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:03:07,WB,WB R,E,N,car,matched
+2026-12-18 17:03:24,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:03:27,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:03:29,WB,WB R,E,N,car,matched
+2026-12-18 17:03:36,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:03:36,NB,NB T,S,N,car,matched
+2026-12-18 17:03:36,NB,NB T,S,N,car,seen
+2026-12-18 17:03:37,NB,NB T,S,N,car,matched
+2026-12-18 17:03:38,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:03:39,NB,NB T,S,N,car,seen
+2026-12-18 17:03:40,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:03:40,NB,NB T,S,N,car,matched
+2026-12-18 17:03:40,NB,NB T,S,N,car,matched
+2026-12-18 17:03:42,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:03:42,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:03:44,NB,NB T,S,N,car,seen
+2026-12-18 17:03:44,NB,NB T,S,N,car,seen
+2026-12-18 17:03:44,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:03:46,SB,SB T,N,S,car,seen
+2026-12-18 17:03:46,NB,NB T,S,N,car,seen
+2026-12-18 17:03:48,NB,NB T,S,N,car,seen
+2026-12-18 17:03:48,NB,NB T,S,N,car,seen
+2026-12-18 17:03:48,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:03:52,SB,SB T,N,S,car,seen
+2026-12-18 17:03:52,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:03:53,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:03:55,NB,NB T,S,N,car,seen
+2026-12-18 17:04:01,WB,WB R,E,N,car,matched
+2026-12-18 17:04:09,NB,NB T,S,N,car,seen
+2026-12-18 17:04:11,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:04:15,WB,WB R,E,N,car,matched
+2026-12-18 17:04:17,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:04:29,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:04:30,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:04:31,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:04:32,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:04:32,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:04:33,EB,EB L,W,N,car,seen
+2026-12-18 17:04:33,EB,EB R,W,S,car,entry from signal
+2026-12-18 17:04:33,EB,EB L,W,N,car,entry from signal
+2026-12-18 17:04:34,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:04:35,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:04:36,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:04:36,EB,EB L,W,N,car,matched
+2026-12-18 17:04:36,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:04:37,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:04:38,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:04:39,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:04:39,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:04:39,EB,EB L,W,N,car,seen
+2026-12-18 17:04:39,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:04:40,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:04:42,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:04:42,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:04:43,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:04:43,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:04:49,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:04:49,EB,EB L,W,N,car,matched
+2026-12-18 17:04:51,EB,EB L,W,N,car,seen
+2026-12-18 17:04:52,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:04:56,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:05:00,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:05:02,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:05:06,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:05:09,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:05:09,WB,WB L,E,S,car,seen
+2026-12-18 17:05:11,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:05:12,WB,WB L,E,S,car,seen
+2026-12-18 17:05:12,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:05:13,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:05:13,SB,SB T,N,S,car,seen
+2026-12-18 17:05:13,SB,SB T,N,S,car,seen
+2026-12-18 17:05:16,WB,WB T,E,W,car,matched
+2026-12-18 17:05:18,WB,WB R,E,N,car,matched
+2026-12-18 17:05:20,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:05:20,WB,WB T,E,W,car,seen
+2026-12-18 17:05:25,WB,WB R,E,N,car,seen
+2026-12-18 17:05:30,WB,WB T,E,W,car,matched
+2026-12-18 17:05:46,NB,NB T,S,N,car,matched
+2026-12-18 17:05:46,NB,NB T,S,N,car,seen
+2026-12-18 17:05:48,NB,NB T,S,N,car,seen
+2026-12-18 17:05:48,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:05:49,NB,NB T,S,N,car,seen
+2026-12-18 17:05:49,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:05:50,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:05:50,NB,NB T,S,N,car,matched
+2026-12-18 17:05:51,NB,NB T,S,N,car,matched
+2026-12-18 17:05:52,NB,NB T,S,N,car,matched
+2026-12-18 17:05:52,SB,SB T,N,S,car,seen
+2026-12-18 17:05:52,NB,NB T,S,N,car,seen
+2026-12-18 17:05:54,NB,NB T,S,N,car,seen
+2026-12-18 17:05:55,NB,NB T,S,N,car,seen
+2026-12-18 17:05:55,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:05:55,NB,NB T,S,N,car,seen
+2026-12-18 17:05:56,SB,SB T,N,S,car,seen
+2026-12-18 17:05:58,NB,NB T,S,N,car,seen
+2026-12-18 17:05:59,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:06:00,NB,NB T,S,N,car,seen
+2026-12-18 17:06:00,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:06:02,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:06:02,SB,SB T,N,S,car,seen
+2026-12-18 17:06:04,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:06:04,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:06:04,SB,SB T,N,S,car,seen
+2026-12-18 17:06:07,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:06:08,NB,NB T,S,N,car,seen
+2026-12-18 17:06:10,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:06:10,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:06:11,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:06:13,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:06:18,NB,NB T,S,N,car,seen
+2026-12-18 17:06:18,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:06:20,SB,SB T,N,S,car,seen
+2026-12-18 17:06:21,NB,NB T,S,N,car,matched
+2026-12-18 17:06:23,NB,NB T,S,N,car,seen
+2026-12-18 17:06:24,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:06:28,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:06:28,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:06:28,NB,NB T,S,N,car,matched
+2026-12-18 17:06:29,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:06:29,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:06:30,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:06:30,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:06:33,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:06:37,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:06:50,EB,EB L,W,N,car,seen
+2026-12-18 17:06:50,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:06:51,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:06:52,EB,EB L,W,N,car,matched
+2026-12-18 17:06:53,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:06:53,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:06:54,EB,EB L,W,N,car,matched
+2026-12-18 17:06:55,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:06:56,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:06:57,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:06:57,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:06:57,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:06:58,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:07:01,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:07:02,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:07:03,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:07:04,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:07:06,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:07:07,EB,EB L,W,N,car,matched
+2026-12-18 17:07:07,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:07:08,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:07:09,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:07:09,EB,EB L,W,N,car,seen
+2026-12-18 17:07:10,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:07:12,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:07:14,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:07:15,EB,EB T,W,E,truck,entry from signal
+2026-12-18 17:07:17,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:07:17,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:07:19,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:07:22,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:07:23,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:07:25,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:07:26,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:07:32,WB,WB L,E,S,car,seen
+2026-12-18 17:07:32,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:07:33,WB,WB T,E,W,car,matched
+2026-12-18 17:07:37,WB,WB T,E,W,car,seen
+2026-12-18 17:07:40,WB,WB R,E,N,car,matched
+2026-12-18 17:07:43,WB,WB T,E,W,car,seen
+2026-12-18 17:07:49,WB,WB T,E,W,car,matched
+2026-12-18 17:07:49,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:07:51,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:07:56,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:07:57,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:07:57,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:08:01,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:08:04,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:08:04,SB,SB T,N,S,car,matched
+2026-12-18 17:08:05,WB,WB R,E,N,car,matched
+2026-12-18 17:08:06,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:08:15,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:16,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:16,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:16,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:17,NB,NB T,S,N,car,seen
+2026-12-18 17:08:17,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:17,NB,NB T,S,N,car,seen
+2026-12-18 17:08:19,NB,NB T,S,N,car,seen
+2026-12-18 17:08:20,NB,NB T,S,N,car,seen
+2026-12-18 17:08:20,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:21,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:21,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:21,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:23,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:23,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:23,NB,NB T,S,N,car,seen
+2026-12-18 17:08:23,NB,NB T,S,N,car,seen
+2026-12-18 17:08:24,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:24,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:25,NB,NB T,S,N,car,seen
+2026-12-18 17:08:27,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:08:27,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:27,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:08:29,NB,NB T,S,N,car,seen
+2026-12-18 17:08:29,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:08:31,NB,NB T,S,N,car,seen
+2026-12-18 17:08:31,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:31,SB,SB T,N,S,car,seen
+2026-12-18 17:08:32,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:08:40,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:40,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:41,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:41,SB,SB T,N,S,car,seen
+2026-12-18 17:08:41,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:08:41,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:08:42,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:08:43,SB,SB T,N,S,car,seen
+2026-12-18 17:08:44,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:08:45,SB,SB T,N,S,car,seen
+2026-12-18 17:08:45,NB,NB T,S,N,car,seen
+2026-12-18 17:08:46,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:08:49,SB,SB T,N,S,car,matched
+2026-12-18 17:08:51,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:08:53,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:08:54,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:09:07,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:09:09,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:09:11,EB,EB L,W,N,car,seen
+2026-12-18 17:09:11,EB,EB L,W,N,car,entry from signal
+2026-12-18 17:09:11,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:09:12,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:09:13,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:09:13,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:09:14,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:09:17,EB,EB L,W,N,car,seen
+2026-12-18 17:09:18,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:09:18,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:09:19,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:09:23,EB,EB L,W,N,car,matched
+2026-12-18 17:09:26,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:09:27,EB,EB L,W,N,car,seen
+2026-12-18 17:09:31,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:09:32,EB,EB L,W,N,car,entry from signal
+2026-12-18 17:09:33,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:09:33,EB,EB L,W,N,car,seen
+2026-12-18 17:09:34,EB,EB L,W,N,car,seen
+2026-12-18 17:09:35,EB,EB L,W,N,car,seen
+2026-12-18 17:09:38,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:09:38,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:09:39,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:09:40,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:09:41,EB,EB L,W,N,car,seen
+2026-12-18 17:09:43,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:09:44,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:09:44,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:09:45,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:09:45,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:09:46,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:09:51,WB,WB L,E,S,car,seen
+2026-12-18 17:09:54,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:09:55,WB,WB L,E,S,car,seen
+2026-12-18 17:10:00,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:10:02,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:10:03,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:10:04,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:10:09,WB,WB R,E,N,car,seen
+2026-12-18 17:10:09,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:10:13,WB,WB T,E,W,car,matched
+2026-12-18 17:10:14,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:10:17,WB,WB T,E,W,car,seen
+2026-12-18 17:10:18,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:10:19,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:10:21,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:10:23,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:10:23,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:10:24,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:10:29,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:10:36,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:10:36,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:10:36,NB,NB T,S,N,car,seen
+2026-12-18 17:10:36,NB,NB T,S,N,car,matched
+2026-12-18 17:10:39,NB,NB T,S,N,car,seen
+2026-12-18 17:10:39,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:10:41,NB,NB T,S,N,car,seen
+2026-12-18 17:10:43,NB,NB T,S,N,car,seen
+2026-12-18 17:10:43,NB,NB T,S,N,car,seen
+2026-12-18 17:10:44,NB,NB T,S,N,car,seen
+2026-12-18 17:10:45,NB,NB T,S,N,car,seen
+2026-12-18 17:10:45,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:10:46,NB,NB T,S,N,car,seen
+2026-12-18 17:10:46,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:10:47,NB,NB T,S,N,car,seen
+2026-12-18 17:10:49,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:10:49,SB,SB T,N,S,car,seen
+2026-12-18 17:10:50,NB,NB T,S,N,car,matched
+2026-12-18 17:10:51,SB,SB T,N,S,car,seen
+2026-12-18 17:10:52,NB,NB T,S,N,car,seen
+2026-12-18 17:10:53,SB,SB T,N,S,car,matched
+2026-12-18 17:10:54,NB,NB T,S,N,car,matched
+2026-12-18 17:10:55,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:10:56,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:10:56,SB,SB T,N,S,car,seen
+2026-12-18 17:10:58,WB,WB R,E,N,car,seen
+2026-12-18 17:10:58,NB,NB T,S,N,car,seen
+2026-12-18 17:10:58,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:10:59,SB,SB T,N,S,car,seen
+2026-12-18 17:10:59,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:11:00,SB,SB T,N,S,car,seen
+2026-12-18 17:11:01,NB,NB T,S,N,car,matched
+2026-12-18 17:11:03,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:11:03,SB,SB T,N,S,car,seen
+2026-12-18 17:11:04,SB,SB T,N,S,car,seen
+2026-12-18 17:11:06,SB,SB T,N,S,car,seen
+2026-12-18 17:11:07,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:11:08,SB,SB T,N,S,car,seen
+2026-12-18 17:11:09,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:11:10,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:11:12,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:11:12,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:11:14,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:11:16,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:11:17,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:11:18,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:11:29,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:29,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:11:29,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:11:30,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:30,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:31,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:31,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:33,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:33,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:33,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:11:34,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:37,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:11:37,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:37,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:11:37,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:37,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:39,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:40,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:41,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:11:41,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:42,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:43,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:44,EB,EB L,W,N,car,seen
+2026-12-18 17:11:45,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:46,EB,EB L,W,N,car,seen
+2026-12-18 17:11:47,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:49,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:49,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:51,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:51,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:52,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:54,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:11:56,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:57,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:11:57,EB,EB L,W,N,car,seen
+2026-12-18 17:11:59,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:12:00,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:12:00,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:12:02,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:12:04,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:12:09,WB,WB L,E,S,car,seen
+2026-12-18 17:12:12,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:12:14,WB,WB L,E,S,car,seen
+2026-12-18 17:12:15,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:12:16,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:12:17,WB,WB L,E,S,truck,matched
+2026-12-18 17:12:17,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:12:19,WB,WB T,E,W,car,matched
+2026-12-18 17:12:20,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:12:21,WB,WB T,E,W,car,seen
+2026-12-18 17:12:23,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:12:23,WB,WB T,E,W,car,seen
+2026-12-18 17:12:26,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:12:28,WB,WB T,E,W,truck,exit predicted
+2026-12-18 17:12:29,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:12:30,WB,WB R,E,N,car,matched
+2026-12-18 17:12:35,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:12:36,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:12:36,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:12:38,WB,WB R,E,N,car,matched
+2026-12-18 17:12:39,WB,WB R,E,N,car,seen
+2026-12-18 17:12:55,SB,SB T,N,S,car,matched
+2026-12-18 17:12:56,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:12:56,NB,NB T,S,N,car,seen
+2026-12-18 17:12:56,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:12:56,NB,NB T,S,N,car,matched
+2026-12-18 17:12:57,NB,NB T,S,N,car,matched
+2026-12-18 17:12:57,NB,NB T,S,N,car,seen
+2026-12-18 17:12:58,NB,NB T,S,N,car,seen
+2026-12-18 17:12:58,SB,SB T,N,S,car,matched
+2026-12-18 17:12:59,NB,NB T,S,N,car,seen
+2026-12-18 17:13:00,NB,NB T,S,N,car,seen
+2026-12-18 17:13:00,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:13:00,NB,NB T,S,N,car,matched
+2026-12-18 17:13:01,NB,NB T,S,N,car,seen
+2026-12-18 17:13:03,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:13:06,NB,NB T,S,N,car,seen
+2026-12-18 17:13:06,NB,NB T,S,N,car,matched
+2026-12-18 17:13:07,NB,NB T,S,N,car,matched
+2026-12-18 17:13:07,NB,NB T,S,N,car,matched
+2026-12-18 17:13:07,NB,NB T,S,N,car,seen
+2026-12-18 17:13:09,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:13:09,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:13:11,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:13:13,NB,NB T,S,N,car,seen
+2026-12-18 17:13:15,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:13:15,SB,SB T,N,S,car,seen
+2026-12-18 17:13:16,NB,NB T,S,N,car,seen
+2026-12-18 17:13:18,NB,NB T,S,N,car,seen
+2026-12-18 17:13:18,SB,SB T,N,S,car,seen
+2026-12-18 17:13:20,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:13:24,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:13:24,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:13:26,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:13:27,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:13:27,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:13:27,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:13:29,NB,NB T,S,N,car,matched
+2026-12-18 17:13:31,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:13:35,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:13:49,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:13:49,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:13:50,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:13:51,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:13:51,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:13:52,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:13:52,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:13:54,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:13:54,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:13:56,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:13:57,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:13:58,EB,EB L,W,N,car,seen
+2026-12-18 17:13:58,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:13:59,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:14:01,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:14:01,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:14:01,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:14:03,EB,EB L,W,N,car,seen
+2026-12-18 17:14:05,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:14:05,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:14:05,EB,EB L,W,N,car,seen
+2026-12-18 17:14:06,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:14:07,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:14:07,EB,EB L,W,N,car,matched
+2026-12-18 17:14:08,EB,EB L,W,N,car,seen
+2026-12-18 17:14:11,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:14:13,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:14:13,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:14:15,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:14:16,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:14:17,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:14:17,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:14:18,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:14:18,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:14:20,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:14:21,EB,EB L,W,N,car,seen
+2026-12-18 17:14:23,EB,EB R,W,S,car,entry from signal
+2026-12-18 17:14:23,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:14:25,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:14:29,WB,WB R,E,N,car,matched
+2026-12-18 17:14:32,WB,WB T,E,W,car,matched
+2026-12-18 17:14:34,WB,WB T,E,W,car,seen
+2026-12-18 17:14:35,WB,WB T,E,W,car,matched
+2026-12-18 17:14:35,SB,SB T,N,S,car,seen
+2026-12-18 17:14:36,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:14:36,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:14:37,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:14:38,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:14:39,WB,WB T,E,W,car,matched
+2026-12-18 17:14:42,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:14:42,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:14:48,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:14:49,WB,WB L,E,S,car,matched
+2026-12-18 17:14:51,SB,SB T,N,S,car,seen
+2026-12-18 17:14:57,WB,WB T,E,W,car,matched
+2026-12-18 17:15:00,WB,WB R,E,N,car,seen
+2026-12-18 17:15:08,WB,WB T,E,W,car,seen
+2026-12-18 17:15:15,NB,NB T,S,N,car,seen
+2026-12-18 17:15:16,NB,NB T,S,N,car,seen
+2026-12-18 17:15:16,NB,NB T,S,N,car,matched
+2026-12-18 17:15:16,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:15:16,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:15:16,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:15:17,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:15:17,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:15:17,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:15:18,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:15:18,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:15:18,NB,NB T,S,N,car,seen
+2026-12-18 17:15:19,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:15:20,NB,NB T,S,N,car,seen
+2026-12-18 17:15:20,NB,NB T,S,N,car,matched
+2026-12-18 17:15:22,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:15:22,NB,NB T,S,N,car,matched
+2026-12-18 17:15:25,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:15:25,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:15:27,NB,NB T,S,N,car,seen
+2026-12-18 17:15:31,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:15:31,NB,NB T,S,N,car,seen
+2026-12-18 17:15:32,NB,NB T,S,N,car,seen
+2026-12-18 17:15:33,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:15:34,NB,NB T,S,N,car,matched
+2026-12-18 17:15:34,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:15:35,NB,NB T,S,N,car,matched
+2026-12-18 17:15:35,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:15:36,NB,NB T,S,N,car,seen
+2026-12-18 17:15:36,SB,SB T,N,S,car,seen
+2026-12-18 17:15:37,NB,NB T,S,N,car,seen
+2026-12-18 17:15:38,NB,NB T,S,N,car,matched
+2026-12-18 17:15:39,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:15:40,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:15:41,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:15:43,NB,NB T,S,N,car,seen
+2026-12-18 17:15:45,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:15:51,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:15:52,SB,SB T,N,S,car,seen
+2026-12-18 17:15:54,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:15:54,NB,NB T,S,N,car,seen
+2026-12-18 17:15:54,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:15:55,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:15:55,NB,NB T,S,N,car,seen
+2026-12-18 17:15:56,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:15:58,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:15:59,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:16:07,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:16:09,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:16:09,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:16:10,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:16:12,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:16:12,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:16:14,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:16:14,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:16:15,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:16:15,EB,EB R,W,S,car,entry from signal
+2026-12-18 17:16:16,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:16:18,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:16:20,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:16:20,EB,EB L,W,N,car,matched
+2026-12-18 17:16:21,EB,EB R,W,S,car,entry from signal
+2026-12-18 17:16:25,EB,EB L,W,N,car,matched
+2026-12-18 17:16:25,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:16:27,EB,EB L,W,N,car,seen
+2026-12-18 17:16:27,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:16:29,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:16:29,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:16:30,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:16:32,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:16:35,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:16:39,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:16:42,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:16:44,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:16:53,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:16:54,SB,SB T,N,S,car,seen
+2026-12-18 17:16:55,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:16:55,WB,WB T,E,W,car,seen
+2026-12-18 17:16:56,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:16:57,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:17:07,WB,WB T,E,W,car,matched
+2026-12-18 17:17:09,WB,WB T,E,W,car,seen
+2026-12-18 17:17:10,WB,WB L,E,S,car,matched
+2026-12-18 17:17:21,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:17:30,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:17:34,NB,NB T,S,N,car,seen
+2026-12-18 17:17:35,NB,NB T,S,N,car,seen
+2026-12-18 17:17:37,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:17:37,NB,NB T,S,N,car,seen
+2026-12-18 17:17:37,NB,NB T,S,N,car,seen
+2026-12-18 17:17:39,NB,NB T,S,N,car,seen
+2026-12-18 17:17:41,NB,NB T,S,N,car,seen
+2026-12-18 17:17:42,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:17:42,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:17:42,NB,NB T,S,N,car,seen
+2026-12-18 17:17:42,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:17:44,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:17:44,NB,NB T,S,N,car,seen
+2026-12-18 17:17:45,NB,NB T,S,N,car,matched
+2026-12-18 17:17:45,NB,NB T,S,N,car,matched
+2026-12-18 17:17:45,NB,NB T,S,N,car,seen
+2026-12-18 17:17:45,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:17:46,NB,NB T,S,N,car,matched
+2026-12-18 17:17:47,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:17:47,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:17:54,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:17:54,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:17:54,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:17:55,NB,NB T,S,N,car,seen
+2026-12-18 17:17:56,SB,SB T,N,S,car,matched
+2026-12-18 17:17:57,NB,NB T,S,N,car,matched
+2026-12-18 17:17:58,SB,SB T,N,S,car,seen
+2026-12-18 17:18:00,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:18:00,SB,SB T,N,S,car,seen
+2026-12-18 17:18:02,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:18:03,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:18:04,NB,NB T,S,N,car,seen
+2026-12-18 17:18:05,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:18:06,NB,NB T,S,N,car,seen
+2026-12-18 17:18:07,NB,NB T,S,N,car,seen
+2026-12-18 17:18:08,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:18:10,SB,SB T,N,S,car,seen
+2026-12-18 17:18:10,NB,NB T,S,N,car,seen
+2026-12-18 17:18:10,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:18:12,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:18:13,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:18:15,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:18:15,NB,NB T,S,N,car,matched
+2026-12-18 17:18:16,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:18:17,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:18:26,EB,EB L,W,N,car,seen
+2026-12-18 17:18:29,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:18:29,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:18:30,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:18:30,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:18:34,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:18:35,EB,EB L,W,N,car,seen
+2026-12-18 17:18:36,EB,EB R,W,S,car,entry from signal
+2026-12-18 17:18:39,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:18:40,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:18:40,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:18:40,EB,EB L,W,N,car,seen
+2026-12-18 17:18:41,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:18:41,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:18:42,EB,EB L,W,N,car,seen
+2026-12-18 17:18:44,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:18:45,EB,EB L,W,N,car,matched
+2026-12-18 17:18:47,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:18:47,EB,EB L,W,N,car,seen
+2026-12-18 17:18:49,EB,EB L,W,N,car,seen
+2026-12-18 17:18:53,EB,EB L,W,N,car,matched
+2026-12-18 17:18:59,EB,EB L,W,N,car,matched
+2026-12-18 17:19:04,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:19:05,EB,EB L,W,N,car,entry from signal
+2026-12-18 17:19:06,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:19:11,WB,WB L,E,S,car,seen
+2026-12-18 17:19:13,WB,WB T,E,W,car,matched
+2026-12-18 17:19:16,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:19:16,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:19:17,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:19:18,WB,WB T,E,W,car,seen
+2026-12-18 17:19:22,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:19:22,WB,WB R,E,N,car,matched
+2026-12-18 17:19:38,WB,WB T,E,W,car,seen
+2026-12-18 17:19:42,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:19:47,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:19:50,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:19:54,NB,NB T,S,N,car,seen
+2026-12-18 17:19:55,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:19:56,NB,NB T,S,N,car,matched
+2026-12-18 17:19:56,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:19:58,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:19:58,NB,NB T,S,N,car,seen
+2026-12-18 17:19:58,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:19:59,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:19:59,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:20:00,NB,NB T,S,N,car,seen
+2026-12-18 17:20:00,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:20:02,NB,NB T,S,N,car,seen
+2026-12-18 17:20:02,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:20:03,NB,NB T,S,N,car,seen
+2026-12-18 17:20:04,NB,NB T,S,N,car,matched
+2026-12-18 17:20:05,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:20:05,NB,NB T,S,N,car,seen
+2026-12-18 17:20:06,NB,NB T,S,N,car,seen
+2026-12-18 17:20:06,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:20:07,NB,NB T,S,N,car,matched
+2026-12-18 17:20:08,NB,NB T,S,N,car,matched
+2026-12-18 17:20:09,SB,SB T,N,S,car,matched
+2026-12-18 17:20:10,SB,SB T,N,S,car,seen
+2026-12-18 17:20:10,NB,NB T,S,N,car,seen
+2026-12-18 17:20:14,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:20:16,NB,NB T,S,N,truck,seen
+2026-12-18 17:20:23,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:20:24,NB,NB T,S,N,car,matched
+2026-12-18 17:20:24,NB,NB T,S,N,car,matched
+2026-12-18 17:20:25,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:20:27,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:20:32,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:20:35,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:20:49,EB,EB L,W,N,car,matched
+2026-12-18 17:20:49,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:20:50,EB,EB L,W,N,car,seen
+2026-12-18 17:20:51,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:20:51,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:20:52,EB,EB L,W,N,car,seen
+2026-12-18 17:20:53,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:20:54,EB,EB L,W,N,car,matched
+2026-12-18 17:20:56,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:20:57,EB,EB L,W,N,car,entry from signal
+2026-12-18 17:20:57,EB,EB L,W,N,car,seen
+2026-12-18 17:20:59,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:20:59,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:21:01,EB,EB L,W,N,car,seen
+2026-12-18 17:21:02,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:21:02,WB,WB R,E,N,car,matched
+2026-12-18 17:21:03,EB,EB L,W,N,car,matched
+2026-12-18 17:21:07,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:21:09,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:21:11,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:21:17,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:21:19,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:21:21,EB,EB L,W,N,car,seen
+2026-12-18 17:21:23,EB,EB L,W,N,car,seen
+2026-12-18 17:21:23,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:21:24,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:21:25,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:21:26,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:21:28,WB,WB T,E,W,car,seen
+2026-12-18 17:21:30,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:21:30,WB,WB T,E,W,car,seen
+2026-12-18 17:21:30,WB,WB R,E,N,car,matched
+2026-12-18 17:21:33,WB,WB L,E,S,car,seen
+2026-12-18 17:21:36,WB,WB L,E,S,car,seen
+2026-12-18 17:21:36,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:21:40,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:21:40,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:21:43,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:21:46,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:21:47,WB,WB L,E,S,car,entry from signal
+2026-12-18 17:21:49,WB,WB T,E,W,car,seen
+2026-12-18 17:21:51,WB,WB T,E,W,car,matched
+2026-12-18 17:21:54,WB,WB T,E,W,car,matched
+2026-12-18 17:21:55,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:21:57,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:22:01,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:22:07,WB,WB T,E,W,car,seen
+2026-12-18 17:22:16,NB,NB T,S,N,car,seen
+2026-12-18 17:22:16,NB,NB T,S,N,car,seen
+2026-12-18 17:22:17,NB,NB T,S,N,car,matched
+2026-12-18 17:22:19,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:22:20,NB,NB T,S,N,car,seen
+2026-12-18 17:22:20,NB,NB T,S,N,car,seen
+2026-12-18 17:22:20,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:22:22,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:22:22,NB,NB T,S,N,car,seen
+2026-12-18 17:22:22,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:22:22,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:22:23,NB,NB T,S,N,car,seen
+2026-12-18 17:22:23,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:22:23,SB,SB T,N,S,car,seen
+2026-12-18 17:22:25,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:22:26,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:22:26,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:22:27,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:22:31,NB,NB T,S,N,car,seen
+2026-12-18 17:22:32,NB,NB T,S,N,car,seen
+2026-12-18 17:22:32,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:22:33,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:22:34,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:22:34,NB,NB T,S,N,car,seen
+2026-12-18 17:22:35,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:22:36,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:22:38,SB,SB T,N,S,car,seen
+2026-12-18 17:22:38,NB,NB T,S,N,car,matched
+2026-12-18 17:22:39,SB,SB T,N,S,car,seen
+2026-12-18 17:22:41,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:22:41,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:22:41,NB,NB T,S,N,car,matched
+2026-12-18 17:22:43,NB,NB T,S,N,car,seen
+2026-12-18 17:22:44,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:22:44,NB,NB T,S,N,car,matched
+2026-12-18 17:22:45,SB,SB T,N,S,car,seen
+2026-12-18 17:22:46,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:22:47,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:22:47,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:22:48,SB,SB T,N,S,car,seen
+2026-12-18 17:22:48,NB,NB T,S,N,car,seen
+2026-12-18 17:22:49,NB,NB T,S,N,car,matched
+2026-12-18 17:22:49,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:22:52,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:22:54,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:22:54,SB,SB T,N,S,car,seen
+2026-12-18 17:23:08,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:09,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:10,EB,EB L,W,N,car,seen
+2026-12-18 17:23:11,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:11,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:12,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:13,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:23:13,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:15,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:15,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:16,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:23:16,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:17,EB,EB L,W,N,car,seen
+2026-12-18 17:23:18,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:23:18,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:20,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:21,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:21,EB,EB L,W,N,car,matched
+2026-12-18 17:23:22,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:23:22,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:23,EB,EB L,W,N,car,seen
+2026-12-18 17:23:24,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:25,EB,EB L,W,N,car,seen
+2026-12-18 17:23:25,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:27,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:27,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:23:27,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:28,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:29,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:29,EB,EB L,W,N,car,matched
+2026-12-18 17:23:29,EB,EB L,W,N,car,seen
+2026-12-18 17:23:31,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:32,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:23:33,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:34,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:35,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:36,EB,EB L,W,N,car,seen
+2026-12-18 17:23:40,EB,EB L,W,N,car,seen
+2026-12-18 17:23:40,EB,EB R,W,S,car,entry from signal
+2026-12-18 17:23:42,EB,EB L,W,N,car,seen
+2026-12-18 17:23:44,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:23:53,WB,WB L,E,S,car,seen
+2026-12-18 17:23:53,WB,WB L,E,S,car,seen
+2026-12-18 17:23:55,WB,WB T,E,W,car,seen
+2026-12-18 17:23:56,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:23:56,WB,WB L,E,S,car,entry from signal
+2026-12-18 17:23:57,WB,WB T,E,W,car,matched
+2026-12-18 17:23:57,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:23:58,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:24:00,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:24:00,WB,WB L,E,S,car,seen
+2026-12-18 17:24:04,SB,SB T,N,S,car,seen
+2026-12-18 17:24:05,WB,WB T,E,W,car,matched
+2026-12-18 17:24:07,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:24:07,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:24:09,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:24:10,WB,WB T,E,W,car,matched
+2026-12-18 17:24:12,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:24:16,WB,WB T,E,W,car,seen
+2026-12-18 17:24:18,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:24:18,WB,WB R,E,N,car,seen
+2026-12-18 17:24:34,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:24:35,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:24:35,NB,NB T,S,N,car,matched
+2026-12-18 17:24:35,NB,NB T,S,N,car,seen
+2026-12-18 17:24:36,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:24:36,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:24:37,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:24:37,NB,NB T,S,N,car,seen
+2026-12-18 17:24:37,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:24:37,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:24:39,NB,NB T,S,N,car,matched
+2026-12-18 17:24:40,NB,NB T,S,N,car,matched
+2026-12-18 17:24:40,NB,NB T,S,N,car,matched
+2026-12-18 17:24:45,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:24:46,NB,NB T,S,N,car,matched
+2026-12-18 17:24:48,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:24:48,NB,NB T,S,N,car,seen
+2026-12-18 17:24:50,NB,NB T,S,N,car,matched
+2026-12-18 17:24:50,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:24:50,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:24:50,NB,NB T,S,N,car,seen
+2026-12-18 17:24:51,NB,NB T,S,N,car,seen
+2026-12-18 17:24:53,NB,NB T,S,N,car,seen
+2026-12-18 17:24:55,NB,NB T,S,N,car,matched
+2026-12-18 17:24:55,NB,NB T,S,N,car,matched
+2026-12-18 17:24:55,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:24:59,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:25:00,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:25:02,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:25:02,NB,NB T,S,N,car,seen
+2026-12-18 17:25:03,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:25:03,SB,SB T,N,S,car,seen
+2026-12-18 17:25:04,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:25:07,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:25:08,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:25:10,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:25:13,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:25:14,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:25:17,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:25:19,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:25:20,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:25:30,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:25:31,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:25:31,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:25:32,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:25:32,EB,EB L,W,N,car,matched
+2026-12-18 17:25:34,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:25:35,EB,EB L,W,N,car,seen
+2026-12-18 17:25:35,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:25:37,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:25:37,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:25:39,EB,EB L,W,N,car,seen
+2026-12-18 17:25:40,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:25:41,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:25:43,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:25:44,EB,EB L,W,N,car,matched
+2026-12-18 17:25:45,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:25:46,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:25:46,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:25:48,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:25:48,EB,EB L,W,N,car,seen
+2026-12-18 17:25:50,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:25:50,EB,EB L,W,N,car,seen
+2026-12-18 17:25:52,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:25:53,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:25:55,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:26:01,EB,EB L,W,N,car,seen
+2026-12-18 17:26:12,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:26:16,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:26:18,WB,WB T,E,W,car,matched
+2026-12-18 17:26:27,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:26:29,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:26:33,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:26:39,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:26:54,NB,NB T,S,N,car,seen
+2026-12-18 17:26:54,NB,NB T,S,N,car,seen
+2026-12-18 17:26:55,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:26:55,NB,NB T,S,N,car,seen
+2026-12-18 17:26:56,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:26:56,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:26:56,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:26:57,NB,NB T,S,N,car,seen
+2026-12-18 17:26:57,NB,NB T,S,N,car,seen
+2026-12-18 17:26:57,SB,SB T,N,S,car,seen
+2026-12-18 17:26:58,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:26:59,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:26:59,NB,NB T,S,N,car,seen
+2026-12-18 17:27:00,NB,NB T,S,N,car,matched
+2026-12-18 17:27:00,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:27:02,NB,NB T,S,N,car,matched
+2026-12-18 17:27:03,NB,NB T,S,N,car,seen
+2026-12-18 17:27:04,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:27:05,NB,NB T,S,N,car,seen
+2026-12-18 17:27:05,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:27:05,NB,NB T,S,N,car,seen
+2026-12-18 17:27:06,NB,NB T,S,N,car,seen
+2026-12-18 17:27:07,NB,NB T,S,N,car,matched
+2026-12-18 17:27:09,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:27:09,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:27:09,SB,SB T,N,S,car,seen
+2026-12-18 17:27:13,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:27:13,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:27:14,NB,NB T,S,N,car,seen
+2026-12-18 17:27:15,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:27:16,NB,NB T,S,N,car,seen
+2026-12-18 17:27:20,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:27:22,NB,NB T,S,N,car,seen
+2026-12-18 17:27:24,SB,SB T,N,S,car,seen
+2026-12-18 17:27:25,SB,SB T,N,S,car,seen
+2026-12-18 17:27:27,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:27:30,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:27:33,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:27:33,NB,NB T,S,N,car,seen
+2026-12-18 17:27:33,NB,NB T,S,N,car,seen
+2026-12-18 17:27:36,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:27:36,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:27:38,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:27:48,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:27:49,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:27:50,EB,EB L,W,N,car,seen
+2026-12-18 17:27:52,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:27:52,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:27:52,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:27:55,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:27:55,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:27:56,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:27:57,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:27:58,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:28:00,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:28:00,EB,EB L,W,N,car,seen
+2026-12-18 17:28:02,EB,EB L,W,N,car,seen
+2026-12-18 17:28:02,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:28:02,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:28:03,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:28:03,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:28:03,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:28:04,EB,EB L,W,N,car,seen
+2026-12-18 17:28:05,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:28:06,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:28:08,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:28:09,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:28:11,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:28:12,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:28:13,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:28:15,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:28:15,EB,EB L,W,N,car,seen
+2026-12-18 17:28:17,EB,EB R,W,S,car,entry from signal
+2026-12-18 17:28:18,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:28:20,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:28:31,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:28:31,WB,WB L,E,S,car,seen
+2026-12-18 17:28:36,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:28:40,WB,WB R,E,N,car,seen
+2026-12-18 17:28:41,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:28:47,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:28:53,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:28:56,WB,WB R,E,N,car,seen
+2026-12-18 17:28:56,WB,WB T,E,W,car,seen
+2026-12-18 17:28:57,WB,WB R,E,N,car,matched
+2026-12-18 17:28:59,WB,WB R,E,N,car,seen
+2026-12-18 17:29:03,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:29:05,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:29:06,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:29:10,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:29:14,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:29:15,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:29:15,NB,NB T,S,N,car,matched
+2026-12-18 17:29:15,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:29:17,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:29:17,NB,NB T,S,N,car,seen
+2026-12-18 17:29:17,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:29:18,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:29:18,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:29:19,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:29:19,NB,NB T,S,N,car,matched
+2026-12-18 17:29:19,NB,NB T,S,N,car,matched
+2026-12-18 17:29:19,SB,SB T,N,S,car,seen
+2026-12-18 17:29:19,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:29:21,SB,SB T,N,S,car,seen
+2026-12-18 17:29:21,NB,NB T,S,N,car,matched
+2026-12-18 17:29:23,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:29:23,NB,NB T,S,N,car,seen
+2026-12-18 17:29:27,NB,NB T,S,N,car,matched
+2026-12-18 17:29:28,NB,NB T,S,N,car,seen
+2026-12-18 17:29:29,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:29:30,NB,NB T,S,N,car,matched
+2026-12-18 17:29:30,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:29:31,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:29:33,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:29:33,NB,NB T,S,N,car,seen
+2026-12-18 17:29:37,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:29:38,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:29:40,SB,SB T,N,S,car,seen
+2026-12-18 17:29:42,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:29:42,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:29:45,WB,WB R,E,N,car,seen
+2026-12-18 17:29:48,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:29:48,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:29:49,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:29:57,SB,SB T,N,S,car,seen
+2026-12-18 17:30:05,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:30:11,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:30:11,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:30:12,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:30:14,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:30:15,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:30:15,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:30:15,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:30:16,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:30:16,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:30:17,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:30:17,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:30:18,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:30:18,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:30:20,EB,EB L,W,N,car,seen
+2026-12-18 17:30:22,EB,EB L,W,N,car,seen
+2026-12-18 17:30:22,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:30:23,EB,EB L,W,N,car,seen
+2026-12-18 17:30:24,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:30:25,EB,EB L,W,N,car,matched
+2026-12-18 17:30:26,EB,EB L,W,N,car,seen
+2026-12-18 17:30:27,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:30:30,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:30:30,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:30:33,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:30:34,EB,EB R,W,S,car,entry from signal
+2026-12-18 17:30:35,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:30:41,EB,EB L,W,N,car,seen
+2026-12-18 17:30:44,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:30:44,EB,EB L,W,N,car,seen
+2026-12-18 17:30:45,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:30:49,WB,WB T,E,W,car,matched
+2026-12-18 17:30:50,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:30:52,WB,WB T,E,W,car,seen
+2026-12-18 17:30:53,WB,WB T,E,W,car,matched
+2026-12-18 17:30:55,WB,WB R,E,N,car,matched
+2026-12-18 17:30:56,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:30:56,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:30:58,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:31:00,WB,WB R,E,N,car,seen
+2026-12-18 17:31:07,WB,WB T,E,W,car,seen
+2026-12-18 17:31:09,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:31:15,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:31:15,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:31:16,WB,WB T,E,W,car,matched
+2026-12-18 17:31:16,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:31:17,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:31:19,WB,WB T,E,W,car,seen
+2026-12-18 17:31:27,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:31:35,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:31:35,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:31:35,NB,NB T,S,N,car,seen
+2026-12-18 17:31:35,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:31:36,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:31:36,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:31:37,NB,NB T,S,N,car,matched
+2026-12-18 17:31:37,NB,NB T,S,N,car,seen
+2026-12-18 17:31:37,NB,NB T,S,N,car,seen
+2026-12-18 17:31:38,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:31:38,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:31:38,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:31:39,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:31:40,NB,NB T,S,N,car,seen
+2026-12-18 17:31:40,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:31:40,NB,NB T,S,N,car,seen
+2026-12-18 17:31:41,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:31:41,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:31:42,NB,NB T,S,N,car,seen
+2026-12-18 17:31:43,NB,NB T,S,N,car,seen
+2026-12-18 17:31:45,NB,NB T,S,N,car,seen
+2026-12-18 17:31:47,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:31:50,NB,NB T,S,N,car,matched
+2026-12-18 17:31:50,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:31:51,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:31:52,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:31:53,NB,NB T,S,N,car,seen
+2026-12-18 17:31:53,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:31:56,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:31:56,SB,SB T,N,S,car,seen
+2026-12-18 17:31:57,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:31:58,NB,NB T,S,N,car,seen
+2026-12-18 17:31:58,SB,SB T,N,S,car,seen
+2026-12-18 17:31:58,NB,NB T,S,N,car,seen
+2026-12-18 17:31:58,NB,NB T,S,N,car,matched
+2026-12-18 17:31:59,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:32:00,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:32:02,SB,SB T,N,S,car,seen
+2026-12-18 17:32:02,NB,NB T,S,N,car,seen
+2026-12-18 17:32:04,NB,NB T,S,N,car,seen
+2026-12-18 17:32:08,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:32:13,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:32:15,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:32:16,SB,SB T,N,S,car,matched
+2026-12-18 17:32:30,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:32:30,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:32:31,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:32:33,EB,EB L,W,N,car,matched
+2026-12-18 17:32:34,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:32:34,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:32:36,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:32:36,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:32:37,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:32:38,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:32:38,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:32:39,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:32:39,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:32:40,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:32:41,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:32:41,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:32:42,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:32:42,EB,EB L,W,N,car,seen
+2026-12-18 17:32:44,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:32:44,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:32:45,EB,EB L,W,N,car,entry from signal
+2026-12-18 17:32:45,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:32:46,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:32:47,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:32:47,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:32:48,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:32:48,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:32:48,EB,EB L,W,N,car,matched
+2026-12-18 17:32:51,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:32:52,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:32:55,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:32:56,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:32:58,EB,EB L,W,N,car,seen
+2026-12-18 17:33:01,EB,EB L,W,N,car,seen
+2026-12-18 17:33:03,EB,EB L,W,N,car,seen
+2026-12-18 17:33:05,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:33:10,WB,WB L,E,S,car,seen
+2026-12-18 17:33:12,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:33:12,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:33:13,WB,WB L,E,S,car,matched
+2026-12-18 17:33:14,WB,WB T,E,W,car,matched
+2026-12-18 17:33:16,WB,WB R,E,N,car,matched
+2026-12-18 17:33:16,SB,SB T,N,S,car,seen
+2026-12-18 17:33:16,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:33:18,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:33:27,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:33:27,WB,WB R,E,N,car,seen
+2026-12-18 17:33:29,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:33:32,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:33:35,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:33:36,WB,WB T,E,W,car,seen
+2026-12-18 17:33:39,WB,WB T,E,W,car,seen
+2026-12-18 17:33:42,WB,WB R,E,N,car,matched
+2026-12-18 17:33:43,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:33:55,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:33:55,NB,NB T,S,N,car,seen
+2026-12-18 17:33:56,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:33:58,NB,NB T,S,N,car,seen
+2026-12-18 17:33:59,NB,NB T,S,N,car,seen
+2026-12-18 17:33:59,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:34:00,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:34:00,NB,NB T,S,N,car,seen
+2026-12-18 17:34:00,NB,NB T,S,N,car,matched
+2026-12-18 17:34:01,NB,NB T,S,N,car,matched
+2026-12-18 17:34:01,NB,NB T,S,N,car,matched
+2026-12-18 17:34:02,NB,NB T,S,N,car,seen
+2026-12-18 17:34:04,NB,NB T,S,N,car,seen
+2026-12-18 17:34:06,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:34:06,NB,NB T,S,N,car,seen
+2026-12-18 17:34:06,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:34:07,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:34:07,SB,SB T,N,S,car,seen
+2026-12-18 17:34:07,NB,NB T,S,N,car,seen
+2026-12-18 17:34:07,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:34:07,NB,NB T,S,N,car,seen
+2026-12-18 17:34:10,NB,NB T,S,N,car,seen
+2026-12-18 17:34:12,NB,NB T,S,N,car,seen
+2026-12-18 17:34:14,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:34:14,NB,NB T,S,N,car,seen
+2026-12-18 17:34:15,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:34:16,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:34:17,NB,NB T,S,N,car,matched
+2026-12-18 17:34:18,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:34:23,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:34:23,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:34:24,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:34:30,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:34:30,NB,NB T,S,N,car,seen
+2026-12-18 17:34:32,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:34:34,NB,NB T,S,N,car,matched
+2026-12-18 17:34:35,NB,NB T,S,N,car,seen
+2026-12-18 17:34:36,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:34:36,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:34:36,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:34:46,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:34:48,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:34:50,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:34:51,EB,EB L,W,N,car,seen
+2026-12-18 17:34:51,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:34:52,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:34:52,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:34:53,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:34:53,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:34:54,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:34:55,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:34:56,EB,EB L,W,N,car,matched
+2026-12-18 17:34:57,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:34:58,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:34:58,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:34:59,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:35:00,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:00,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:35:02,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:02,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:03,EB,EB L,W,N,car,seen
+2026-12-18 17:35:04,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:05,EB,EB L,W,N,car,matched
+2026-12-18 17:35:06,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:07,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:35:07,EB,EB L,W,N,car,seen
+2026-12-18 17:35:08,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:09,EB,EB L,W,N,car,seen
+2026-12-18 17:35:09,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:10,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:35:10,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:35:11,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:13,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:13,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:13,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:15,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:18,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:19,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:21,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:21,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:22,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:23,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:35:28,WB,WB L,E,S,car,seen
+2026-12-18 17:35:31,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:35:31,WB,WB L,E,S,car,seen
+2026-12-18 17:35:32,WB,WB R,E,N,car,seen
+2026-12-18 17:35:33,WB,WB T,E,W,car,matched
+2026-12-18 17:35:34,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:35:36,WB,WB T,E,W,car,seen
+2026-12-18 17:35:41,WB,WB T,E,W,car,matched
+2026-12-18 17:35:41,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:35:44,WB,WB T,E,W,car,seen
+2026-12-18 17:35:48,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:35:50,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:35:57,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:36:02,WB,WB L,E,S,car,seen
+2026-12-18 17:36:03,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:36:16,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:36:16,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:36:16,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:36:16,NB,NB T,S,N,car,seen
+2026-12-18 17:36:16,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:36:17,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:36:18,NB,NB T,S,N,car,matched
+2026-12-18 17:36:18,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:36:18,NB,NB T,S,N,car,seen
+2026-12-18 17:36:19,SB,SB T,N,S,car,seen
+2026-12-18 17:36:19,NB,NB T,S,N,car,seen
+2026-12-18 17:36:19,NB,NB T,S,N,car,seen
+2026-12-18 17:36:21,NB,NB T,S,N,car,seen
+2026-12-18 17:36:22,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:36:22,NB,NB T,S,N,car,matched
+2026-12-18 17:36:23,SB,SB T,N,S,car,seen
+2026-12-18 17:36:25,NB,NB T,S,N,car,seen
+2026-12-18 17:36:28,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:36:28,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:36:28,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:36:29,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:36:29,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:36:30,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:36:30,NB,NB T,S,N,car,seen
+2026-12-18 17:36:30,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:36:31,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:36:35,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:36:37,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:36:38,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:36:39,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:36:40,NB,NB T,S,N,truck,matched
+2026-12-18 17:36:41,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:36:53,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:37:09,EB,EB L,W,N,car,seen
+2026-12-18 17:37:10,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:10,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:37:11,EB,EB L,W,N,car,seen
+2026-12-18 17:37:11,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:12,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:37:13,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:14,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:15,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:37:15,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:37:15,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:16,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:18,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:18,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:37:19,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:20,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:20,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:21,EB,EB L,W,N,car,matched
+2026-12-18 17:37:23,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:37:23,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:23,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:23,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:37:24,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:25,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:25,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:37:26,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:27,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:37:27,EB,EB L,W,N,car,seen
+2026-12-18 17:37:27,EB,EB L,W,N,car,seen
+2026-12-18 17:37:27,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:37:29,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:30,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:30,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:37:32,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:33,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:34,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:34,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:37:37,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:38,EB,EB L,W,N,car,seen
+2026-12-18 17:37:41,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:37:43,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:44,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:37:46,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:37:48,WB,WB T,E,W,car,matched
+2026-12-18 17:37:49,WB,WB L,E,S,car,seen
+2026-12-18 17:37:50,WB,WB L,E,S,car,seen
+2026-12-18 17:37:50,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:37:52,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:37:53,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:37:53,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:37:54,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:37:55,WB,WB R,E,N,car,matched
+2026-12-18 17:37:56,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:37:57,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:37:58,WB,WB R,E,N,car,matched
+2026-12-18 17:37:58,WB,WB T,E,W,car,seen
+2026-12-18 17:38:00,WB,WB R,E,N,car,seen
+2026-12-18 17:38:04,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:38:33,NB,NB T,S,N,car,seen
+2026-12-18 17:38:35,NB,NB T,S,N,car,matched
+2026-12-18 17:38:36,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:38:36,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:38:36,NB,NB T,S,N,car,seen
+2026-12-18 17:38:37,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:38:37,NB,NB T,S,N,car,matched
+2026-12-18 17:38:38,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:38:38,NB,NB T,S,N,car,matched
+2026-12-18 17:38:38,NB,NB T,S,N,car,matched
+2026-12-18 17:38:40,NB,NB T,S,N,car,seen
+2026-12-18 17:38:41,NB,NB T,S,N,car,matched
+2026-12-18 17:38:41,NB,NB T,S,N,car,seen
+2026-12-18 17:38:44,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:38:44,NB,NB T,S,N,car,seen
+2026-12-18 17:38:45,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:38:46,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:38:46,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:38:46,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:38:47,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:38:47,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:38:51,NB,NB T,S,N,car,seen
+2026-12-18 17:38:53,NB,NB T,S,N,car,seen
+2026-12-18 17:38:54,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:38:56,NB,NB T,S,N,car,seen
+2026-12-18 17:38:57,NB,NB T,S,N,car,seen
+2026-12-18 17:38:58,NB,NB T,S,N,car,seen
+2026-12-18 17:39:00,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:39:09,NB,NB T,S,N,car,seen
+2026-12-18 17:39:13,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:39:14,NB,NB T,S,N,car,seen
+2026-12-18 17:39:15,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:39:28,EB,EB L,W,N,car,seen
+2026-12-18 17:39:30,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:39:30,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:39:33,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:39:34,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:39:34,EB,EB L,W,N,car,seen
+2026-12-18 17:39:34,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:39:37,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:39:37,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:39:40,EB,EB L,W,N,car,matched
+2026-12-18 17:39:41,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:39:41,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:39:42,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:39:45,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:39:46,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:39:47,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:39:48,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:39:50,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:39:51,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:39:52,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:39:53,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:39:53,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:39:54,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:39:55,EB,EB L,W,N,car,seen
+2026-12-18 17:39:56,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:39:57,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:40:09,WB,WB T,E,W,car,seen
+2026-12-18 17:40:10,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:40:17,WB,WB T,E,W,car,seen
+2026-12-18 17:40:18,WB,WB T,E,W,car,seen
+2026-12-18 17:40:30,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:40:30,WB,WB T,E,W,car,seen
+2026-12-18 17:40:35,WB,WB L,E,S,car,entry from signal
+2026-12-18 17:40:37,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:40:54,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:40:55,NB,NB T,S,N,car,seen
+2026-12-18 17:40:56,NB,NB T,S,N,car,seen
+2026-12-18 17:40:56,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:40:56,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:40:57,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:40:57,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:40:58,NB,NB T,S,N,car,seen
+2026-12-18 17:40:58,SB,SB T,N,S,car,seen
+2026-12-18 17:40:58,NB,NB T,S,N,car,matched
+2026-12-18 17:40:58,NB,NB T,S,N,car,matched
+2026-12-18 17:40:59,SB,SB T,N,S,car,seen
+2026-12-18 17:41:00,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:41:00,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:41:01,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:41:03,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:41:03,NB,NB T,S,N,car,seen
+2026-12-18 17:41:04,NB,NB T,S,N,car,seen
+2026-12-18 17:41:05,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:41:06,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:41:08,NB,NB T,S,N,car,seen
+2026-12-18 17:41:12,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:41:14,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:41:14,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:41:14,NB,NB T,S,N,car,seen
+2026-12-18 17:41:15,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:41:16,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:41:16,NB,NB T,S,N,truck,exit predicted
+2026-12-18 17:41:17,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:41:18,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:41:19,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:41:21,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:41:21,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:41:22,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:41:23,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:41:24,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:41:25,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:41:28,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:41:28,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:41:29,NB,NB T,S,N,car,seen
+2026-12-18 17:41:29,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:41:31,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:41:33,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:41:34,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:41:37,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:41:37,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:41:47,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:41:50,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:41:51,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:41:52,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:41:54,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:41:54,EB,EB L,W,N,car,seen
+2026-12-18 17:41:54,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:41:55,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:41:56,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:41:57,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:41:57,EB,EB L,W,N,car,seen
+2026-12-18 17:41:58,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:42:00,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:42:03,EB,EB L,W,N,car,matched
+2026-12-18 17:42:03,EB,EB L,W,N,car,entry from signal
+2026-12-18 17:42:04,EB,EB L,W,N,car,entry from signal
+2026-12-18 17:42:06,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:42:06,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:42:08,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:42:09,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:42:09,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:42:10,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:42:11,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:42:12,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:42:12,EB,EB L,W,N,car,entry from signal
+2026-12-18 17:42:13,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:42:14,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:42:14,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:42:14,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:42:15,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:42:19,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:42:21,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:42:22,EB,EB R,W,S,car,entry from signal
+2026-12-18 17:42:23,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:42:24,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:42:25,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:42:30,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:42:33,WB,WB T,E,W,car,matched
+2026-12-18 17:42:34,WB,WB R,E,N,car,entry from signal
+2026-12-18 17:42:36,WB,WB T,E,W,car,matched
+2026-12-18 17:42:36,WB,WB R,E,N,car,matched
+2026-12-18 17:42:38,WB,WB T,E,W,car,matched
+2026-12-18 17:42:42,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:43:06,NB,NB T,S,N,car,matched
+2026-12-18 17:43:06,NB,NB T,S,N,car,matched
+2026-12-18 17:43:07,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:43:08,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:43:08,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:43:08,NB,NB T,S,N,car,matched
+2026-12-18 17:43:08,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:43:09,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:43:09,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:43:09,NB,NB T,S,N,car,matched
+2026-12-18 17:43:09,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:43:10,NB,NB T,S,N,car,matched
+2026-12-18 17:43:10,NB,NB T,S,N,car,seen
+2026-12-18 17:43:11,NB,NB T,S,N,car,seen
+2026-12-18 17:43:12,SB,SB T,N,S,car,seen
+2026-12-18 17:43:13,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:43:14,SB,SB T,N,S,car,seen
+2026-12-18 17:43:15,NB,NB T,S,N,car,matched
+2026-12-18 17:43:16,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:43:17,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:43:18,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:43:18,SB,SB T,N,S,car,seen
+2026-12-18 17:43:19,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:43:19,NB,NB T,S,N,car,seen
+2026-12-18 17:43:20,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:43:23,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:43:24,NB,NB T,S,N,car,entry from signal
+2026-12-18 17:43:24,NB,NB T,S,N,car,matched
+2026-12-18 17:43:24,SB,SB T,N,S,car,seen
+2026-12-18 17:43:25,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:43:25,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:43:27,SB,SB T,N,S,car,seen
+2026-12-18 17:43:29,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:43:29,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:43:30,SB,SB T,N,S,car,matched
+2026-12-18 17:43:31,NB,NB T,S,N,car,matched
+2026-12-18 17:43:32,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:43:33,NB,NB T,S,N,car,seen
+2026-12-18 17:43:36,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:43:38,SB,SB T,N,S,car,seen
+2026-12-18 17:43:39,NB,NB T,S,N,car,seen
+2026-12-18 17:43:41,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:43:41,SB,SB T,N,S,car,entry from signal
+2026-12-18 17:43:41,NB,NB T,S,N,car,seen
+2026-12-18 17:43:43,NB,NB T,S,N,car,seen
+2026-12-18 17:43:43,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:43:43,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:43:44,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:43:44,NB,NB T,S,N,car,seen
+2026-12-18 17:43:44,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:43:45,NB,NB T,S,N,car,exit predicted
+2026-12-18 17:43:47,SB,SB T,N,S,car,seen
+2026-12-18 17:43:47,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:43:49,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:43:49,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:43:53,SB,SB T,N,S,car,matched
+2026-12-18 17:43:55,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:43:56,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:43:57,SB,SB T,N,S,car,exit predicted
+2026-12-18 17:44:09,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:09,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:44:10,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:13,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:14,EB,EB L,W,N,car,seen
+2026-12-18 17:44:15,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:16,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:44:17,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:17,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:18,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:18,EB,EB L,W,N,car,seen
+2026-12-18 17:44:19,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:20,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:44:20,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:21,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:22,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:44:23,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:24,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:44:24,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:26,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:44:26,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:29,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:29,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:44:31,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:44:31,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:44:34,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:34,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:44:34,EB,EB L,W,N,car,exit predicted
+2026-12-18 17:44:36,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:39,EB,EB L,W,N,car,seen
+2026-12-18 17:44:42,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:44,EB,EB T,W,E,car,entry from signal
+2026-12-18 17:44:50,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:44:54,WB,WB T,E,W,car,matched
+2026-12-18 17:44:57,WB,WB T,E,W,car,exit predicted
+2026-12-18 17:44:59,WB,WB T,E,W,car,exit predicted

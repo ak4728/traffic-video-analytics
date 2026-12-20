@@ -1,0 +1,132 @@
+{
+  "stopped_px_per_s": 2.0,
+  "approaches": [
+    {
+      "name": "US 9 NB (toward the camera, past the intersection)",
+      "note": "Measured as vehicles leave the intersection, where the bottom of each vehicle's box crosses, because the stop line is about 60 m from the camera; queued vehicles are inferred from the discharge platoon. Vehicles that turned in from Georgia Tavern Rd or Hulses Corner Rd cross the same line on their own green and are marked as side-street traffic. Only 07:00-09:00 and 16:00-18:00 were tracked.",
+      "point": "bottom",
+      "p1": [
+        150,
+        300
+      ],
+      "p2": [
+        636,
+        300
+      ],
+      "count_direction": "down",
+      "lanes": [
+        {
+          "name": "Lane 1 (median)",
+          "u": [
+            0.7,
+            1.0
+          ]
+        },
+        {
+          "name": "Lane 2",
+          "u": [
+            0.4,
+            0.7
+          ]
+        },
+        {
+          "name": "Lane 3 (kerb side)",
+          "u": [
+            0.0,
+            0.4
+          ]
+        }
+      ],
+      "mainline_origin": {
+        "x": [
+          100,
+          345
+        ],
+        "y": [
+          -500,
+          2000
+        ]
+      },
+      "queue_method": "platoon"
+    },
+    {
+      "name": "Georgia Tavern Rd WB (just past the stop line)",
+      "note": "The stop line is at the left edge of the picture, so the queue itself is out of view; vehicles are measured as they come into the picture, and queued vehicles are inferred from the discharge platoon. Lane 3 is mostly right turns, which also go on red. Only 07:00-09:00 and 16:00-18:00 were tracked.",
+      "point": "bottom",
+      "p1": [
+        30,
+        209
+      ],
+      "p2": [
+        30,
+        262
+      ],
+      "count_direction": "right",
+      "lanes": [
+        {
+          "name": "Lane 1 (centre-line side)",
+          "u": [
+            0.0,
+            0.3
+          ]
+        },
+        {
+          "name": "Lane 2",
+          "u": [
+            0.3,
+            0.56
+          ]
+        },
+        {
+          "name": "Lane 3 (kerb side, right turns)",
+          "u": [
+            0.56,
+            1.0
+          ]
+        }
+      ],
+      "queue_method": "platoon"
+    },
+    {
+      "name": "US 9 SB (just past the stop line)",
+      "note": "Measured just past the stop line, where the bottom of each vehicle's box crosses. The stop line is at the right edge of the picture and the queue stands out of view, so queued vehicles are inferred from the discharge platoon. Only this approach's own vehicles are counted (taken from the vehicle paths). Lane 3 (kerb side) carries few vehicles. Only 07:00-09:00 and 16:00-18:00 were tracked.",
+      "point": "bottom",
+      "p1": [
+        522,
+        185
+      ],
+      "p2": [
+        522,
+        245
+      ],
+      "count_direction": "left",
+      "origin": [
+        "N"
+      ],
+      "lanes": [
+        {
+          "name": "Lane 1 (median)",
+          "u": [
+            0.58,
+            1.0
+          ]
+        },
+        {
+          "name": "Lane 2",
+          "u": [
+            0.43,
+            0.58
+          ]
+        },
+        {
+          "name": "Lane 3 (kerb side)",
+          "u": [
+            0.0,
+            0.43
+          ]
+        }
+      ],
+      "queue_method": "platoon"
+    }
+  ]
+}

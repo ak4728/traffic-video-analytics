@@ -1,0 +1,17 @@
+interval_start,"NB (near side, leaving the intersection) | bicycle","NB (near side, leaving the intersection) | bus","NB (near side, leaving the intersection) | car","NB (near side, leaving the intersection) | motorcycle","NB (near side, leaving the intersection) | truck","SB (far side, leaving the intersection) | bus","SB (far side, leaving the intersection) | car","SB (far side, leaving the intersection) | truck","NB (near side, leaving the intersection) | total","SB (far side, leaving the intersection) | total"
+2025-04-22 07:00:00,0,9,285,0,13,7,160,14,307,181
+2025-04-22 07:15:00,0,10,265,0,26,5,174,21,301,200
+2025-04-22 07:30:00,0,5,334,0,17,1,185,11,356,197
+2025-04-22 07:45:00,0,1,361,0,14,3,252,12,376,267
+2025-04-22 08:00:00,0,3,314,0,35,12,210,14,352,236
+2025-04-22 08:15:00,0,5,366,0,28,1,254,16,399,271
+2025-04-22 08:30:00,0,1,343,0,20,1,260,25,364,286
+2025-04-22 08:45:00,0,3,325,0,25,1,232,18,353,251
+2025-04-22 16:00:00,1,3,245,0,14,5,379,11,263,395
+2025-04-22 16:15:00,0,2,301,0,20,3,384,12,323,399
+2025-04-22 16:30:00,0,2,267,0,12,3,375,5,281,383
+2025-04-22 16:45:00,0,1,296,0,22,2,395,11,319,408
+2025-04-22 17:00:00,0,1,326,1,6,4,351,5,334,360
+2025-04-22 17:15:00,0,1,261,0,17,2,356,4,279,362
+2025-04-22 17:30:00,0,1,304,0,10,6,314,6,315,326
+2025-04-22 17:45:00,0,0,254,1,6,6,329,3,261,338

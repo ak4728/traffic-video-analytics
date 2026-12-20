@@ -1,0 +1,36 @@
+{
+  "start_clock": "2026-12-18 07:45:00",
+  "northbound_bearing": 320,
+  "min_points": 8,
+  "min_travel_px": 40,
+  "lines": [
+    {
+      "name": "NB (entering the intersection)",
+      "point": "bottom",
+      "p1": [
+        110,
+        290
+      ],
+      "p2": [
+        400,
+        368
+      ],
+      "count_direction": "up",
+      "direction": "NB"
+    },
+    {
+      "name": "SB (leaving the intersection)",
+      "point": "bottom",
+      "p1": [
+        100,
+        180
+      ],
+      "p2": [
+        100,
+        275
+      ],
+      "count_direction": "left",
+      "direction": "SB"
+    }
+  ]
+}

@@ -47,7 +47,14 @@ Writes  out/<street>/counter_events.csv    one row per counted vehicle (counter,
       after_a_turn  true where vehicles reach the line coming out of a tight turn, so that a moment earlier
                     they were driving the other way (a right turn seen from behind, say). Without it such
                     a vehicle is taken for a box that wobbled over the line and is not counted
+      pair          false: do not pair up loose track ends and starts around this line (step 3 above). For a line
+                    in the middle of an intersection, where the tracks of other movements end and start nearby
+      max_gap_s     a vehicle not seen for longer than this while it crossed is not counted here (step 2 above
+                    otherwise believes any gap the joined track has)
       report        false for a helper line that is only there for the rules below
+      edge_px (25)  how far inside the picture the middle of the line has to be for its counts to be reported
+                    (a camera that turns can carry a line out of view). Less for a line drawn at the edge on
+                    purpose, to count vehicles as they leave the picture
       movements     optional, for movements.py: the turning movements this counter is meant to count, e.g.
                     ["NBT"] or ["SBT", "EBR"]. movements.py then puts the two counts side by side
       skip_if_came_from / only_if_came_from   {"other counter": seconds}: drop (or keep only) a vehicle that
@@ -87,7 +94,7 @@ import pandas as pd
 from matplotlib.path import Path as Polygon
 
 from analyze import DIRS, INK, INK2, GRID, SERIES, stabilize
-from sitepaths import ROOT, pick, write_index
+from sitepaths import ROOT, pick, stretches, tracked, write_index
 
 CLASSES = ["car", "truck", "bus", "motorcycle", "bicycle"]
 HOW = ["tracked", "bridged", "paired"]
@@ -264,6 +271,8 @@ def count_gate(gate, df, cfg, pair=True):
         if prev is not None and tc - prev[0] < 0.75 * body_time(max(wbox, prev[1]), speed):
             continue
         gap = t[i + 1] - t[i]
+        if gap > gate.cfg.get("max_gap_s", np.inf):
+            continue
         if gap > 0.45:
             # Not seen while crossing. Believe it only if the vehicle was driving this way before it vanished
             # and drives on this way after it is back; a track that lands on some other vehicle for one frame
@@ -291,7 +300,7 @@ def count_gate(gate, df, cfg, pair=True):
     long_enough = (ends - starts) >= 5
     e_ok = not_crossed & long_enough & (s[a_idx] < 0) & (v_end > 5) & (-s[a_idx] / np.maximum(v_end, 1) < pair_gap) & (u[a_idx] > -0.15) & (u[a_idx] < 1.15)
     b_ok = not_crossed & long_enough & (s[b_idx] >= 0) & (v_start > 5) & (s[b_idx] / np.maximum(v_start, 1) < pair_gap) & (u[b_idx] > -0.15) & (u[b_idx] < 1.15)
-    E, B = (np.flatnonzero(e_ok), np.flatnonzero(b_ok)) if pair else (np.zeros(0, int), np.zeros(0, int))
+    E, B = (np.flatnonzero(e_ok), np.flatnonzero(b_ok)) if pair and gate.cfg.get("pair", True) else (np.zeros(0, int), np.zeros(0, int))
     cand = []
     if len(E) and len(B):
         tb = t[b_idx[B]]
@@ -446,7 +455,8 @@ def not_in_view(site, cfg, gates, starts, edge=25.0):
     for g in gates:
         (xa, ya), (xb, yb), (xm, ym) = frame(g.p1), frame(g.p2), frame((g.p1 + g.p2) / 2)
         ends = (np.minimum(xa, xb) >= 0) & (np.maximum(xa, xb) <= w - 1) & (np.minimum(ya, yb) >= 0) & (np.maximum(ya, yb) <= h - 1)
-        middle = (xm >= edge) & (xm <= w - 1 - edge) & (ym >= edge) & (ym <= h - 1 - edge)
+        e = g.cfg.get("edge_px", edge)                                        # less for a line drawn at the edge on purpose
+        middle = (xm >= e) & (xm <= w - 1 - e) & (ym >= e) & (ym <= h - 1 - e)
         seen = pd.Series(~(ends & middle), index=quarter).groupby(level=0).any().reindex(starts)
         out[g.name] = seen.ffill().fillna(False).astype(bool).to_numpy()      # an interval with no sample of its own: as the one before
     own = {name: b.copy() for name, b in out.items()}
@@ -617,7 +627,7 @@ def check_clips(site, cfg, gates, events, d, times, minutes=1.0):
     return made
 
 
-def write_page_data(site, cfg, gates, ev, q15, t_end, blind=None):
+def write_page_data(site, cfg, gates, ev, q15, t_end, blind=None, on=None):
     """out/<street>/counter_data.js: what counters.html shows."""
     names = [g.name for g in gates]
     q15 = q15.fillna(0)
@@ -650,6 +660,8 @@ def write_page_data(site, cfg, gates, ev, q15, t_end, blind=None):
             "how": {n: {h: int(how.loc[n, h]) for h in HOW} for n in names},
             "counters": [{"name": g.name, "direction": g.cfg.get("direction", ""), "count_direction": g.cfg["count_direction"]} for g in gates],
             "checks": [checks[k] for k in sorted(checks)], "picture": "counters.png" if site.reference.exists() else None, "note": cfg.get("note", "")}
+    if on is not None and not on.all():                     # only some hours were tracked: [first, one past last] 15-minute interval of each
+        data["tracked"] = stretches(on)
     if blind:                                               # per counter: [first, one past last] 15-minute interval of each stretch it was not in the picture
         data["blind"] = {}
         for n, b in blind.items():
@@ -705,6 +717,8 @@ def main():
         q_last -= pd.Timedelta(minutes=15)
     ev = ev[(ev.clock >= q_first) & (ev.clock < q_last + pd.Timedelta(minutes=15))].reset_index(drop=True)
     quarters = pd.date_range(q_first, q_last, freq="15min")
+    on = tracked(cfg, quarters)                             # with "hours" in the counters file only those were tracked; the rest is not a count of zero
+    ev = ev[ev.clock.dt.floor("15min").isin(quarters[on])].reset_index(drop=True)
     blind = {n: b for n, b in not_in_view(site, cfg, gates_all, quarters).items() if n in names}
     if blind:                                               # what a line "counted" while it was not in the picture is not a count
         gone = pd.Series(False, index=ev.index)
@@ -727,6 +741,7 @@ def main():
         q = ev.pivot_table(index=ev.clock.dt.floor(freq), columns="counter", values="chain", aggfunc="count", fill_value=0)
         full = pd.date_range(q_first.floor(freq), q_last.floor(freq), freq=freq)
         q = q.reindex(index=full, columns=names, fill_value=0).rename_axis("interval_start")
+        q = q[full.isin(quarters[on].floor(freq))]          # no rows for hours that were not tracked
         if blind:                                           # blank, not zero: an hour is blank if any part of it was not seen
             q = q.astype("Int64")
             for n, b in blind.items():
@@ -781,8 +796,10 @@ def main():
     q = tables["15min"]
     if len(q) > 3:
         fig, ax = plt.subplots(figsize=(10, 4.2), dpi=150)
+        runs = np.split(np.arange(len(q)), np.flatnonzero(np.diff(q.index.to_numpy()) > np.timedelta64(15, "m")) + 1)     # a line per tracked stretch
         for k, name in enumerate(names):
-            ax.plot(q.index, q[name], color=COLORS[k % len(COLORS)], lw=2, label=name)
+            for j, r in enumerate(runs):
+                ax.plot(q.index[r], q[name].iloc[r], color=COLORS[k % len(COLORS)], lw=2, label=None if j else name)
         ax.set_ylim(0, None)
         ax.set_ylabel("vehicles per 15 min", color=INK2, fontsize=9)
         ax.set_title("Virtual counters: vehicles per 15 minutes", loc="left", color=INK, fontsize=11)
@@ -822,7 +839,7 @@ def main():
         made = check_strips(site, cfg, gates, ev, args.check, args.check_minutes, other)
         clips = check_clips(site, cfg, gates, ev, d, args.check, args.check_minutes)
         print(f"\n{len(clips)} check clips and {len(made)} check strips -> {site.out / 'counter_check'}")
-    write_page_data(site, cfg, gates, ev, tables["15min"], t_end[0], blind)
+    write_page_data(site, cfg, gates, ev, tables["15min"].reindex(quarters), t_end[0], blind, on)
     if not args.out:
         write_index()
         print(f"\nto look at the counts, open counters.html?site={site.name.replace(' ', '%20')} in a browser")

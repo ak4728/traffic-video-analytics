@@ -1,10 +1,12 @@
-"""Open the georeferencing tool (georef.html) in your browser.
+"""Open the pages (index.html, on its Georeference tab) in your browser, able to save.
 
     .venv\\Scripts\\python.exe georef_tool.py
+    .venv\\Scripts\\python.exe georef_tool.py "Aldrich Rd"
 
 Serves this folder on http://127.0.0.1:8791 only (not reachable from other machines)
-and lets the page save your control points straight to "<street> georef.json".
-Add a street name to open that one: georef_tool.py "Aldrich Rd". Ctrl+C to stop.
+and lets the Georeference tab save your control points straight to "<street> georef.json":
+the one georeference every script and page of that street uses. Every other tab works here too.
+Ctrl+C to stop.
 """
 import http.server
 import json
@@ -57,7 +59,7 @@ if __name__ == "__main__":
     else:
         raise SystemExit(f"no free port in {PORT}-{PORT + 9}")
     names = [a for a in sys.argv[1:] if not a.startswith("--")]
-    url = f"http://127.0.0.1:{port}/georef.html" + (f"?site={quote(names[0])}" if names else "")
+    url = f"http://127.0.0.1:{port}/index.html" + (f"?site={quote(names[0])}" if names else "") + "#georef"
     print(f"georef tool: {url}   (Ctrl+C to stop)")
     if "--no-browser" not in sys.argv:
         webbrowser.open(url)

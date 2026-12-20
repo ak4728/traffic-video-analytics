@@ -1,0 +1,3 @@
+line,bicycle,bus,car,motorcycle,truck,total
+"NB (near side, leaving the intersection)",1,48,4847,2,285,5183
+"SB (far side, leaving the intersection)",0,62,4610,0,188,4860

@@ -4,12 +4,17 @@
 <meta charset="utf-8">
 <title>Street trajectory animation</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="shell.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="out/sites.js"></script>
 <script>
-  // every street that has been analysed and georeferenced gets loaded
-  for (const s of window.SITES || []) document.write('<script src="out/' + encodeURIComponent(s) + '/animation.js"><\/script>');
+  // every street that has been analysed and georeferenced gets loaded: its vehicles (vehicles.py, vehicle_anim.py) where they have been made ...
+  for (const s of window.SITES || []) document.write('<script src="out/' + encodeURIComponent(s) + '/vehicle_animation.js"><\/script>');
+</script>
+<script>
+  // ... and its pieces of track (analyze.py) where they have not. This block runs after the files above have loaded
+  for (const s of window.SITES || []) if (!(window.STREET_VEH_ANIM || {})[s]) document.write('<script src="out/' + encodeURIComponent(s) + '/animation.js"><\/script>');
 </script>
 <style>
   :root { --panel: #ffffff; --ink: #191919; --ink2: #666666; --rule: #dddddb; --accent: #257de0;
@@ -24,7 +29,13 @@
   #clockBox { top: 10px; left: 54px; }
   #clock { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
   #date { color: var(--ink2); font-size: 12px; }
-  #legend { top: 10px; right: 10px; min-width: 210px; }
+  #legend { top: 10px; right: 10px; min-width: 210px; max-width: 280px; }
+  #legend .kind { margin: 2px 0 3px; }
+  #legend .kind b { display: block; font-weight: 600; }
+  #legend small { display: block; color: var(--ink2); font-size: 11px; line-height: 1.35; }
+  #legend .key { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; padding: 3px 0 2px; color: var(--ink2); font-size: 12px; }
+  #legend i.dot { background: var(--ink2); }
+  #legend i.ring { background: transparent; border: 3px solid var(--ink2); box-shadow: none; margin-left: 6px; }
   #legend h2 { font-size: 12px; margin: 0 0 5px; color: var(--ink2); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
   #legend label { display: flex; align-items: center; gap: 7px; padding: 2px 0; cursor: pointer; }
   #legend i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
@@ -46,7 +57,7 @@
   <canvas id="fx"></canvas>
   <div class="box" id="clockBox"><div id="clock">--:--:--</div><div id="date"></div></div>
   <div class="box" id="legend">
-    <select id="site" title="Jump to a street"></select>
+    <select id="site" data-standalone title="Jump to a street"></select>
     <h2>On screen now</h2>
     <div id="dirs"></div>
     <hr>
@@ -69,14 +80,26 @@
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-const GROUPS = [   // direction -> legend group; cross-street directions share one colour and are told apart by label
-  { key: "NB", label: "NB", color: "#257de0", dirs: ["NB"] },
-  { key: "SB", label: "SB", color: "#f47230", dirs: ["SB"] },
-  { key: "X", label: "EB / WB (cross traffic)", color: "#00b894", dirs: ["EB", "WB"] },
-  { key: "O", label: "direction unknown", color: "#8a8a8a", dirs: [""] },
+// Two kinds of street can be on the map together. "veh": the street has a vehicle table (vehicle_animation.js) - one dot per
+// counted vehicle along its whole path, coloured by approach, the four colours of the turning movement page. "trk": it has only
+// its pieces of track (animation.js) - one dot per piece, the two cross-street directions sharing one colour, told apart by label.
+const GROUPS = [
+  { key: "vNB", kind: "veh", label: "NB", color: "#257de0", dirs: ["NB"] },
+  { key: "vSB", kind: "veh", label: "SB", color: "#f47230", dirs: ["SB"] },
+  { key: "vEB", kind: "veh", label: "EB", color: "#00b894", dirs: ["EB"] },
+  { key: "vWB", kind: "veh", label: "WB", color: "#f2a600", dirs: ["WB"] },
+  { key: "vO", kind: "veh", label: "other movements", color: "#8a8a8a", dirs: [""], opt: true },   // a movement not named after its approach; listed only if there is one
+  { key: "NB", kind: "trk", label: "NB", color: "#257de0", dirs: ["NB"] },
+  { key: "SB", kind: "trk", label: "SB", color: "#f47230", dirs: ["SB"] },
+  { key: "X", kind: "trk", label: "EB / WB (cross traffic)", color: "#00b894", dirs: ["EB", "WB"] },
+  { key: "O", kind: "trk", label: "direction unknown", color: "#8a8a8a", dirs: [""] },
 ];
+const KINDS = [{ kind: "veh", title: "Vehicles, by approach" }, { kind: "trk", title: "Pieces of track, by direction" }];
 const TRAIL_S = 4, BUCKET = 60;
-const sites = Object.values(window.STREET_ANIM || {});
+const VEH = window.STREET_VEH_ANIM || {}, TRK = window.STREET_ANIM || {};
+// a street's vehicles where they have been made, else its pieces of track; in the order of the street list
+const sites = [...new Set([...(window.SITES || []), ...Object.keys(VEH), ...Object.keys(TRK)])].map(s => VEH[s] || TRK[s]).filter(Boolean);
+const esc = t => String(t).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 const pad = n => String(n).padStart(2, "0");
 const hms = s => { s = Math.max(0, Math.floor(s)); return `${pad(Math.floor(s / 3600) % 24)}:${pad(Math.floor(s / 60) % 60)}${""}:${pad(s % 60)}`; };
 
@@ -86,20 +109,37 @@ const hms = s => { s = Math.max(0, Math.floor(s)); return `${pad(Math.floor(s / 
 for (const S of sites) {
   const [d, tm] = S.start_clock.split(" "), [h, m, s] = tm.split(":").map(Number);
   S.date = d; S.day0 = h * 3600 + m * 60 + s;
-  S.groupOf = S.dirs.map(dn => GROUPS.findIndex(g => g.dirs.includes(dn)));
+  S.veh = S === VEH[S.name];           // its vehicles, not its pieces of track
+  S.rate = S.clock_rate || 1;          // clock seconds per video second (vehicle_animation.js has it; animation.js runs on video seconds as they are)
+  // a street tracked for some hours only: the windows as seconds after midnight
+  S.on = S.hours ? S.hours.map(w => { const p = /^(\d{1,2}):?(\d{2})-(\d{1,2}):?(\d{2})$/.exec(w.trim()); return p ? [p[1] * 3600 + p[2] * 60, p[3] * 3600 + p[4] * 60] : [0, 86400]; }) : null;
   S.buckets = [];
-  S.T = S.tracks.map(([t0, dir, cls, q], id) => {
+  // one moving dot: metres east (e) and north (n) of the origin, one position a second from video second t0; grp = its legend group
+  const dot = (t0, grp, cls, q, more) => {
     const n = q.length / 2, e = new Float32Array(n), no = new Float32Array(n);
     let ce = 0, cn = 0;
     for (let i = 0; i < n; i++) { ce += q[2 * i]; cn += q[2 * i + 1]; e[i] = ce / 10; no[i] = cn / 10; }
-    const tr = { t0, t1: t0 + n - 1, dir, cls, e, n: no, id };
+    const tr = Object.assign({ t0, t1: t0 + n - 1, grp, cls, e, n: no }, more);
+    GROUPS[grp].used = true;
     for (let b = Math.floor(t0 / BUCKET); b <= Math.floor(tr.t1 / BUCKET); b++) (S.buckets[b] = S.buckets[b] || []).push(tr);
     return tr;
-  });
-  delete S.tracks;
+  };
+  if (S.veh) {
+    S.groupOf = S.movements.map(mv => GROUPS.findIndex(g => g.kind === "veh" && g.dirs.includes(/^(NB|SB|EB|WB)/.test(mv) ? mv.slice(0, 2) : "")));
+    S.T = S.vehicles.map(([id, mv, cls, t0, q, runs]) => {
+      const fill = new Uint8Array(q.length / 2);       // 1 where the position was filled in, not seen: the runs are seen, filled, seen, ...
+      let i = 0; runs.forEach((len, k) => { if (k % 2) fill.fill(1, i, i + len); i += len; });
+      return dot(t0, S.groupOf[mv], cls, q, { id, mv: S.movements[mv], fill });
+    });
+    delete S.vehicles;
+  } else {
+    S.groupOf = S.dirs.map(dn => GROUPS.findIndex(g => g.kind === "trk" && g.dirs.includes(dn)));
+    S.T = S.tracks.map(([t0, dir, cls, q], id) => dot(t0, S.groupOf[dir], cls, q, { id, dir: S.dirs[dir] }));
+    delete S.tracks;
+  }
 }
 const dayStart = sites.length ? Math.min(...sites.map(S => S.day0)) : 0;
-const dayEnd = sites.length ? Math.max(...sites.map(S => S.day0 + S.duration_s)) : 1;
+const dayEnd = sites.length ? Math.max(...sites.map(S => S.day0 + S.duration_s * S.rate)) : 1;
 
 // ---------- map ----------
 const map = L.map("map", { maxZoom: 22, zoomSnap: 0.25 }).setView([40.15, -74.22], 15);
@@ -114,10 +154,28 @@ for (const S of sites) L.marker([S.origin.lat, S.origin.lon], { opacity: 0 }).bi
 // ---------- state ----------
 let T = dayStart, playing = true, lastFrame = null, onScreen = [];
 const shown = Object.fromEntries(GROUPS.map(g => [g.key, true]));
-$("dirs").innerHTML = GROUPS.map(g => `<label><input type="checkbox" data-k="${g.key}" checked><i style="background:${g.color}"></i>${g.label}<span class="n" id="n${g.key}">0</span></label>`).join("");
+// the legend: one block per kind of street on the map. With both kinds there, each block is headed and names its streets
+const kindOf = S => S.veh ? "veh" : "trk", both = KINDS.every(K => sites.some(S => kindOf(S) === K.kind)), num = n => n.toLocaleString();
+$("dirs").innerHTML = KINDS.map(K => {
+  const here = sites.filter(S => kindOf(S) === K.kind);
+  if (!here.length) return "";
+  const why = S => S.veh ? `${S.name}: ${num(S.T.length)} vehicles drawn. Not drawn: ${num(S.left_out["no path to draw"])} counted vehicles with under a second of path, ${num(S.left_out["double counts"])} double counts`
+    : `${S.name}: ${num(S.T.length)} pieces of track. A vehicle the tracker lost and found again is two of them`;
+  const lost = here.reduce((n, S) => n + (S.veh ? S.left_out["no path to draw"] : 0), 0);
+  return (both ? `<div class="kind"><b>${K.title}</b><small>${here.map(S => `<span title="${esc(why(S))}">${esc(S.name)}</span>`).join(", ")}</small></div>` : "") +
+    GROUPS.filter(g => g.kind === K.kind && (g.used || !g.opt)).map(g => `<label><input type="checkbox" data-k="${g.key}" checked><i style="background:${g.color}"></i>${g.label}<span class="n" id="n${g.key}">0</span></label>`).join("") +
+    (K.kind === "veh" ? `<div class="key"><i class="dot"></i>seen<i class="ring"></i>not seen there: path filled in</div>` +
+      `<small>One dot per counted vehicle${lost ? `; ${num(lost)} with under a second of path are not drawn` : ""}.</small>`
+      : both ? `<small>One dot per piece of track: a vehicle lost and found again is two.</small>` : "");
+}).filter(Boolean).join("<hr>");
 $("dirs").querySelectorAll("input").forEach(c => c.onchange = () => { shown[c.dataset.k] = c.checked; });
 $("site").innerHTML = sites.map((S, i) => `<option value="${i}">${S.name}</option>`).join("");
 $("site").onchange = () => flyTo(sites[+$("site").value]);
+// the street named in the address (index.html passes ?site=): the map opens on it, at the start of its first tracked hour,
+// or at the start of the time slice the tabs of index.html share (shell.js; clock seconds of the day)
+const ASK = new URLSearchParams(location.search).get("site"), HOME = sites.find(S => S.name === ASK) || null;
+if (HOME) { $("site").value = sites.indexOf(HOME); T = HOME.on ? HOME.on[0][0] : HOME.day0; }
+if (window.Shell) { const go = s => { if (s) T = Math.min(dayEnd, Math.max(dayStart, s.from)); }; go(Shell.getSlice()); Shell.onSlice(go); }
 $("seek").min = Math.floor(dayStart); $("seek").max = Math.floor(dayEnd);
 $("tStart").textContent = hms(dayStart); $("tEnd").textContent = hms(dayEnd);
 $("seek").oninput = () => { T = +$("seek").value; };
@@ -141,7 +199,13 @@ function frame(now) {
   const counts = Object.fromEntries(GROUPS.map(k => [k.key, 0])), labels = $("labels").checked, trails = $("trails").checked;
   onScreen = [];
   for (const S of sites) {
-    const t = T - S.day0; if (t < 0 || t > S.duration_s) continue;
+    const t = (T - S.day0) / S.rate; if (t < 0 || t > S.duration_s) continue;       // video seconds of this street
+    if (S.on && !S.on.some(([a, b]) => T >= a && T < b)) {       // not one of the hours this street was tracked for: say so, an empty road would read as no traffic
+      const c = map.latLngToContainerPoint([S.origin.lat, S.origin.lon]), msg = `${S.name}: not tracked at this time (${S.hours.join(" and ")} only)`;
+      g.font = "600 12px system-ui"; g.textAlign = "center"; g.lineWidth = 3; g.strokeStyle = "rgba(0,0,0,.75)"; g.fillStyle = "#fff";
+      g.strokeText(msg, c.x, c.y); g.fillText(msg, c.x, c.y); g.textAlign = "start";
+      continue;
+    }
     // metres -> screen is linear at this scale: project the origin and one metre each way
     const o = map.latLngToContainerPoint([S.origin.lat, S.origin.lon]);
     const pe = map.latLngToContainerPoint([S.origin.lat, S.origin.lon + 100 / S.m_per_deg[1]]), pn = map.latLngToContainerPoint([S.origin.lat + 100 / S.m_per_deg[0], S.origin.lon]);
@@ -150,7 +214,7 @@ function frame(now) {
     const r = Math.max(2.5, Math.min(7, 1.1 * Math.hypot(ex, ey)));       // roughly a car's half-width in pixels
     for (const tr of S.buckets[Math.floor(t / BUCKET)] || []) {
       if (t < tr.t0 || t > tr.t1) continue;
-      const G = GROUPS[S.groupOf[tr.dir]]; counts[G.key]++;
+      const G = GROUPS[tr.grp]; counts[G.key]++;
       if (!shown[G.key]) continue;
       const [x, y] = scr(posAt(tr, t));
       if (trails) {
@@ -158,13 +222,17 @@ function frame(now) {
         for (let k = 1; k <= TRAIL_S; k++) { if (t - k < tr.t0) break; g.lineTo(...scr(posAt(tr, t - k))); }
         g.strokeStyle = G.color; g.globalAlpha = 0.55; g.lineWidth = Math.max(1.5, r * 0.6); g.lineCap = "round"; g.lineJoin = "round"; g.stroke(); g.globalAlpha = 1;
       }
-      g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = G.color; g.fill(); g.lineWidth = 1.5; g.strokeStyle = "#fff"; g.stroke();
-      const name = `${S.name}${S.dirs[tr.dir] ? " · " + S.dirs[tr.dir] : ""}`;
+      // a vehicle where its path was filled in (not seen there) is a hollow ring, where it was seen a solid dot
+      const filled = tr.fill ? tr.fill[Math.min(Math.round(t - tr.t0), tr.fill.length - 1)] : 0;
+      g.beginPath(); g.arc(x, y, r, 0, 7);
+      if (filled) { const w = Math.max(1.5, r * 0.36); g.lineWidth = w + 2; g.strokeStyle = "#fff"; g.stroke(); g.lineWidth = w; g.strokeStyle = G.color; g.stroke(); }
+      else { g.fillStyle = G.color; g.fill(); g.lineWidth = 1.5; g.strokeStyle = "#fff"; g.stroke(); }
+      const name = S.veh ? `${tr.id} · ${tr.mv}` : `${S.name}${tr.dir ? " · " + tr.dir : ""}`;      // a vehicle: its number in the vehicle table and its movement
       if (labels) { g.font = "600 11px system-ui"; g.lineWidth = 3; g.strokeStyle = "rgba(0,0,0,.75)"; g.fillStyle = "#fff"; g.strokeText(name, x + r + 4, y + 4); g.fillText(name, x + r + 4, y + 4); }
-      onScreen.push([x, y, `${name}\n${S.cls[tr.cls]} · track ${tr.id + 1}`]);
+      onScreen.push([x, y, S.veh ? `${S.name}\nvehicle ${tr.id} · ${tr.mv} · ${S.cls[tr.cls]}${filled ? "\nnot seen here: path filled in" : ""}` : `${name}\n${S.cls[tr.cls]} · track ${tr.id + 1}`]);
     }
   }
-  for (const k of GROUPS) $("n" + k.key).textContent = counts[k.key];
+  for (const k of GROUPS) { const el = $("n" + k.key); if (el) el.textContent = counts[k.key]; }
   $("clock").textContent = hms(T);
   if (document.activeElement !== $("seek")) $("seek").value = Math.floor(T);
   requestAnimationFrame(frame);
@@ -179,7 +247,8 @@ map.on("mousemove", e => {
 map.on("mouseout", () => $("tip").style.display = "none");
 
 if (!sites.length) $("empty").style.display = "flex";
-else { $("date").textContent = [...new Set(sites.map(S => S.date))].join(", ") + " · " + sites.map(S => S.name).join(", "); flyTo(sites[0]); resize(); requestAnimationFrame(frame); }
+else if (ASK && !HOME && window.Shell && Shell.embedded) { $("empty").querySelector("h2").textContent = `No georeferenced trajectories for ${ASK} yet`; $("empty").style.display = "flex"; }      // in index.html the tab is for one street: say that this one has none
+else { $("date").textContent = [...new Set(sites.map(S => S.date))].join(", ") + " · " + sites.map(S => S.name).join(", "); flyTo(HOME || sites[0]); resize(); requestAnimationFrame(frame); }
 </script>
 </body>
 </html>

@@ -1,0 +1,109 @@
+{
+  "image": {
+    "w": 640,
+    "h": 480
+  },
+  "reference_image": "out/Salem Hill Rd/reference.jpg",
+  "mean_error_m": 0.96,
+  "note": "pairs are the source of truth: reference-view pixels (after the lens correction in \"lens\") are fitted to them.",
+  "how": "The control points were read off the satellite picture and the reference view, not clicked by hand: the two ends of the eastbound stop line, the start of the southbound edge line, the first lane-line dash south of the intersection, the westmost point of the dashed left-turn guide line, the two arrows painted on the driveway beside the camera, the east end of the northbound stop line, and the southbound stop line. The satellite picture resolves about 0.3 m, so each point is good to about 1 m near the camera and a few metres on the far side.",
+  "max_range_m": 90,
+  "lens": {
+    "center": [
+      320,
+      240
+    ],
+    "f": 300.0,
+    "k1": 0.3
+  },
+  "pairs": [
+    {
+      "px": [
+        129,
+        216
+      ],
+      "lat": 40.147642,
+      "lon": -74.2262913
+    },
+    {
+      "px": [
+        140,
+        200
+      ],
+      "lat": 40.1477196,
+      "lon": -74.2263107
+    },
+    {
+      "px": [
+        270,
+        235
+      ],
+      "lat": 40.1475663,
+      "lon": -74.2261909
+    },
+    {
+      "px": [
+        358,
+        235
+      ],
+      "lat": 40.1475918,
+      "lon": -74.2261514
+    },
+    {
+      "px": [
+        403,
+        254
+      ],
+      "lat": 40.1475663,
+      "lon": -74.2261484
+    },
+    {
+      "px": [
+        522,
+        211
+      ],
+      "lat": 40.1476206,
+      "lon": -74.2259386
+    },
+    {
+      "px": [
+        281,
+        193
+      ],
+      "lat": 40.147715,
+      "lon": -74.2261715
+    },
+    {
+      "px": [
+        100,
+        275
+      ],
+      "lat": 40.147543,
+      "lon": -74.2262724
+    },
+    {
+      "px": [
+        90,
+        314
+      ],
+      "lat": 40.1475175,
+      "lon": -74.2262669
+    },
+    {
+      "px": [
+        160,
+        177
+      ],
+      "lat": 40.1479576,
+      "lon": -74.2263277
+    },
+    {
+      "px": [
+        228,
+        173.6
+      ],
+      "lat": 40.1479739,
+      "lon": -74.2262031
+    }
+  ]
+}

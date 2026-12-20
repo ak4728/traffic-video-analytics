@@ -2,60 +2,60 @@
   "stopped_px_per_s": 2.0,
   "approaches": [
     {
-      "name": "NB (near side, toward camera)",
-      "note": "Measured downstream of the intersection; the queue itself is out of view, so queued vehicles are inferred from the discharge platoon.",
-      "p1": [
-        405,
-        243
-      ],
-      "p2": [
-        300,
-        360
-      ],
+      "name": "US 9 NB (near side, toward camera)",
+      "note": "Measured downstream of the intersection, where the bottom of each vehicle's box crosses; the queue itself is out of view, so queued vehicles are inferred from the discharge platoon. Vehicles that turned in from Aldrich Rd cross the same line on their own green and are left out as side-street traffic.",
+      "p1": [405, 243],
+      "p2": [300, 360],
       "count_direction": "right",
+      "point": "bottom",
       "lanes": [
-        {
-          "name": "Lane 1 (median)",
-          "u": [
-            0.0,
-            0.23
-          ]
-        },
-        {
-          "name": "Lane 2",
-          "u": [
-            0.23,
-            0.53
-          ]
-        },
-        {
-          "name": "Lane 3 (shoulder side)",
-          "u": [
-            0.53,
-            1.0
-          ]
-        }
+        {"name": "Lane 1 (median)", "u": [0.0, 0.38]},
+        {"name": "Lane 2", "u": [0.38, 0.75]},
+        {"name": "Lane 3 (shoulder side)", "u": [0.75, 1.0]}
       ],
-      "side_street_origin": {
-        "x_min": 280,
-        "y_max": 226
-      },
+      "origin": ["S"],
+      "side_street_origin": {"x_min": 280, "y_max": 226},
       "queue_method": "platoon"
     },
     {
-      "name": "SB (far side, toward the intersection)",
+      "name": "US 9 SB (far side, at the stop line)",
       "note": "Measured at the stop line, but lanes cannot be told apart behind the median barrier (all lanes pooled) and queued vehicles hide each other, so this approach is unreliable.",
-      "p1": [
-        378,
-        205
-      ],
-      "p2": [
-        378,
-        262
-      ],
+      "p1": [378, 205],
+      "p2": [378, 262],
       "count_direction": "left",
+      "point": "bottom",
       "lanes": null,
       "n_lanes": 2,
+      "origin": ["N"],
+      "queue_method": "platoon"
+    },
+    {
+      "name": "Aldrich Rd EB (far side, at the entry gate)",
+      "note": "Measured where eastbound vehicles cross the entry gate of movements.py, far from the camera: the left-turn lane is told from the through and right lane by where the wheels cross, and about one eastbound vehicle in five is first seen only past this line, so a cycle can lose a vehicle. US 9 vehicles that cross the line are left out.",
+      "p1": [300, 202],
+      "p2": [300, 224.5],
+      "count_direction": "left",
+      "point": "bottom",
+      "lanes": [
+        {"name": "Lane 1 (left turn)", "u": [0.82, 1.0]},
+        {"name": "Lane 2 (through and right)", "u": [0.0, 0.82]}
+      ],
+      "origin": ["W"],
+      "queue_method": "platoon"
+    },
+    {
+      "name": "Aldrich Rd WB (near side, mid-intersection)",
+      "note": "Measured in the middle of the intersection, where westbound vehicles cross the near-side entry gate of movements.py; US 9 NB crosses the same line and is left out. The left-turn lane yields to eastbound traffic, so its headways are not a saturation flow; read the through lane.",
+      "p1": [190, 222],
+      "p2": [190, 295],
+      "count_direction": "right",
+      "point": "bottom",
+      "lanes": [
+        {"name": "Lane 1 (left turn)", "u": [0.0, 0.165]},
+        {"name": "Lane 2 (through)", "u": [0.165, 0.28]},
+        {"name": "Right turn", "u": [0.28, 1.0]}
+      ],
+      "origin": ["E"],
       "queue_method": "platoon"
     }
   ]

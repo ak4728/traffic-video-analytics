@@ -2,27 +2,135 @@
   "stopped_px_per_s": 2.0,
   "approaches": [
     {
-      "name": "NB (near side, toward camera)",
-      "note": "Measured as vehicles leave the intersection; the NB stop line is far from the camera, so queued vehicles are inferred from the discharge platoon. Lanes 1 and 2 sit close together in this view and some vehicles will be assigned to the wrong one of the two.",
-      "p1": [480, 245],
-      "p2": [540, 420],
-      "count_direction": "right",
-      "lanes": [
-        {"name": "Lane 1 (median)", "u": [0.10, 0.26]},
-        {"name": "Lane 2", "u": [0.26, 0.38]},
-        {"name": "Lane 3 (shoulder side)", "u": [0.38, 0.66]}
+      "name": "US 9 NB (near side, toward camera)",
+      "note": "Measured as vehicles leave the intersection, where the bottom of each vehicle's box crosses; the NB stop line is far from the camera, so queued vehicles are inferred from the discharge platoon. Vehicles that turned in from Robertsville Rd cross the same line on their own green and are left out as side-street traffic.",
+      "p1": [
+        480,
+        245
       ],
-      "mainline_origin": {"x": [100, 420], "y": [-500, 250]},
+      "p2": [
+        540,
+        420
+      ],
+      "count_direction": "right",
+      "point": "bottom",
+      "lanes": [
+        {
+          "name": "Lane 1 (median)",
+          "u": [
+            0.0,
+            0.42
+          ]
+        },
+        {
+          "name": "Lane 2",
+          "u": [
+            0.42,
+            0.62
+          ]
+        },
+        {
+          "name": "Lane 3 (shoulder side)",
+          "u": [
+            0.62,
+            1.0
+          ]
+        }
+      ],
+      "origin": [
+        "S"
+      ],
+      "mainline_origin": {
+        "x": [
+          100,
+          420
+        ],
+        "y": [
+          -500,
+          250
+        ]
+      },
       "queue_method": "platoon"
     },
     {
-      "name": "SB (far side, all lanes pooled)",
-      "note": "Lanes cannot be told apart at this distance, and the line also catches traffic that entered from the west leg, so this approach is unreliable.",
-      "p1": [480, 235],
-      "p2": [480, 300],
+      "name": "US 9 SB (far side, all lanes pooled)",
+      "note": "Lanes cannot be told apart at this distance (all lanes pooled). Eastbound vehicles cross the same line and are left out, but queued vehicles hide each other, so this approach is unreliable.",
+      "p1": [
+        480,
+        235
+      ],
+      "p2": [
+        480,
+        300
+      ],
       "count_direction": "left",
+      "point": "bottom",
       "lanes": null,
       "n_lanes": 2,
+      "origin": [
+        "N"
+      ],
+      "queue_method": "platoon"
+    },
+    {
+      "name": "Robertsville Rd EB left turn",
+      "note": "Measured where eastbound left-turning vehicles enter the intersection, in their own lane, far from the camera at the right edge of the picture; about one eastbound vehicle in four is first seen only past this line. Few cycles have a queue of left turns, so treat it as a rough figure. The eastbound through and right lanes are not measured: at this distance the two lie on top of each other, a third of their crossings were not seen, and too few cycles are left once they are pooled. US 9 SB crosses the same line and is left out.",
+      "p1": [
+        520,
+        273.5
+      ],
+      "p2": [
+        520,
+        320
+      ],
+      "count_direction": "left",
+      "point": "bottom",
+      "lanes": null,
+      "n_lanes": 1,
+      "origin": [
+        "W"
+      ],
+      "queue_method": "platoon"
+    },
+    {
+      "name": "Robertsville Rd WB (just past the stop line)",
+      "note": "Measured just past the stop line, where the three westbound lanes are still apart: a left-turn lane, a left and through lane, and a through lane. Right turns use their own lane round the near corner and do not cross this line. About one westbound vehicle in eight is first seen only past it.",
+      "p1": [
+        150,
+        225
+      ],
+      "p2": [
+        150,
+        300
+      ],
+      "count_direction": "right",
+      "point": "bottom",
+      "lanes": [
+        {
+          "name": "Lane 1 (left turn)",
+          "u": [
+            0.0,
+            0.39
+          ]
+        },
+        {
+          "name": "Lane 2 (left and through)",
+          "u": [
+            0.39,
+            0.58
+          ]
+        },
+        {
+          "name": "Lane 3 (through)",
+          "u": [
+            0.58,
+            1.0
+          ]
+        }
+      ],
+      "origin": [
+        "E"
+      ],
       "queue_method": "platoon"
     }
   ]

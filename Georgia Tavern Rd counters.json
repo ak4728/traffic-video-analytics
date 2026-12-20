@@ -1,0 +1,38 @@
+{
+ "start_clock": "2025-04-22 07:00:00",
+ "clock_check": {"video_s": 43200.0, "clock": "2025-04-22 18:59:58"},
+ "hours": ["07:00-09:00", "16:00-18:00"],
+ "note": "The camera stands on the north-east corner, beside the northbound lanes just past the intersection, and looks south; only 07:00-09:00 and 16:00-18:00 were tracked. Northbound traffic comes towards it, Georgia Tavern Rd comes in at the left edge, and US 9 southbound and Hulses Corner Rd are on the far side, behind the median barrier. US 9 has no left turns at this signal: drivers use the jughandles and come back through on the side street, so they are counted once on US 9 and once on the side street. Southbound traffic leaves at the far top of the picture, where it is small: most westbound left turns and some of southbound through are vehicles seen coming in and taken to have left that way. The Hulses Corner Rd approach is far away and partly hidden: its counter reads about a tenth low, and eastbound through and right are the least sure movements. The northbound right-turn counter also reads about a tenth low, because some turning vehicles are first detected past its line. Southbound right turns are few and mostly worked out from the signal. Frames from labelled one-minute clips at 07:33 and 17:10 were looked at, and the labels matched what the vehicles did. Nothing on this street has been compared with another count.",
+ "counters": [
+  {"name": "US 9 NB through", "movements": ["NBT"], "point": "bottom", "p1": [150, 300], "p2": [636, 300], "count_direction": "down", "skip_if_came_from": {"Georgia Tavern Rd WB approach": 40, "Hulses Corner Rd EB approach": 150, "EB left turn, mid-intersection": 40}},
+  {"name": "US 9 NB right turn into Georgia Tavern Rd", "movements": ["NBR"], "point": "bottom", "p1": [138, 160], "p2": [165, 160], "count_direction": "down", "skip_if_goes_on_to": {"US 9 NB past the intersection": 40}},
+  {"name": "US 9 NB past the intersection", "movements": ["NBT", "EBL", "WBR"], "point": "bottom", "p1": [150, 300], "p2": [636, 300], "count_direction": "down"},
+  {"name": "US 9 SB approach", "movements": ["SBR", "SBT"], "point": "bottom", "p1": [522, 194], "p2": [522, 240], "count_direction": "left"},
+  {"name": "Georgia Tavern Rd WB approach", "movements": ["WBR", "WBT", "WBL"], "point": "bottom", "p1": [30, 209], "p2": [30, 262], "count_direction": "right"},
+  {"name": "Hulses Corner Rd EB approach", "movements": ["EBR", "EBT", "EBL"], "point": "bottom", "p1": [380, 148], "p2": [380, 163.5], "count_direction": "left"},
+  {"name": "Georgia Tavern Rd leaving east", "movements": ["NBR", "EBT"], "point": "bottom", "p1": [30, 185], "p2": [30, 209], "count_direction": "left"},
+  {"name": "Hulses Corner Rd leaving west", "movements": ["WBT", "SBR"], "point": "bottom", "p1": [410, 160], "p2": [410, 176], "count_direction": "right"},
+  {"name": "EB left turn, mid-intersection", "report": false, "point": "bottom", "p1": [316, 172], "p2": [352, 172], "count_direction": "down"}
+ ],
+ "movements": {
+  "legs": {"N": "US 9 SB (from the north)", "E": "Georgia Tavern Rd WB (from the east)", "S": "US 9 NB (from the south)", "W": "Hulses Corner Rd EB (from the west)"},
+  "phases": {"US 9": ["N", "S"], "side street": ["E", "W"]},
+  "max_trip_s": 150,
+  "entries": [
+   {"name": "NB through lanes", "legs": ["S"], "point": "bottom", "p1": [172, 200], "p2": [365, 200], "count_direction": "down"},
+   {"name": "NB right turn", "legs": ["S"], "turns_on_red": true, "point": "bottom", "p1": [138, 160], "p2": [165, 160], "count_direction": "down"},
+   {"name": "WB approach", "legs": ["E"], "point": "bottom", "p1": [30, 209], "p2": [30, 262], "count_direction": "right"},
+   {"name": "SB approach", "legs": ["N"], "point": "bottom", "p1": [522, 194], "p2": [522, 240], "count_direction": "left"},
+   {"name": "EB approach", "legs": ["W"], "front_of_queue": true, "point": "bottom", "p1": [380, 148], "p2": [380, 163.5], "count_direction": "left"},
+   {"name": "EB left turn", "legs": ["W"], "point": "bottom", "p1": [316, 172], "p2": [352, 172], "count_direction": "down"}
+  ],
+  "exits": [
+   {"name": "N", "point": "bottom", "p1": [150, 300], "p2": [636, 300], "count_direction": "down"},
+   {"name": "E", "point": "bottom", "p1": [30, 185], "p2": [30, 209], "count_direction": "left"},
+   {"name": "W", "point": "bottom", "p1": [410, 160], "p2": [410, 176], "count_direction": "right"},
+   {"name": "S", "hard_to_see": true, "point": "bottom", "p1": [270, 138], "p2": [270, 161], "count_direction": "left"}
+  ],
+  "turns": {"N>W": "SBR", "N>S": "SBT", "E>N": "WBR", "E>W": "WBT", "E>S": "WBL", "S>E": "NBR", "S>N": "NBT", "W>S": "EBR", "W>E": "EBT", "W>N": "EBL"},
+  "lost_goes_to": {"N": "S", "W": "S", "E": "S"}
+ }
+}

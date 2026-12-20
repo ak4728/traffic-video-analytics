@@ -1,0 +1,4 @@
+{
+ "source": "gates",
+ "note": "The camera stands on the west side of US 9, south of the intersection, and looks north. These movements come from entry and exit gates (movements.py), because zones cannot separate the legs in this view. US 9 has no left turns at this signal: northbound drivers use the loop past the intersection and come back through on the side street, so they are counted once on US 9 and once on the side street. US 9 southbound right turns leave by a slip lane before the intersection and are not counted. Northbound through, eastbound left and westbound right lean on prediction (seen coming in, taken to have left northbound). Only 07:00-09:00 and 16:00-18:00 were tracked."
+}

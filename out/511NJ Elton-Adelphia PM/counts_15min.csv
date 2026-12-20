@@ -1,0 +1,5 @@
+interval_start,NB (entering the intersection) | car,NB (entering the intersection) | truck,SB (leaving the intersection) | bus,SB (leaving the intersection) | car,SB (leaving the intersection) | truck,NB (entering the intersection) | total,SB (leaving the intersection) | total
+2026-12-18 16:45:00,164,4,1,95,1,168,97
+2026-12-18 17:00:00,143,1,0,48,2,144,50
+2026-12-18 17:15:00,170,1,0,36,0,171,36
+2026-12-18 17:30:00,157,1,0,28,0,158,28

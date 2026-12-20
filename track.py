@@ -81,6 +81,7 @@ def main():
     if not cap.isOpened():
         raise SystemExit(f"cannot open {site.video}")
     fps = cap.get(cv2.CAP_PROP_FPS)
+    tfmt = "{:.1f}" if abs(10 / fps - round(10 / fps)) < 1e-9 else "{:.3f}"   # one decimal is exact at 10 frames a second; other rates need more
     total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     w, h = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
 
@@ -131,7 +132,7 @@ def main():
                                                             boxes.conf.tolist(), boxes.xyxy.tolist()):
                         tid += id_offset
                         max_id = max(max_id, tid)
-                        cw.writerow([frame_idx, f"{frame_idx / fps:.1f}", tid, VEHICLE_CLASSES[c], f"{cf:.2f}",
+                        cw.writerow([frame_idx, tfmt.format(frame_idx / fps), tid, VEHICLE_CLASSES[c], f"{cf:.2f}",
                                      f"{x1:.1f}", f"{y1:.1f}", f"{x2:.1f}", f"{y2:.1f}"])
                         rows += 1
                         if writer:
@@ -169,7 +170,7 @@ def main():
                 for k, res in enumerate(results):
                     boxes = res.boxes
                     for c, cf, (x1, y1, x2, y2) in zip(boxes.cls.int().tolist(), boxes.conf.tolist(), boxes.xyxy.tolist()):
-                        cw.writerow([frame_idx + k, f"{(frame_idx + k) / fps:.1f}", VEHICLE_CLASSES[c], f"{cf:.2f}",
+                        cw.writerow([frame_idx + k, tfmt.format((frame_idx + k) / fps), VEHICLE_CLASSES[c], f"{cf:.2f}",
                                      f"{x1:.1f}", f"{y1:.1f}", f"{x2:.1f}", f"{y2:.1f}"])
                         rows += 1
                         if writer:

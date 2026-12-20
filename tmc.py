@@ -8,7 +8,16 @@ barrier, behind a truck) and picks it up again under a new id, so broken tracks 
 stitched back together: a track that ends is joined to one that starts within max_gap_s
 close to where the first one was heading.
 
+Where two approaches come into the picture at the same spot, or the tracks break too often for a vehicle to
+be followed from one edge to the other, zones do not work. Such a street has {"source": "gates"} in its
+tmc.json: its movements are then the ones movements.py counted with entry and exit gates (run that first),
+put into the same tables and the same page. Movements listed there as "cannot_see" are left out.
+Where vehicles.py has made its vehicle table for the street, the vehicles are read from that instead: the same
+vehicles, less the ones it found to be a second count of a vehicle already counted (counted = 0 there).
+
 Reads   out/<street>/tracks_raw.csv, camera_motion.csv, "<street> tmc.json", "<street> lines.json" (clock)
+        with "source": "gates": "<street> counters.json" instead of the zones, and out/<street>/vehicles.csv
+        (vehicles.py) or, where that is not there, out/<street>/movement_events.csv (movements.py)
 Writes  out/<street>/tmc_hourly.csv      movements by clock hour
         out/<street>/tmc_15min.csv       movements by 15 minutes
         out/<street>/tmc_hourly_adjusted.csv   hourly, with vehicles lost mid-way spread over that
@@ -27,7 +36,7 @@ import numpy as np
 import pandas as pd
 
 from analyze import stabilize
-from sitepaths import pick
+from sitepaths import clock_rate, pick, stretches, tracked
 
 LEGS = ["N", "E", "S", "W"]                                  # clockwise
 APPROACH = {"N": "SB", "E": "WB", "S": "NB", "W": "EB"}      # entering from the north leg = southbound
@@ -87,7 +96,7 @@ def stitch(tr, max_gap, median=None):
     return chain
 
 
-def bus_log(df, tr, veh, site, t_clock):
+def bus_log(df, tr, veh, site, t_clock, rate=1.0):
     """Every bus the tracker saw: exact clock times plus a snapshot, so the operator can be checked by eye."""
     chains = veh.index[veh.cls == "bus"]
     member = tr.loc[tr.chain.isin(chains), ["track_id", "chain"]]
@@ -116,20 +125,53 @@ def bus_log(df, tr, veh, site, t_clock):
                 k = max(1, min(4, round(220 / crop.shape[1])))                             # enlarge small far-away buses
                 name = f"bus_{n:04d}.jpg"
                 cv2.imwrite(str(folder / name), cv2.resize(crop, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC))
-        leg = {"": "?"}
         a, b = v.from_leg, v.to_leg
-        move = f"{APPROACH[a]} {TURN[(LEGS.index(b) - LEGS.index(a)) % 4]}" if a and b else (APPROACH[a] if a else "")
+        move = v.get("movement") or (f"{APPROACH[a]} {TURN[(LEGS.index(b) - LEGS.index(a)) % 4]}" if a and b else (APPROACH[a] if a else ""))
         out.append({"n": n, "first_seen": float(v.t), "last_seen": float(v.t_end), "snapshot_at": float(r.time_s),
                     "from_leg": a or "?", "to_leg": b or "?", "movement": move, "confidence": round(float(r.conf), 2), "image": name})
     cap.release()
     log = pd.DataFrame(out)
     if len(log):
         for c in ("first_seen", "last_seen", "snapshot_at"):
-            log[c + "_clock"] = (t_clock + pd.to_timedelta(log[c], unit="s")).dt.strftime("%H:%M:%S")
+            log[c + "_clock"] = (t_clock + pd.to_timedelta(log[c] * rate, unit="s")).dt.strftime("%H:%M:%S")
             log[c + "_video"] = pd.to_timedelta(log[c].round(), unit="s").astype(str).str[-8:]
         log[["n", "first_seen_clock", "last_seen_clock", "snapshot_at_clock", "snapshot_at_video", "from_leg", "to_leg", "movement",
              "confidence", "image"]].to_csv(site.out / "buses.csv", index=False)
-    return [[round(o["first_seen"], 1), round(o["last_seen"], 1), round(o["snapshot_at"], 1), o["from_leg"], o["to_leg"], o["movement"], o["image"]] for o in out]
+    return [[round(o["first_seen"] * rate, 1), round(o["last_seen"] * rate, 1), round(o["snapshot_at"] * rate, 1), o["from_leg"], o["to_leg"], o["movement"], o["image"]] for o in out]
+
+
+def from_gates(site, lines_cfg, t_clock):
+    """The vehicles movements.py counted with its gates, as this script's tables want them: from the vehicle table of
+    vehicles.py where there is one (a vehicle the gates counted twice is then counted once), else from movement_events.csv.
+    Returns (rows of the tracks, track pieces with their chain, the buses by chain, one row per vehicle, the movements left out,
+    the double counts left out as {which test said so: how many}; None without a vehicle table)."""
+    import counter as C
+    gates = json.loads(site.counters.read_text(encoding="utf-8"))
+    table, events = site.out / "vehicles.csv", site.out / "movement_events.csv"
+    if not table.exists() and not events.exists():
+        raise SystemExit(f'{events} is not there - run movements.py "{site.name}" first')
+    ev = pd.read_csv(table if table.exists() else events, parse_dates=["clock"], keep_default_na=False, na_values={"t_in": [""], "t_out": [""]})
+    hidden = [m for m in gates["movements"].get("cannot_see", []) if m in set(ev.movement)]
+    ev = ev[(ev.movement != "") & ~ev.movement.isin(hidden)]
+    ev = ev[tracked(lines_cfg, ev.clock.dt.floor("15min"))]
+    doubles = None
+    if table.exists():                                        # only what the tables show: not the hidden movements, not the hours left untracked
+        doubles = {why: int(n) for why, n in ev[ev.counted == 0].duplicate_why.value_counts().items()}
+        ev = ev[ev.counted == 1]
+    # "NBT" is shown as "NB T"; a movement named otherwise ("SB ramp") stays as it is
+    known = pd.DataFrame({"t": ev.t_in.fillna(ev.t_out), "t_end": ev.t_out.fillna(ev.t_in), "clock": ev.clock, "approach": ev.movement.str[:2],
+                          "movement": np.where(ev.movement.str.fullmatch(r"[NSEW]B[LTRU?]"), ev.movement.str[:2] + " " + ev.movement.str[2:], ev.movement), "from_leg": ev.origin, "to_leg": ev.exit, "cls": ev.cls,
+                          "basis": ev.basis, "chain": ev.vehicle if table.exists() else np.where(ev.chain_in >= 0, ev.chain_in, ev.chain_out)})
+    known = known.sort_values("t")
+    C.use_tracks(site, gates, None)
+    df = C.load(site, gates)
+    if table.exists():                                        # a vehicle's pieces of track are in its row; its number stands in for the chain
+        bus = ev[ev.cls == "bus"]
+        tr = pd.DataFrame([(int(k), v) for v, p in zip(bus.vehicle, bus.pieces) for k in str(p).split(";") if k], columns=["track_id", "chain"])
+    else:
+        tr, _ = C.chains(df, gates)                           # the same joining of track pieces as movements.py, so the same chain numbers
+    buses = known[known.cls == "bus"].drop_duplicates("chain").set_index("chain")
+    return df, tr, buses, known, hidden, doubles
 
 
 def main():
@@ -138,7 +180,12 @@ def main():
     args = ap.parse_args()
     site = pick(args.site)
     cfg = json.loads((site.out.parent.parent / f"{site.name} tmc.json").read_text())
-    t_clock = pd.Timestamp(json.loads(site.lines.read_text())["start_clock"])
+    lines_cfg = json.loads(site.lines.read_text())
+    t_clock, rate = pd.Timestamp(lines_cfg["start_clock"]), clock_rate(lines_cfg)
+    if cfg.get("source") == "gates":
+        df, tr, veh, known, hidden, doubles = from_gates(site, lines_cfg, t_clock)
+        report(site, cfg, lines_cfg, t_clock, rate, df, tr, veh, known, hidden, doubles)
+        return
 
     df = pd.read_csv(site.raw)
     df["cx"], df["cy"] = (df.x1 + df.x2) / 2, (df.y1 + df.y2) / 2
@@ -168,16 +215,25 @@ def main():
         "cls": tr.sort_values("w").groupby("chain").cls.last(),
     })
     veh = veh[veh.travel >= 40].copy()                       # parked vehicles and flicker
+    if lines_cfg.get("hours"):                               # only some hours were tracked: a vehicle first seen in the margin of a window is not reported
+        veh = veh[tracked(lines_cfg, (t_clock + pd.to_timedelta(veh.t * rate, unit="s")).dt.floor("15min"))].copy()
     veh["from_leg"] = in_zone(veh.x0.to_numpy(), veh.y0.to_numpy(), cfg["entry"])
     veh["to_leg"] = in_zone(veh.x1.to_numpy(), veh.y1.to_numpy(), cfg["exit"])
     known = veh[veh.from_leg != ""].copy()
     known["approach"] = known.from_leg.map(APPROACH)
     turn = [TURN[(LEGS.index(b) - LEGS.index(a)) % 4] if b else "?" for a, b in zip(known.from_leg, known.to_leg)]
     known["movement"] = known.approach + " " + turn
-    known["clock"] = t_clock + pd.to_timedelta(known.t, unit="s")
+    known["clock"] = t_clock + pd.to_timedelta(known.t * rate, unit="s")
     known = known.sort_values("t")
+    report(site, cfg, lines_cfg, t_clock, rate, df, tr, veh, known)
 
+
+def report(site, cfg, lines_cfg, t_clock, rate, df, tr, veh, known, hidden=None, doubles=None):
+    """Tables, page data and the bus log. hidden is not None for a street counted with gates: the movements left out.
+    doubles is not None where the vehicles came from the vehicle table: the double counts left out, by kind."""
+    gates = hidden is not None
     cols = [m for m in ORDER if m in set(known.movement)]
+    cols += sorted(set(known.movement) - set(ORDER))           # a movement named otherwise ("SB ramp") is kept, after the usual ones
     for freq, name in (("h", "tmc_hourly.csv"), ("15min", "tmc_15min.csv")):
         tab = known.pivot_table(index=known.clock.dt.floor(freq), columns="movement", values="t", aggfunc="count", fill_value=0)
         tab = tab.reindex(columns=cols, fill_value=0).rename_axis("interval_start")
@@ -198,11 +254,20 @@ def main():
 
     q = known.pivot_table(index=known.clock.dt.floor("15min"), columns="movement", values="t", aggfunc="count", fill_value=0)
     q = q.reindex(pd.date_range(q.index.min(), q.index.max(), freq="15min"), fill_value=0).reindex(columns=cols, fill_value=0)
+    n_all, n_from, n_both = len(veh), len(known), int((known.to_leg != "").sum())
+    if gates:                                                # every vehicle here was counted; how many of them were seen at both gates
+        n_all, n_from, n_both = len(known), int((known.basis != "entry from signal").sum()), int(known.basis.isin(["seen", "matched"]).sum())
     data = {"site": site.name, "start": q.index[0].strftime("%Y-%m-%dT%H:%M:%S"), "cols": cols, "rows": q.to_numpy().tolist(),
-            "vehicles": len(veh), "entry_known": len(known), "both_known": int((known.to_leg != "").sum()),
+            "vehicles": n_all, "entry_known": n_from, "both_known": n_both,
             "classes": CLASSES, "by_class": {},
             # buses: [first seen s, last seen s, snapshot s, from leg, to leg, movement, image] - seconds after clock_start
-            "clock_start": str(t_clock), "buses": bus_log(df, tr, veh, site, t_clock)}
+            "clock_start": str(t_clock), "buses": bus_log(df, tr, veh, site, t_clock, rate)}
+    if gates:
+        data["source"], data["left_out"], data["note"] = "gates", hidden, cfg.get("note", "")
+    if doubles is not None:                                  # {which test of vehicles.py said so: vehicles left out}; {} when it found none
+        data["doubles"] = doubles
+    if not tracked(lines_cfg, q.index).all():                # [first, one past last] 15-minute interval of each stretch that was tracked
+        data["tracked"] = stretches(tracked(lines_cfg, q.index))
     for c_name in CLASSES:      # the same 15-minute table per vehicle class, for classification percentages
         k = known[known.cls == c_name]
         qc = k.pivot_table(index=k.clock.dt.floor("15min"), columns="movement", values="t", aggfunc="count", fill_value=0)
@@ -212,7 +277,7 @@ def main():
     cls_tab.rename_axis("interval_start").to_csv(site.out / "tmc_hourly_by_class.csv")
     (site.out / "tmc_data.js").write_text("window.TMC_DATA = " + json.dumps(data, separators=(",", ":")) + ";")
 
-    out = known[["clock", "approach", "movement", "from_leg", "to_leg", "cls", "pieces"]].copy()
+    out = known[["clock", "approach", "movement", "from_leg", "to_leg", "cls", "basis" if gates else "pieces"]].copy()
     out["clock"] = out.clock.dt.strftime("%Y-%m-%d %H:%M:%S")
     out.to_csv(site.out / "tmc_vehicles.csv", index=False)
 
@@ -220,7 +285,14 @@ def main():
     show.index = show.index.strftime("%H:%M")
     show.loc["Total"] = show.sum()
     print(show.to_string())
-    n_all, n_from, n_both = len(veh), len(known), int((known.to_leg != "").sum())
+    if gates:
+        print(f"\n{n_all:,} vehicles counted by the gates of movements.py; {n_both:,} ({n_both / n_all:.0%}) were seen at an entry and an exit gate."
+              + (f" Left out, because the camera cannot see them: {', '.join(hidden)}." if hidden else ""))
+        if doubles is not None:
+            print(f"From the vehicle table of vehicles.py. Double counts left out: {sum(doubles.values())}"
+                  + (" (" + ", ".join(f"{n} {why}" for why, n in doubles.items()) + ")" if doubles else "") + ".")
+        print(f"-> {site.out}")
+        return
     print(f"\n{n_all:,} vehicles after stitching ({len(tr):,} track pieces). Entry leg known for {n_from:,} "
           f"({n_from / n_all:.0%}); entry and exit both known for {n_both:,} ({n_both / n_all:.0%}).")
     print('Columns ending in "?" entered on that approach but were lost before reaching an exit.')

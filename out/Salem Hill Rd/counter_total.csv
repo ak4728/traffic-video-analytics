@@ -1,0 +1,9 @@
+counter,car,truck,bus,motorcycle,bicycle,total,tracked,bridged,paired
+US 9 SB through,4120,371,56,2,3,4552,4549,2,1
+US 9 SB at the stop line,4359,354,57,0,0,4770,4764,6,0
+US 9 SB past the intersection,4814,403,61,2,4,5284,5281,2,1
+US 9 NB approach,4476,519,39,2,0,5036,4945,88,3
+Salem Hill Rd EB approach,1510,105,27,1,1,1644,1613,31,0
+Salem Hill Rd WB approach,1134,35,14,0,0,1183,1025,138,20
+Salem Hill Rd leaving west,159,7,5,0,0,171,161,3,7
+Salem Hill Rd leaving east,1036,46,18,0,0,1100,999,101,0

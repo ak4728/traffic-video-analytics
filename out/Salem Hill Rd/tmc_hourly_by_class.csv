@@ -1,0 +1,5 @@
+interval_start,EB bicycle,EB bus,EB car,EB motorcycle,EB truck,NB bus,NB car,NB motorcycle,NB truck,SB bicycle,SB bus,SB car,SB motorcycle,SB truck,WB bicycle,WB bus,WB car,WB truck
+2025-04-22 07:00:00,0,7,297,0,26,14,889,0,151,0,13,732,0,106,0,7,275,15
+2025-04-22 08:00:00,1,14,371,0,43,9,854,1,165,0,20,894,0,105,0,13,313,17
+2025-04-22 16:00:00,0,5,451,1,19,8,1329,0,102,1,17,1246,0,73,1,0,298,11
+2025-04-22 17:00:00,0,1,439,0,18,8,1401,1,100,0,5,1264,2,74,0,0,266,8

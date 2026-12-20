@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Georeference camera view</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="shell.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="out/sites.js"></script>
@@ -68,8 +69,8 @@
 </head>
 <body>
 <header>
-  <h1>Georeference</h1>
-  <select id="siteSel" title="Which video / street to georeference"></select>
+  <h1 data-standalone>Georeference</h1>
+  <select id="siteSel" data-standalone title="Which video / street to georeference"></select>
   <div id="status"></div>
   <label class="chk"><input type="checkbox" id="showTracks" checked> trajectories on map</label>
   <button id="undo">Undo last</button>
@@ -117,6 +118,19 @@ let pairs = [];          // {px:[x,y]|null, ll:[lat,lon]|null}
 let fit = null;          // {H, Hinv, lat0, lon0, kx, errs[], mean}
 let hot = -1;            // highlighted pair index
 let dirty = false;
+let fitNote = "";        // "how" from the georef file: where its control points came from; kept on save
+let rangeM = null;       // "max_range_m" from the georef file: how far out analyze.py shows positions in the animation; kept on save
+let lens = null;         // {center:[x,y], f, k1} from the georef file: a wide lens that bends straight lines, undone before fitting
+
+// ---------- lens ----------
+// und: picture pixel -> where a lens that keeps lines straight would have put it. bend: the other way round
+function und(x, y) { if (!lens) return [x, y];
+  const dx = x - lens.center[0], dy = y - lens.center[1], s = 1 + lens.k1 * (dx * dx + dy * dy) / (lens.f * lens.f);
+  return [lens.center[0] + dx * s, lens.center[1] + dy * s]; }
+function bend(x, y) { if (!lens) return [x, y];
+  const ux = x - lens.center[0], uy = y - lens.center[1]; let s = 1;
+  for (let i = 0; i < 25; i++) s = 1 + lens.k1 * (ux * ux + uy * uy) / (s * s * lens.f * lens.f);
+  return [lens.center[0] + ux / s, lens.center[1] + uy / s]; }
 
 // ---------- small matrix helpers (3x3 as flat arrays of 9) ----------
 const mul3 = (a, b) => { const r = new Array(9).fill(0);
@@ -170,10 +184,10 @@ function refit() {
     const lat0 = done.reduce((s, p) => s + p.ll[0], 0) / done.length, lon0 = done.reduce((s, p) => s + p.ll[1], 0) / done.length;
     const kx = M_LON * Math.cos(lat0 * Math.PI / 180);
     const toM = ll => [(ll[1] - lon0) * kx, (ll[0] - lat0) * M_LAT];
-    const H = homography(done.map(p => p.px), done.map(p => toM(p.ll)));
+    const H = homography(done.map(p => und(...p.px)), done.map(p => toM(p.ll)));
     const Hinv = H && inv3(H);
     if (H && Hinv) {
-      const errs = pairs.map(p => { if (!(p.px && p.ll)) return null; const a = apply(H, ...p.px), b = toM(p.ll); return Math.hypot(a[0]-b[0], a[1]-b[1]); });
+      const errs = pairs.map(p => { if (!(p.px && p.ll)) return null; const a = apply(H, ...und(...p.px)), b = toM(p.ll); return Math.hypot(a[0]-b[0], a[1]-b[1]); });
       const v = errs.filter(e => e !== null);
       fit = { H, Hinv, lat0, lon0, kx, errs, mean: v.reduce((s, e) => s + e, 0) / v.length };
     }
@@ -181,8 +195,8 @@ function refit() {
   localStorage.setItem(LS_KEY, JSON.stringify(pairs));
   renderAll();
 }
-const px2ll = (x, y) => { const [e, n] = apply(fit.H, x, y); return [fit.lat0 + n / M_LAT, fit.lon0 + e / fit.kx]; };
-const ll2px = (lat, lon) => apply(fit.Hinv, (lon - fit.lon0) * fit.kx, (lat - fit.lat0) * M_LAT);
+const px2ll = (x, y) => { const [e, n] = apply(fit.H, ...und(x, y)); return [fit.lat0 + n / M_LAT, fit.lon0 + e / fit.kx]; };
+const ll2px = (lat, lon) => bend(...apply(fit.Hinv, (lon - fit.lon0) * fit.kx, (lat - fit.lat0) * M_LAT));
 
 // ---------- map ----------
 const map = L.map("map", { preferCanvas: true, maxZoom: 22 }).setView([40.15, -74.22], 14);
@@ -219,14 +233,22 @@ function renderTracks() {
   trackLayer.clearLayers(); footprint.clearLayers();
   if (!fit) return;
   if ($("showTracks").checked) {
+    // A low camera sees the road all the way to the horizon. Up there a pixel is tens of metres of road, and a point
+    // above the horizon lands behind the camera, so a track is drawn only as far as it stays within FAR metres of the
+    // control points on the camera's side of the horizon.
+    const FAR = 250, H = fit.H, side = Math.sign(pairs.filter(p => p.px && p.ll).reduce((s, p) => { const [x, y] = und(...p.px); return s + H[6] * x + H[7] * y + H[8]; }, 0)) || 1;
     for (const t of DATA.tracks) {
-      const ll = [];
-      for (let i = 0; i < t.p.length; i += 2) { const q = px2ll(t.p[i], t.p[i + 1]); if (isFinite(q[0]) && isFinite(q[1])) ll.push(q); }
-      L.polyline(ll, { color: t.l >= 0 ? SERIES[t.l % 3] : OTHER, weight: 1, opacity: t.l >= 0 ? 0.35 : 0.2, interactive: false }).addTo(trackLayer);
+      let ll = [];
+      const flush = () => { if (ll.length > 1) L.polyline(ll, { color: t.l >= 0 ? SERIES[t.l % 3] : OTHER, weight: 1, opacity: t.l >= 0 ? 0.35 : 0.2, interactive: false }).addTo(trackLayer); ll = []; };
+      for (let i = 0; i < t.p.length; i += 2) {
+        const [x, y] = und(t.p[i], t.p[i + 1]), w = H[6] * x + H[7] * y + H[8], e = (H[0] * x + H[1] * y + H[2]) / w, n = (H[3] * x + H[4] * y + H[5]) / w;
+        if (w * side > 0 && Math.hypot(e, n) <= FAR) ll.push([fit.lat0 + n / M_LAT, fit.lon0 + e / fit.kx]); else flush();
+      }
+      flush();
     }
   }
   DATA.lines.forEach((ln, k) => {
-    const ends = [px2ll(...ln.p1), px2ll(...ln.p2)];
+    const ends = [0, 0.25, 0.5, 0.75, 1].map(u => px2ll(ln.p1[0] + u * (ln.p2[0] - ln.p1[0]), ln.p1[1] + u * (ln.p2[1] - ln.p1[1])));   // a straight line in the picture can be a bent one on the map
     L.polyline(ends, { color: "#fff", weight: 5, interactive: false }).addTo(footprint);
     L.polyline(ends, { color: SERIES[k % 3], weight: 3 }).bindTooltip("Count line: " + ln.name).addTo(footprint);
   });
@@ -308,11 +330,13 @@ function renderAll() {
   $("status").innerHTML = s;
   err.className = "muted";
   if (fit && n === 4) err.textContent = "With exactly 4 points the error is always 0. Add 2+ more to see how good the fit really is.";
-  else if (fit) { err.textContent = `Mean error ${fit.mean.toFixed(2)} m. Under ~1 m is good; a point several times worse than the rest is probably misplaced.`;
+  else if (fit) { err.textContent = `Mean error ${fit.mean.toFixed(2)} m. Under ~1 m is good; a point several times worse than the rest is probably misplaced.` +
+      (lens ? " This street's georef file carries a lens correction (the camera's wide lens bends straight lines); it is applied here and kept when you save." : "");
     err.className = fit.mean < 1 ? "good" : fit.mean < 2.5 ? "warn" : "bad"; }
   else err.textContent = "";
   $("save").disabled = !fit; $("undo").disabled = !pairs.length; $("clear").disabled = !pairs.length;
   renderTable(); renderPins(); renderTracks(); drawImage();
+  if (window.Shell && Shell.setUnsaved) Shell.setUnsaved(dirty && !!fit);      // inside index.html a change of street loads this page afresh: it asks first while points are unsaved
 }
 $("legend").innerHTML = DATA.lines.map((l, k) => `<div><i style="background:${SERIES[k % 3]}"></i>${l.name}</div>`).join("") +
   `<div><i style="background:${OTHER}"></i>other moving tracks</div>`;
@@ -330,26 +354,43 @@ $("clear").onclick = () => { if (confirm("Remove all control points?")) { pairs 
 
 // ---------- save / load ----------
 function payload() {
-  return { site: SITE, image: DATA.image, reference_image: "out/" + SITE + "/reference.jpg", mean_error_m: +fit.mean.toFixed(3),
+  const out = { site: SITE, image: DATA.image, reference_image: "out/" + SITE + "/reference.jpg", mean_error_m: +fit.mean.toFixed(3),
     origin: { lat: fit.lat0, lon: fit.lon0 }, H_pixel_to_local_m: fit.H,
-    note: "H maps reference-view pixels to metres east/north of origin. pairs are the source of truth.",
+    note: "H maps reference-view pixels to metres east/north of origin" + (lens ? ", after the lens correction in \"lens\"" : "") + ". pairs are the source of truth.",
     pairs: pairs.filter(p => p.px && p.ll).map(p => ({ px: p.px, lat: p.ll[0], lon: p.ll[1] })) };
+  if (lens) out.lens = lens;
+  if (fitNote) out.how = fitNote;
+  if (rangeM) out.max_range_m = rangeM;
+  return out;
 }
+// Saving writes "<street> georef.json" next to analyze.py: the one georeference every script and page of that street uses.
+// Through georef_tool.py the page writes it straight there. Otherwise (another web server, or the page opened from disk)
+// the browser asks where to save it, with that name filled in, and remembers the folder for next time; a browser that
+// cannot ask downloads it instead.
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const AFTER_SAVE =" It is now this street's georeference. Run <code>analyze.py</code> and <code>vehicles.py</code> again for the map, the trajectories and the time-space distances to use it.";
 $("save").onclick = async () => {
-  const body = JSON.stringify(payload(), null, 2);
+  const body = JSON.stringify(payload(), null, 2), done = html => { dirty = false; renderAll(); $("status").innerHTML = html; };
   try {
     const r = await fetch("/save?site=" + encodeURIComponent(SITE), { method: "POST", headers: { "Content-Type": "application/json" }, body });
     if (!r.ok) throw new Error(r.status);
-    dirty = false; renderAll(); $("status").innerHTML = "<b>Saved " + GEOREF_FILE + "</b> to the project folder.";
-  } catch (_) {   // opened as a file rather than through georef_tool.py: fall back to a download
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([body], { type: "application/json" }));
-    a.download = GEOREF_FILE; a.click();
-    $("status").innerHTML = "<b>Downloaded " + GEOREF_FILE + "</b> — move it into the project folder (next to analyze.py).";
+    return done("<b>Saved " + esc(GEOREF_FILE) + "</b> to the project folder." + AFTER_SAVE);
+  } catch (_) {}
+  if (window.showSaveFilePicker) {
+    try {
+      const h = await showSaveFilePicker({ id: "georef", suggestedName: GEOREF_FILE, types: [{ description: "Georeference", accept: { "application/json": [".json"] } }] });
+      const w = await h.createWritable(); await w.write(body); await w.close();
+      return done("<b>Saved " + esc(h.name) + "</b>." + (h.name === GEOREF_FILE ? " If you put it in the project folder (next to analyze.py) it replaced the old one." + AFTER_SAVE
+        : " The scripts only read it under the name <code>" + esc(GEOREF_FILE) + "</code> in the project folder."));
+    } catch (e) { if (e && e.name === "AbortError") return; }      // the reader closed the dialog: nothing saved, nothing downloaded
   }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([body], { type: "application/json" }));
+  a.download = GEOREF_FILE; a.click();
+  $("status").innerHTML = "<b>Downloaded " + esc(GEOREF_FILE) + "</b>. Move it into the project folder (next to analyze.py) to make it this street's georeference. To save it there directly, open the pages with <code>python georef_tool.py</code>.";
 };
 function adopt(list) { pairs = list; refit(); const pts = pairs.filter(p => p.ll).map(p => p.ll); if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.6), { maxZoom: 19 }); }
 (async () => {
-  try { const r = await fetch(encodeURIComponent(GEOREF_FILE)); if (r.ok) { const g = await r.json(); return adopt(g.pairs.map(p => ({ px: p.px, ll: [p.lat, p.lon] }))); } } catch (_) {}
+  try { const r = await fetch(encodeURIComponent(GEOREF_FILE)); if (r.ok) { const g = await r.json(); lens = g.lens || null; fitNote = g.how || ""; rangeM = g.max_range_m || null; return adopt(g.pairs.map(p => ({ px: p.px, ll: [p.lat, p.lon] }))); } } catch (_) {}
   try { const s = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); if (s.length) { dirty = true; return adopt(s); } } catch (_) {}
   renderAll();
 })();

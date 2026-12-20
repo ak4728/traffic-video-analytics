@@ -1,2 +1,4 @@
-window.SITES = ["Aldrich Rd", "Elton-Adelphia SB", "Robertsville Rd NB"];
-window.COUNTER_SITES = ["Aldrich Rd", "Elton-Adelphia SB", "Robertsville Rd NB"];
+window.SITES = ["511NJ Elton-Adelphia AM", "511NJ Elton-Adelphia PM", "Aldrich Rd", "Elton-Adelphia SB", "Georgia Tavern Rd", "Robertsville Rd NB", "Salem Hill Rd", "Schanck Rd 2"];
+window.COUNTER_SITES = ["511NJ Elton-Adelphia AM", "511NJ Elton-Adelphia PM", "Aldrich Rd", "Elton-Adelphia SB", "Georgia Tavern Rd", "Robertsville Rd NB", "Salem Hill Rd", "Schanck Rd 2"];
+// clock-time windows each street has results for, in seconds of the day (the page with the tabs greys out a peak hour outside them)
+window.SITE_HOURS = {"511NJ Elton-Adelphia AM":[[27900,31500]],"511NJ Elton-Adelphia PM":[[60300,63900]],"Aldrich Rd":[[25201,68405]],"Elton-Adelphia SB":[[25200,68400]],"Georgia Tavern Rd":[[25200,32400],[57600,64800]],"Robertsville Rd NB":[[25196,68421]],"Salem Hill Rd":[[25200,32400],[57600,64800]],"Schanck Rd 2":[[25200,32400],[57600,64800]]};

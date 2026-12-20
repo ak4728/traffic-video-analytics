@@ -1,0 +1,118 @@
+{
+  "stopped_px_per_s": 2.0,
+  "approaches": [
+    {
+      "name": "US 9 SB (toward the camera, past the intersection)",
+      "note": "Measured as vehicles leave the intersection, where the bottom of each vehicle's box crosses, because the stop line is about 70 m from the camera; queued vehicles are inferred from the discharge platoon. Vehicles that turned in from Salem Hill Rd cross the same line on their own green and are marked as side-street traffic. Only 07:00-09:00 and 16:00-18:00 were tracked.",
+      "point": "bottom",
+      "p1": [
+        205,
+        290
+      ],
+      "p2": [
+        625,
+        290
+      ],
+      "count_direction": "down",
+      "lanes": [
+        {
+          "name": "Lane 1 (median)",
+          "u": [
+            0.55,
+            1.0
+          ]
+        },
+        {
+          "name": "Lane 2 (kerb side)",
+          "u": [
+            0.0,
+            0.55
+          ]
+        }
+      ],
+      "mainline_origin": {
+        "x": [
+          140,
+          300
+        ],
+        "y": [
+          -500,
+          2000
+        ]
+      },
+      "queue_method": "platoon"
+    },
+    {
+      "name": "Salem Hill Rd EB (just past the stop line)",
+      "note": "Measured a few metres past the stop line, where the bottom of each vehicle's box crosses. The queue runs out of the picture to the left, so queued vehicles are inferred from the discharge platoon. Lane 1 is mostly left turns onto US 9 northbound. Only 07:00-09:00 and 16:00-18:00 were tracked.",
+      "point": "bottom",
+      "p1": [
+        135,
+        197
+      ],
+      "p2": [
+        135,
+        224
+      ],
+      "count_direction": "right",
+      "lanes": [
+        {
+          "name": "Lane 1 (centre-line side)",
+          "u": [
+            0.0,
+            0.52
+          ]
+        },
+        {
+          "name": "Lane 2 (kerb side)",
+          "u": [
+            0.52,
+            1.0
+          ]
+        }
+      ],
+      "queue_method": "platoon"
+    },
+    {
+      "name": "US 9 NB (just past the stop line)",
+      "note": "Measured just past the stop line, along a line parallel to it, where the bottom of each vehicle's box crosses (in the picture this falls over the median barrier). The queue runs out of the picture to the right, so queued vehicles are inferred from the discharge platoon. Only this approach's own vehicles are counted (taken from the vehicle paths). Lane 3 is mostly right turns into Salem Hill Rd and has too few queued cycles. Only 07:00-09:00 and 16:00-18:00 were tracked.",
+      "point": "bottom",
+      "p1": [
+        425,
+        222
+      ],
+      "p2": [
+        500,
+        200
+      ],
+      "count_direction": "left",
+      "origin": [
+        "S"
+      ],
+      "lanes": [
+        {
+          "name": "Lane 1 (median)",
+          "u": [
+            0.0,
+            0.38
+          ]
+        },
+        {
+          "name": "Lane 2",
+          "u": [
+            0.38,
+            0.62
+          ]
+        },
+        {
+          "name": "Lane 3 (kerb side, right turns)",
+          "u": [
+            0.62,
+            1.0
+          ]
+        }
+      ],
+      "queue_method": "platoon"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Traffic video analytics</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="out/sites.js"></script>
+<script src="shell.js"></script>
+<style>
+  :root { color-scheme: light; --bg: #f4f4f2; --panel: #ffffff; --ink: #191919; --ink2: #666666; --rule: #dddddb; --accent: #257de0; --warn: #b26a00; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --bg: #121212; --panel: #191919; --ink: #efefef; --ink2: #9c9c9c; --rule: #333333; --accent: #338ced; --warn: #d28e05; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 13px/1.45 system-ui, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); display: grid; grid-template-rows: auto 1fr; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; padding: 0 16px; background: var(--panel); border-bottom: 1px solid var(--rule); }
+  h1 { font-size: 14px; margin: 0; font-weight: 600; white-space: nowrap; }
+  .street { display: flex; align-items: center; gap: 6px; color: var(--ink2); font-size: 12px; padding: 6px 0; }
+  select { font: inherit; font-size: 13px; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 6px; max-width: 46vw; }
+  /* the tab bar: the open tab is underlined in the accent colour; its width never changes, so nothing shifts when another tab is opened */
+  #tabs { display: flex; align-self: stretch; gap: 2px; min-width: 0; overflow-x: auto; }
+  #tabs button { font: inherit; color: var(--ink2); background: none; border: 0; border-bottom: 2px solid transparent; padding: 11px 10px 9px; cursor: pointer; white-space: nowrap; }
+  #tabs button:hover { color: var(--ink); }
+  #tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+  #tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 5px; }
+  #tabs button.nodata { opacity: .55; }
+  /* the time the tabs show: the whole count or one of the two peak hours, the same at every intersection */
+  #peaks { display: flex; align-items: center; gap: 4px; padding: 6px 0; font-size: 12px; color: var(--ink2); }
+  #peaks button { font: inherit; font-size: 12px; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 3px 8px; cursor: pointer; white-space: nowrap; }
+  #peaks button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  #peaks button.nodata { opacity: .5; }
+  #peaks button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #peaks .other { white-space: nowrap; }
+  #panels { position: relative; min-height: 0; }
+  .panel { position: absolute; inset: 0; }
+  .panel[hidden] { display: none; }
+  .panel iframe { display: block; width: 100%; height: 100%; border: 0; }
+  /* what a tab says when the street has nothing for it; the same card the tool pages use for their notes */
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; }
+  .note { border-left: 3px solid var(--warn); }
+  code { font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Traffic video analytics</h1>
+  <label class="street">Street <select id="site"></select></label>
+  <div id="peaks" role="group" aria-label="Time shown in every tab">Time
+    <button type="button" data-peak="">Whole count</button>
+    <button type="button" data-peak="am" title="07:45 to 08:45">AM peak 07:45–08:45</button>
+    <button type="button" data-peak="pm" title="16:45 to 17:45">PM peak 16:45–17:45</button>
+    <span class="other" id="otherSlice" hidden></span>
+  </div>
+  <div id="tabs" role="tablist" aria-label="Tools"></div>
+</header>
+<main id="panels"></main>
+<noscript><p class="wrap">This page needs JavaScript to show the tools.</p></noscript>
+
+<script>
+"use strict";
+// One page for all the tools. Each tab shows one tool page in its own frame, loaded as <page>?site=<street>&embed=1 the
+// first time the tab is opened and kept afterwards, so a tab is as you left it when you come back. The street and the tab
+// are in the address: index.html?site=<street>#<tab>. The pages talk by postMessage only (see shell.js), so this also
+// works when the page is opened straight from disk.
+const PAGES = Shell.pages, $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const SITES = (window.SITES || []).slice(), qs = new URLSearchParams(location.search);
+const tabOf = hash => { const t = String(hash).replace(/^#/, ""); return PAGES.some(p => p.tab === t) ? t : PAGES[0].tab; };
+
+// ---------- state: the street, the open tab, and the time slice the tabs share (clock seconds of the day, or null) ----------
+const clean = (from, to) => { from = +from; to = +to; return from >= 0 && to > from && isFinite(to) ? { from, to } : null; };
+const secs = v => { const m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(v || ""); return m ? m[1] * 3600 + m[2] * 60 + +(m[3] || 0) : NaN; };
+const pad = n => String(n).padStart(2, "0"), hhmm = s => { s = Math.round(s); return `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}${s % 60 ? ":" + pad(s % 60) : ""}`; };
+let site = qs.get("site") || SITES[0] || "", tab = tabOf(location.hash), slice = clean(secs(qs.get("from")), secs(qs.get("to")));
+if (site && !SITES.includes(site)) SITES.push(site);
+// a page's own settings in the address (approach=, at=, interval=15 ...): handed to the tab that opens first, once
+let extra = [...qs].filter(([k, v]) => v && !["site", "from", "to", "embed", "standalone"].includes(k)).map(([k, v]) => "&" + k + "=" + encodeURIComponent(v)).join("");      // a street that is in the address but not in the list: each tab then says what it lacks
+
+// ---------- the tabs ----------
+const view = {};      // tab name -> { p, btn, panel, frame, site, unsaved }: frame is null until the tab is opened; site is the street its content is for;
+                      // unsaved is true while the tool says it holds work that has not been saved
+for (const p of PAGES) {
+  const btn = document.createElement("button"), panel = document.createElement("div");
+  btn.type = "button"; btn.id = "tab-" + p.tab; btn.textContent = p.label;
+  btn.setAttribute("role", "tab"); btn.setAttribute("aria-controls", "panel-" + p.tab);
+  btn.onclick = () => show(p.tab);
+  panel.id = "panel-" + p.tab; panel.className = "panel"; panel.hidden = true;
+  panel.setAttribute("role", "tabpanel"); panel.setAttribute("aria-labelledby", btn.id);
+  $("tabs").appendChild(btn); $("panels").appendChild(panel);
+  view[p.tab] = { p, btn, panel, frame: null, site: null, unsaved: false };
+}
+// the two peak hours: the same at every intersection. A button sets the time slice every tab shares (clock seconds of the day)
+const PEAKS = { am: { from: 7 * 3600 + 45 * 60, to: 8 * 3600 + 45 * 60 }, pm: { from: 16 * 3600 + 45 * 60, to: 17 * 3600 + 45 * 60 } };
+const covers = (s, p) => { const h = (window.SITE_HOURS || {})[s]; return !h || h.some(w => w[0] <= p.from && w[1] >= p.to); };
+function peakButtons() {
+  for (const b of document.querySelectorAll("#peaks button")) {
+    const p = PEAKS[b.dataset.peak], on = p ? !!slice && slice.from === p.from && slice.to === p.to : !slice;
+    b.setAttribute("aria-pressed", on); const off = !!p && !!site && !covers(site, p);
+    b.classList.toggle("nodata", off); b.title = off ? `${b.textContent}: not tracked on ${site}` : p ? b.textContent : "Every hour this street has";
+  }
+  const other = !!slice && !Object.values(PEAKS).some(p => p.from === slice.from && p.to === slice.to);
+  $("otherSlice").hidden = !other; if (other) $("otherSlice").textContent = `· ${hhmm(slice.from)}–${hhmm(slice.to)} set in a tab`;
+}
+function setSlice(s) {      // from a button: every open tab follows
+  slice = s ? { from: s.from, to: s.to } : null;
+  for (const k in view) if (view[k].frame) tell(view[k].frame, sliceMsg());
+  address(); peakButtons();
+}
+for (const b of document.querySelectorAll("#peaks button")) b.onclick = () => setSlice(PEAKS[b.dataset.peak] || null);
+const tell = (frame, msg) => { try { frame.contentWindow.postMessage(msg, "*"); } catch (_) {} };
+const sliceMsg = () => ({ type: "shell:slice", from: slice ? slice.from : null, to: slice ? slice.to : null });
+
+// what a tab lacks for the street, where this page can know it without loading the tool. The other tools say it themselves.
+function missing(t) {
+  if (!site) return "<b>No street has been analysed yet.</b> Run <code>track.py</code> and <code>analyze.py</code> on a video first.";
+  if (t === "counters" && window.COUNTER_SITES && !COUNTER_SITES.includes(site))
+    return `<b>No counter data for ${esc(site)} yet.</b> Write a <code>${esc(site)} counters.json</code> and run <code>counter.py</code> for it first.`;
+  return "";
+}
+// put the tab's tool for the current street into its panel, unless it is there already
+function fill(t) {
+  const v = view[t]; if (v.site === site) return;
+  v.panel.textContent = ""; v.frame = null; v.unsaved = false; v.site = site;
+  const why = missing(t);
+  if (why) { v.panel.innerHTML = `<div class="wrap"><div class="card note">${why}</div></div>`; return; }
+  const f = document.createElement("iframe");
+  f.title = `${v.p.label}: ${site}`;
+  f.src = v.p.page + "?site=" + encodeURIComponent(site) + "&embed=1" + (slice ? `&slice=${slice.from}-${slice.to}` : "") + extra; extra = "";
+  v.panel.appendChild(f); v.frame = f;
+}
+function show(t, focus) {
+  tab = t;
+  for (const k in view) { const v = view[k], on = k === t;
+    v.btn.setAttribute("aria-selected", on); v.btn.tabIndex = on ? 0 : -1; v.panel.hidden = !on;
+    v.btn.classList.toggle("nodata", !!missing(k)); v.btn.title = missing(k) ? "Nothing for this street yet" : ""; }
+  const kept = view[t].site === site && view[t].frame;
+  fill(t);
+  if (kept) tell(kept, { type: "shell:show" });      // it was hidden, so it had no size: let it measure itself again
+  if (focus) view[t].btn.focus();
+  address();
+}
+function setSite(s) {
+  if (!s || s === site) return;
+  // the tools are loaded afresh for the new street, and what was not saved in them is gone: ask first
+  const open = Object.keys(view).filter(k => view[k].frame && view[k].unsaved).map(k => view[k].p.label);
+  if (open.length && !confirm(`${open.join(" and ")}: there are changes for ${site} that are not saved. Change the street and lose them?`)) { $("site").value = site; return; }
+  site = s;      // a peak hour is the same at every intersection and stays; any other slice starts again, as the hours differ from street to street
+  if (slice && !Object.values(PEAKS).some(p => p.from === slice.from && p.to === slice.to)) slice = null;
+  if (!SITES.includes(s)) { SITES.push(s); streets(); }
+  $("site").value = s;
+  // every tab that was open shows the new street: the one in front now, the others when they are next opened
+  // (a hidden frame has no size, and a page that loads without a size draws its charts wrong)
+  for (const k in view) if (k !== tab) { view[k].panel.textContent = ""; view[k].frame = null; view[k].unsaved = false; view[k].site = null; }
+  show(tab);
+}
+function streets() { const sel = $("site"); sel.textContent = "";
+  for (const s of SITES) { const o = document.createElement("option"); o.textContent = s; o.selected = s === site; sel.appendChild(o); } }
+function address() {
+  const url = "?site=" + encodeURIComponent(site) + (slice ? `&from=${hhmm(slice.from)}&to=${hhmm(slice.to)}` : "") + "#" + tab;
+  try { history.replaceState(null, "", url); } catch (_) { if (location.hash !== "#" + tab) location.hash = tab; }      // from disk some browsers only let the part after # change
+  document.title = `${view[tab].p.label} · ${site || "no street"} · Traffic video analytics`;
+  if (typeof peakButtons === "function") peakButtons();
+}
+
+streets();
+$("site").onchange = () => setSite($("site").value);
+// left and right arrows walk the tabs while the tab bar has the focus; Home and End go to the first and the last
+$("tabs").addEventListener("keydown", e => {
+  const n = PAGES.length, i = PAGES.findIndex(p => p.tab === tab);
+  const j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : null;
+  if (j == null || e.ctrlKey || e.metaKey || e.altKey) return;
+  e.preventDefault(); show(PAGES[(j + n) % n].tab, true);
+});
+addEventListener("hashchange", () => { const t = tabOf(location.hash); if (t !== tab) show(t); });
+// what the tool pages say (shell.js): a frame that has just loaded asks for the slice, a slider was moved, a link to another tool was clicked
+addEventListener("message", e => {
+  const d = e.data; if (!d || typeof d !== "object" || typeof d.type !== "string") return;
+  const from = Object.keys(view).find(k => view[k].frame && view[k].frame.contentWindow === e.source);
+  if (!from) return;
+  if (d.type === "shell:hello") tell(view[from].frame, sliceMsg());
+  else if (d.type === "shell:slice") { slice = d.from == null ? null : clean(d.from, d.to);
+    for (const k in view) if (k !== from && view[k].frame) tell(view[k].frame, sliceMsg());
+    address(); }
+  else if (d.type === "shell:unsaved") view[from].unsaved = !!d.on;
+  else if (d.type === "shell:goto" && view[d.tab]) { if (d.site) setSite(String(d.site)); show(d.tab); }
+});
+show(tab);
+</script>
+</body>
+</html>

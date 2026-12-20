@@ -1,0 +1,3 @@
+n,first_seen_clock,last_seen_clock,snapshot_at_clock,snapshot_at_video,from_leg,to_leg,movement,confidence,image
+1,16:47:59,16:48:00,16:47:58,00:02:58,N,S,SB T,0.8,bus_0001.jpg
+2,16:54:33,16:54:33,16:54:34,00:09:35,W,N,EB L,0.84,bus_0002.jpg

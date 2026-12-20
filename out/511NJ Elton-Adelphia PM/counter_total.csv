@@ -1,0 +1,9 @@
+counter,car,truck,bus,total,tracked,bridged,paired
+US 9 NB approach,664,9,0,673,645,27,1
+US 9 NB leaving the intersection,865,3,0,868,699,168,1
+"US 9 SB through, mid-intersection",387,0,1,388,332,54,2
+US 9 SB leaving the intersection,294,2,1,297,286,10,1
+Elton-Adelphia Rd WB approach,293,2,0,295,276,19,0
+"Elton-Adelphia Rd EB left turn, mid-intersection",375,0,1,376,298,74,4
+"Elton-Adelphia Rd EB through, mid-intersection",465,2,0,467,452,15,0
+Elton-Adelphia Rd leaving west,140,0,0,140,103,37,0

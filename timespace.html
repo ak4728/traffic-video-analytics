@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Time-space diagram</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="out/sites.js"></script>
+<script>
+  // which street: ?site=Name in the address, otherwise the first one found
+  window.SITE = new URLSearchParams(location.search).get("site") || (window.SITES || [])[0] || "";
+  document.write('<script src="out/' + encodeURIComponent(SITE) + '/vehicle_data.js"><\/script>');   // written by vehicles.py
+</script>
+<script src="shell.js"></script>
+<style>
+  /* --s1..--s3: the first three categorical slots, the only three that stay apart in every pairing (lines cross here);
+     through, left and right always wear the same one */
+  :root { color-scheme: light; --bg: #f4f4f2; --panel: #ffffff; --ink: #191919; --ink2: #666666; --rule: #dddddb; --grid: #ececea;
+          --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #666666; --muted-mark: #b9b9b6; --sel: #eef5fd; --warn: #b26a00; --shade: rgba(0,0,0,.05); }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --bg: #121212; --panel: #191919; --ink: #efefef; --ink2: #9c9c9c; --rule: #333333; --grid: #262626;
+            --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #9c9c9c; --muted-mark: #555555; --sel: #1d2a3a; --warn: #d28e05; --shade: rgba(255,255,255,.06); }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 13px/1.45 system-ui, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 17px; margin: 0 0 2px; font-weight: 600; }
+  h2 { font-size: 13px; margin: 0 0 2px; font-weight: 600; }
+  .sub, .cap { color: var(--ink2); margin: 0 0 10px; } .cap { font-size: 12px; margin-bottom: 6px; }
+  .cap.gap { color: var(--ink); border-left: 3px solid var(--warn); padding-left: 8px; }
+  .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; }
+  .controls > label, .field { display: flex; flex-direction: column; gap: 3px; color: var(--ink2); font-size: 12px; }
+  .controls > label.row { flex-direction: row; align-items: center; gap: 6px; padding-bottom: 5px; }
+  .checks { display: flex; gap: 4px 12px; flex-wrap: wrap; min-height: 27px; align-items: center; }
+  .checks label { display: flex; align-items: center; gap: 5px; color: var(--ink); font-size: 13px; cursor: pointer; white-space: nowrap; }
+  .key { display: inline-block; width: 16px; height: 0; border-top: 3px solid; border-radius: 2px; }
+  .key.dash { border-top-style: dashed; border-top-width: 2px; } .key.thin { border-top-width: 2px; }
+  .blk { display: inline-block; width: 14px; height: 9px; border-radius: 2px; vertical-align: -1px; }
+  select, input[type=time] { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 6px; }
+  button { font: inherit; font-size: 12px; padding: 3px 9px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); color: var(--ink); cursor: pointer; }
+  button:hover { background: var(--grid); } button:disabled { color: var(--muted-mark); cursor: default; background: var(--panel); }
+  .winrow { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+  .winrow b { color: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; min-width: 136px; text-align: center; }
+  .lanes { display: flex; gap: 6px; align-items: center; }
+  #laneHist { width: 150px; height: 30px; display: block; border: 1px solid var(--rule); border-radius: 6px; cursor: ew-resize; touch-action: none; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+  .tiles .card { margin-bottom: 0; }
+  .tile .k { color: var(--ink2); font-size: 12px; } .tile .d { color: var(--ink2); font-size: 12px; }
+  .tile .v { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .tile .v small { font-size: 13px; font-weight: 400; color: var(--ink2); }
+  .note { border-left: 3px solid var(--warn); } .note b { color: var(--ink); }
+  .legend { display: flex; gap: 6px 16px; color: var(--ink2); font-size: 12px; margin-bottom: 6px; flex-wrap: wrap; align-items: center; }
+  .legend span { white-space: nowrap; } .legend .key { margin-right: 5px; vertical-align: 3px; } .legend .blk { margin-right: 5px; }
+  #plotBox { position: relative; }
+  #plot { display: block; width: 100%; height: 470px; cursor: grab; touch-action: none; outline-offset: 2px; }
+  #plot.drag { cursor: grabbing; }
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--panel); padding: 6px 9px; border-radius: 5px; font-size: 12px;
+         white-space: pre; display: none; z-index: 10; font-variant-numeric: tabular-nums; }
+  #tip b { font-weight: 600; }
+  .scroll { overflow: auto; max-height: 420px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 3px 8px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  th { color: var(--ink2); font-weight: 500; font-size: 12px; position: sticky; top: 0; background: var(--panel); }
+  th:nth-child(-n+4), td:nth-child(-n+4) { text-align: left; }
+  details summary { cursor: pointer; color: var(--ink2); }
+  @media (max-width: 860px) { .tiles { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 data-standalone>Time-space diagram</h1>
+  <p class="sub" id="sub"></p>
+
+  <div class="card controls" id="controls">
+    <label data-standalone>Street <select id="siteSel"></select></label>
+    <label>Approach <select id="approach"></select></label>
+    <div class="field"><span>Movements</span><div class="checks" id="movs"></div></div>
+    <div class="field" title="Where each vehicle crossed the entry gate, from one end of the gate (left) to the other (right). Drag across the bars to keep only some lanes.">
+      <span id="laneTxt">Lanes: all</span>
+      <div class="lanes"><canvas id="laneHist" width="150" height="30" aria-label="Vehicles by position across the entry gate; drag to keep only some lanes"></canvas><button id="laneAll" disabled>All lanes</button></div></div>
+    <div class="field"><span>Time window</span>
+      <div class="winrow">
+        <button id="back" title="Earlier" aria-label="Earlier">◀</button><b id="winTxt">–</b><button id="fwd" title="Later" aria-label="Later">▶</button>
+        <button id="zout" title="Show more time" aria-label="Show more time">−</button><button id="zin" title="Show less time" aria-label="Show less time">+</button>
+        <input type="time" id="goto" step="1" title="Jump to a clock time" aria-label="Jump to a clock time">
+        <button id="busy" title="Jump to the busiest minutes of this approach">Busiest</button>
+        <select id="tracked" title="The hours that were tracked" aria-label="The hours that were tracked" hidden></select>
+      </div></div>
+    <label class="row"><input type="checkbox" id="showDup"> show double counts (grey)</label>
+  </div>
+
+  <div class="card note" id="note" hidden></div>
+
+  <div id="main">
+    <div class="tiles">
+      <div class="card tile"><div class="k">Vehicles in the window</div><div class="v" id="tN">–</div><div class="d" id="tNd"></div></div>
+      <div class="card tile"><div class="k">Followed from entry gate to exit gate</div><div class="v" id="tC">–</div><div class="d" id="tCd"></div></div>
+      <div class="card tile"><div class="k">Path time filled in</div><div class="v" id="tF">–</div><div class="d" id="tFd"></div></div>
+      <div class="card tile"><div class="k">Double counts in the window</div><div class="v" id="tD">–</div><div class="d" id="tDd"></div></div>
+    </div>
+
+    <div class="card">
+      <h2 id="title">Time-space diagram</h2>
+      <p class="cap" id="cap"></p>
+      <p class="cap gap" id="gapNote" role="status" hidden></p>
+      <div class="legend" id="legend"></div>
+      <div id="plotBox"><canvas id="plot" tabindex="0" role="img" aria-label="Time-space diagram: one line per vehicle. The table below lists the same vehicles."></canvas></div>
+    </div>
+
+    <div class="card">
+      <details id="tblBox"><summary>Table view: the vehicles in the window</summary><p class="cap" id="tblCap"></p><div class="scroll"><table id="tbl"></table></div></details>
+    </div>
+  </div>
+</div>
+<div id="tip"></div>
+
+<script>
+"use strict";
+const D = window.VEHICLE_DATA, $ = id => document.getElementById(id);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props || {}); for (const k of kids) e.append(k); return e; };
+
+// street selector: every street with an output folder; changing it reloads the page for that street
+(function () { const sel = $("siteSel");
+  for (const s of window.SITES || []) sel.append(el("option", { textContent: s, selected: s === window.SITE }));
+  sel.onchange = () => { location.search = "?site=" + encodeURIComponent(sel.value); }; })();
+
+if (!D || !D.vehicles || !D.vehicles.length) {
+  $("note").hidden = false;
+  $("note").append(el("b", { textContent: "No vehicle paths yet for this street." }), " Run ", el("code", { textContent: "vehicles.py" }), " for it first.");
+  $("main").style.display = "none";
+  $("controls").querySelectorAll(":scope > :not([data-standalone])").forEach(e => e.style.display = "none");
+} else (function () {
+  // ---------- the data, unpacked ----------
+  const N = D.vehicles.length, DT = D.step_s || 1, rate = D.clock_rate || 1, unit = D.unit === "m" ? "m" : "px";
+  const m0 = /(\d+):(\d+):(\d+(?:\.\d+)?)\s*$/.exec(D.start_clock) || [0, 0, 0, 0];
+  const c0 = +m0[1] * 3600 + +m0[2] * 60 + +m0[3];                       // clock seconds of the day at video second 0
+  const clockOf = t => c0 + rate * t, videoOf = c => (c - c0) / rate;
+  const pad2 = n => String(n).padStart(2, "0");
+  const hms = (t, secs = true) => { let c = Math.floor(((clockOf(t) % 86400) + 86400) % 86400 + 1e-6);
+    return pad2(Math.floor(c / 3600)) + ":" + pad2(Math.floor(c / 60) % 60) + (secs ? ":" + pad2(c % 60) : ""); };
+  const fmt = n => Math.round(n).toLocaleString();
+
+  const mov = new Uint8Array(N), cls = new Uint8Array(N), bas = new Uint8Array(N), counted = new Uint8Array(N);
+  const vid = new Int32Array(N), dupOf = new Int32Array(N), T0 = new Float64Array(N), TE = new Float64Array(N), TEND = new Float64Array(N);
+  const tin = new Float64Array(N), tout = new Float64Array(N), uin = new Float32Array(N), nSeen = new Float32Array(N), nFill = new Float32Array(N);
+  const S = new Array(N), SRC = new Array(N), FILL = new Array(N), SEG = new Array(N);
+  // The seen / filled run lengths count the points of the path. A file may give them for the one-a-second points drawn
+  // here, or for the finer points the path was built from (ten a second): told apart by their sum, per vehicle.
+  const sum = a => { let t = 0; for (const x of a || []) t += x; return t; };
+  const FINE = (() => { const r = []; for (const tr of D.tracks) { const n = tr && tr[1] ? tr[1].length : 0, t = tr ? sum(tr[2]) : 0; if (n >= 10 && t !== n) r.push((t - 1) / (n - 0.5)); }
+    r.sort((a, b) => a - b); return r.length ? Math.max(1, Math.round(r[r.length >> 1])) : 10; })();
+  let tMin = 0, tMax = D.duration_s || 0;
+  for (let i = 0; i < N; i++) {
+    const v = D.vehicles[i], tr = D.tracks[i] || [null, [], [0]], s = tr[1] || [], n = s.length, runs = tr[2] || [], total = sum(runs);
+    vid[i] = v[0]; mov[i] = v[1]; cls[i] = v[2]; bas[i] = v[3];
+    tin[i] = v[4] == null ? NaN : v[4]; tout[i] = v[5] == null ? NaN : v[5]; uin[i] = v[6] == null ? NaN : v[6];
+    counted[i] = v[7] ? 1 : 0; dupOf[i] = v[8] || 0;
+    T0[i] = tr[0] == null ? NaN : +tr[0]; TE[i] = T0[i] + Math.max(0, n - 1) * DT;
+    if (n) { tMin = Math.min(tMin, T0[i]); tMax = Math.max(tMax, TE[i]); }
+    const a = new Float32Array(n), src = new Uint8Array(n).fill(1), fill = new Uint8Array(n), seg = new Uint8Array(n);
+    for (let k = 0; k < n; k++) a[k] = s[k] == null ? NaN : s[k];
+    const f = total === n || !total ? 1 : FINE, fine = new Uint8Array(Math.max(total, 1)).fill(1);
+    let p = 0, seen = 1, gone = 0;                                       // run lengths: seen, filled, seen, ...
+    for (const r of runs) { if (!seen) { fine.fill(0, p, p + r); gone += r; } p += r; seen ^= 1; }
+    const last = Math.max(total, 1) - 1, share = (lo, hi) => { lo = Math.max(0, Math.min(last, lo)); hi = Math.max(lo, Math.min(last, hi)); let g = 0; for (let q = lo; q <= hi; q++) g += 1 - fine[q]; return g / (hi - lo + 1); };
+    for (let k = 0; k < n; k++) {
+      src[k] = fine[Math.min(last, Math.round(k * f))];                  // seen at that second
+      fill[k] = Math.round(100 * share(Math.round((k - 0.5) * f), Math.round((k + 0.5) * f) - 1));   // share of the second around it that was filled in
+      seg[k] = share(Math.round(k * f), Math.round((k + 1) * f)) >= 0.5 ? 1 : 0;                     // the stretch to the next point: mostly filled in
+    }
+    let hole = 0; for (let k = 0; k < n; k++) if (a[k] !== a[k] && !src[k]) hole++;   // a hole left open: no path there at all, so not path time
+    nFill[i] = Math.max(0, gone / f - hole) * DT; nSeen[i] = (total - gone) / f * DT; S[i] = a; SRC[i] = src; FILL[i] = fill; SEG[i] = seg;
+    TEND[i] = f > 1 ? T0[i] + (total - 1) / f * DT : TE[i];                   // where the path really ends, when the finer count tells
+  }
+
+  // the hours that were tracked, in video seconds (the whole video if "hours" is not given)
+  const tracked = (D.hours || []).map(h => { const m = /^(\d{1,2}):?(\d{2})-(\d{1,2}):?(\d{2})$/.exec(String(h).trim());
+    return m ? [videoOf(+m[1] * 3600 + +m[2] * 60), videoOf(+m[3] * 3600 + +m[4] * 60), `${pad2(+m[1])}:${m[2]}–${pad2(+m[3])}:${m[4]}`] : null; }).filter(Boolean).sort((a, b) => a[0] - b[0]);
+  const windows = tracked.length ? tracked : [[tMin, tMax, ""]];
+
+  // signal phases
+  const PH = D.phases && D.phases.runs ? D.phases.runs.slice().sort((a, b) => a[0] - b[0]) : [], PHN = (D.phases && D.phases.names) || [];
+  const phaseAt = t => { let lo = 0, hi = PH.length - 1; while (lo <= hi) { const m = (lo + hi) >> 1; if (PH[m][1] < t) lo = m + 1; else if (PH[m][0] > t) hi = m - 1; else return PH[m][2]; } return -1; };
+
+  // approaches: the entry legs, with their movements in the file's order
+  const LEGS = [];
+  D.movements.forEach((name, mi) => { const leg = (D.approach || {})[name]; if (leg == null) return;
+    let L = LEGS.find(l => l.leg === leg); if (!L) LEGS.push(L = { leg, name: (D.legs || {})[leg] || "From leg " + leg, movs: [], idx: [], total: 0, noPath: 0 });
+    L.movs.push(mi); });
+  const order = "NESW"; LEGS.sort((a, b) => (order.indexOf(a.leg) + 4) % 5 - (order.indexOf(b.leg) + 4) % 5);
+  const legOfMov = D.movements.map(name => LEGS.findIndex(l => l.leg === (D.approach || {})[name]));
+  for (let i = 0; i < N; i++) { const L = LEGS[legOfMov[mov[i]]]; if (!L) continue;
+    let known = 0; for (const s of S[i]) if (s === s) known++;
+    if (known > 1) L.idx.push(i); else if (counted[i]) L.noPath++;       // a line needs two points
+    L.total += counted[i]; }
+  const TURN = { T: "through", L: "left", R: "right", U: "U-turn" }, SLOT = { T: 0, L: 1, R: 2 };
+  const slotOf = mi => { const k = SLOT[D.movements[mi].slice(-1)]; return k == null ? 3 : k; };
+  const turnOf = mi => TURN[D.movements[mi].slice(-1)] || "";
+  for (const L of LEGS) {
+    L.idx.sort((a, b) => T0[a] - T0[b]);
+    L.maxDur = L.idx.reduce((m, i) => Math.max(m, TE[i] - T0[i]), 0);
+    // the distance range: where this approach's paths are, without the few points far out
+    const vals = []; const step = Math.max(1, Math.floor(L.idx.length / 4000));
+    for (let q = 0; q < L.idx.length; q += step) { const i = L.idx[q]; if (!counted[i]) continue; for (const s of S[i]) if (s === s) vals.push(s); }
+    vals.sort((a, b) => a - b);
+    let lo = vals.length ? vals[Math.floor(0.004 * (vals.length - 1))] : -10, hi = vals.length ? vals[Math.ceil(0.996 * (vals.length - 1))] : 10;
+    lo = Math.min(lo, 0); hi = Math.max(hi, 0);
+    for (const mi of L.movs) { const e = (D.s_exit || {})[D.movements[mi]]; if (e != null && e > hi && e < hi + 0.5 * (hi - lo)) hi = e; }
+    const padY = 0.04 * (hi - lo || 1); L.lo = lo - padY; L.hi = hi + padY;
+    // the phase this approach moves in: the one most of its vehicles cross the entry gate in
+    const votes = new Map(); for (const i of L.idx) if (tin[i] === tin[i]) { const p = phaseAt(tin[i]); if (p >= 0) votes.set(p, (votes.get(p) || 0) + 1); }
+    L.phase = votes.size ? [...votes].sort((a, b) => b[1] - a[1])[0][0] : -1;
+  }
+  if (!LEGS.length) { $("note").hidden = false; $("note").textContent = "The vehicle file for this street names no approaches."; $("main").style.display = "none"; return; }
+
+  // ---------- state ----------
+  const qs = new URLSearchParams(location.search);                       // optional in the address: approach=N|E|S|W and at=HH:MM[:SS] to open there
+  let L = LEGS.find(l => l.leg === qs.get("approach")) || LEGS.slice().sort((a, b) => b.idx.length - a.idx.length)[0];
+  let V = { a: 0, b: 360 }, on = new Set(L.movs), lane = [0, 1], showDup = false, hover = -1, hoverT = NaN, cross = null, vis = [];
+  const SPAN_MIN = 20, SPAN_MAX = 3600;
+
+  function busiest(leg, span, lo, hi) {                                  // start of the busiest `span` seconds of an approach between lo and hi
+    const bin = 30, n = Math.max(1, Math.ceil((hi - lo) / bin)), h = new Float64Array(n + 1);
+    for (const i of leg.idx) { if (!counted[i]) continue; const t = tin[i] === tin[i] ? tin[i] : T0[i]; if (t >= lo && t < hi) h[Math.floor((t - lo) / bin)]++; }
+    const w = Math.max(1, Math.round(span / bin)); let best = 0, bestAt = 0, sum = 0;
+    for (let k = 0; k < n; k++) { sum += h[k]; if (k >= w) sum -= h[k - w]; if (sum > best) { best = sum; bestAt = k - w + 1; } }
+    return Math.max(lo, Math.min(hi - span, lo + Math.max(0, bestAt) * bin));
+  }
+  const windowOf = t => windows.find(w => t >= w[0] && t <= w[1]);
+  function settle(dir) {                                                 // keep the window inside the video and out of hours nobody tracked
+    let span = Math.min(SPAN_MAX, Math.max(SPAN_MIN, V.b - V.a));
+    span = Math.min(span, Math.max(SPAN_MIN, tMax - tMin));
+    let a = Math.max(tMin - 0.05 * span, Math.min(tMax + 0.05 * span - span, V.a));
+    let moved = false;
+    if (!windows.some(w => a < w[1] && a + span > w[0])) {              // wholly in a gap: go on to the next tracked hours that way
+      const next = windows.find(w => w[0] >= a + span), prev = windows.slice().reverse().find(w => w[1] <= a);
+      const to = dir < 0 ? (prev || next) : (next || prev);
+      if (to) { a = to === next ? to[0] - 0.05 * span : to[1] - 0.95 * span; moved = true; }
+    }
+    V = { a, b: a + span }; return moved;
+  }
+  let skipped = "";                                                      // said once, after a jump that could not be followed
+  function setView(a, b, dir, asked) { V = { a, b }; const moved = settle(dir || 0);
+    skipped = moved && asked ? `${asked} was not tracked: this is the nearest tracked time. ` : ""; hover = -1; hideTip(); invalidate(); }
+
+  // ---------- controls ----------
+  const apSel = $("approach");
+  for (const l of LEGS) apSel.append(el("option", { value: l.leg, textContent: l.name, selected: l === L }));
+  apSel.onchange = () => { L = LEGS.find(l => l.leg === apSel.value); on = new Set(L.movs); lane = [0, 1]; buildMovs(); legend(); drawLanes(); invalidate(true); };
+  function buildMovs() {
+    const box = $("movs"); box.textContent = "";
+    for (const mi of L.movs) {
+      const cb = el("input", { type: "checkbox", checked: on.has(mi) });
+      cb.onchange = () => { cb.checked ? on.add(mi) : on.delete(mi); invalidate(); };
+      const key = el("i", { className: "key" }); key.style.borderTopColor = `var(--s${slotOf(mi) + 1})`;
+      box.append(el("label", {}, cb, key, D.movements[mi] + (turnOf(mi) ? " " + turnOf(mi) : "")));
+    }
+  }
+  $("showDup").onchange = e => { showDup = e.target.checked; legend(); invalidate(); };
+  $("back").onclick = () => setView(V.a - 0.8 * (V.b - V.a), V.b - 0.8 * (V.b - V.a), -1);
+  $("fwd").onclick = () => setView(V.a + 0.8 * (V.b - V.a), V.b + 0.8 * (V.b - V.a), 1);
+  const zoom = (f, at) => { const c = at == null ? (V.a + V.b) / 2 : at, span = Math.min(SPAN_MAX, Math.max(SPAN_MIN, (V.b - V.a) * f)), k = (c - V.a) / (V.b - V.a);
+    setView(c - k * span, c + (1 - k) * span); };
+  $("zin").onclick = () => zoom(0.5); $("zout").onclick = () => zoom(2);
+  $("goto").onchange = e => { const m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(e.target.value); if (!m) return;
+    const t = videoOf(+m[1] * 3600 + +m[2] * 60 + +(m[3] || 0)), half = (V.b - V.a) / 2;
+    if (t < tMin || t > tMax) { const to = Math.max(tMin, Math.min(tMax, t)); setView(to - half, to + half); skipped = `The video runs from ${hms(tMin, false)} to ${hms(tMax, false)}. `; invalidate(); }
+    else setView(t - half, t + half, 0, e.target.value.slice(0, 5)); };
+  function goBusiest(span) { const w = windowOf((V.a + V.b) / 2) || windows[0]; const a = busiest(L, span, Math.max(tMin, w[0]), Math.min(tMax, w[1])); setView(a, a + span); }
+  $("busy").onclick = () => goBusiest(Math.min(V.b - V.a, 600));
+  if (tracked.length > 1) { const sel = $("tracked"); sel.hidden = false;
+    tracked.forEach((w, k) => sel.append(el("option", { value: k, textContent: "tracked " + w[2] })));
+    sel.onchange = () => { const w = tracked[+sel.value], span = V.b - V.a, a = busiest(L, span, Math.max(tMin, w[0]), Math.min(tMax, w[1])); setView(a, a + span); }; }
+
+  // lanes: a histogram of where vehicles crossed the entry gate; drag a range to keep only those
+  const lh = $("laneHist");
+  function drawLanes() {
+    const dpr = devicePixelRatio || 1, w = lh.clientWidth || 150, h = lh.clientHeight || 30; lh.width = w * dpr; lh.height = h * dpr;
+    const g = lh.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+    const nb = 30, hist = new Float64Array(nb); let any = 0;
+    for (const i of L.idx) if (counted[i] && uin[i] === uin[i]) { hist[Math.min(nb - 1, Math.max(0, Math.floor(uin[i] * nb)))]++; any++; }
+    const top = Math.max(1, ...hist), all = lane[0] <= 0 && lane[1] >= 1;
+    if (!all) { g.fillStyle = css("--sel"); g.fillRect(lane[0] * w, 0, (lane[1] - lane[0]) * w, h); }
+    for (let k = 0; k < nb; k++) { const inside = (k + 0.5) / nb >= lane[0] && (k + 0.5) / nb <= lane[1];
+      g.fillStyle = all || inside ? css("--ink2") : css("--muted-mark"); const bh = (h - 4) * hist[k] / top; g.fillRect(k * w / nb + 0.5, h - bh, w / nb - 1, bh); }
+    if (!all) { g.fillStyle = css("--s1"); g.fillRect(lane[0] * w - 1, 0, 2, h); g.fillRect(lane[1] * w - 1, 0, 2, h); }
+    $("laneTxt").textContent = all ? "Lanes: all" + (any ? "" : " (no lane positions in the file)") : `Lanes: ${Math.round(100 * lane[0])}–${Math.round(100 * lane[1])} % of the way across the entry gate`;
+    $("laneAll").disabled = all;
+  }
+  { let from = null;
+    const at = e => { const r = lh.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); };
+    lh.onpointerdown = e => { from = at(e); lh.setPointerCapture(e.pointerId); };
+    lh.onpointermove = e => { if (from == null) return; const u = at(e); if (Math.abs(u - from) < 0.02) return; lane = [Math.min(from, u), Math.max(from, u)]; drawLanes(); invalidate(); };
+    lh.onpointerup = lh.onpointercancel = () => { from = null; };
+    $("laneAll").onclick = () => { lane = [0, 1]; drawLanes(); invalidate(); }; }
+
+  // ---------- drawing ----------
+  const cv = $("plot"), g = cv.getContext("2d"), base = document.createElement("canvas"), bg = base.getContext("2d");
+  const M = { l: 58, r: 12, t: 34, b: 30 }; let G = { w: 800, h: 470, pw: 700, ph: 400 }, dirty = true, stale = true, raf = 0;
+  const X = t => M.l + (t - V.a) / (V.b - V.a) * G.pw, Y = s => M.t + (1 - (s - L.lo) / (L.hi - L.lo)) * G.ph;
+  const invalidate = fit => { if (fit) { hover = -1; } dirty = stale = true; if (!raf) raf = requestAnimationFrame(frame); };
+  const repaint = () => { dirty = true; if (!raf) raf = requestAnimationFrame(frame); };
+  function niceStep(span, n) { const raw = span / n, p = Math.pow(10, Math.floor(Math.log10(raw))), e = raw / p; return (e < 1.5 ? 1 : e < 3.5 ? 2 : e < 7.5 ? 5 : 10) * p; }
+  const TSTEPS = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600];
+  const passes = i => on.has(mov[i]) && (lane[0] <= 0 && lane[1] >= 1 || (uin[i] >= lane[0] && uin[i] <= lane[1]));
+
+  function strokeVehicle(c, i, paths, k0, k1) {                          // adds vehicle i's line to the seen / filled paths
+    const s = S[i], seg = SEG[i], t0 = T0[i]; let px = 0, py = 0, ok = false, cur = null;
+    for (let k = k0; k <= k1; k++) {
+      const v = s[k]; if (v !== v) { ok = false; cur = null; continue; }
+      const x = X(t0 + k * DT), y = Y(v);
+      if (ok) { const p = paths[seg[k - 1] ? 1 : 0]; if (p !== cur) { p.moveTo(px, py); cur = p; } p.lineTo(x, y); }
+      px = x; py = y; ok = true;
+    }
+  }
+  function renderBase() {
+    const dpr = devicePixelRatio || 1, w = Math.max(320, $("plotBox").clientWidth), h = 470;
+    G = { w, h, pw: w - M.l - M.r, ph: h - M.t - M.b };
+    for (const c of [cv, base]) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    bg.setTransform(dpr, 0, 0, dpr, 0, 0); bg.clearRect(0, 0, w, h);
+    const ink = css("--ink"), ink2 = css("--ink2"), rule = css("--rule"), grid = css("--grid"), panel = css("--panel");
+    bg.font = "11px system-ui, 'Segoe UI', sans-serif"; bg.textBaseline = "middle";
+
+    // hours nobody tracked
+    let gap = "";
+    if (tracked.length) { bg.fillStyle = css("--shade"); let from = V.a;
+      const shade = (a, b) => { if (b <= a) return; const x0 = X(Math.max(a, V.a)), x1 = X(Math.min(b, V.b)); if (x1 <= x0) return; bg.fillRect(x0, M.t, x1 - x0, G.ph);
+        if (x1 - x0 > 90) { bg.fillStyle = ink2; bg.textAlign = "center"; bg.fillText("not tracked", (x0 + x1) / 2, M.t + G.ph / 2); bg.fillStyle = css("--shade"); } gap = "Part of this window was not tracked."; };
+      for (const wn of tracked) { shade(from, wn[0]); from = Math.max(from, wn[1]); } shade(from, V.b); }
+
+    // grid and axes
+    const ys = niceStep(L.hi - L.lo, 7); bg.strokeStyle = grid; bg.lineWidth = 1; bg.fillStyle = ink2; bg.textAlign = "right";
+    for (let k = Math.ceil(L.lo / ys); k * ys <= L.hi; k++) { const v = k * ys, y = Math.round(Y(v)) + 0.5; bg.beginPath(); bg.moveTo(M.l, y); bg.lineTo(M.l + G.pw, y); bg.stroke();
+      bg.fillText(k === 0 ? "0" : ys < 1 ? v.toFixed(1) : fmt(v), M.l - 7, y); }
+    const span = V.b - V.a, ts = TSTEPS.find(s => span / s <= Math.max(4, G.pw / 95)) || 3600; bg.textAlign = "center";
+    for (let c = Math.ceil(clockOf(V.a) / ts) * ts; c <= clockOf(V.b); c += ts) { const t = videoOf(c), x = Math.round(X(t)) + 0.5;
+      bg.beginPath(); bg.moveTo(x, M.t); bg.lineTo(x, M.t + G.ph); bg.stroke(); bg.fillText(hms(t, ts < 60), x, M.t + G.ph + 13); }
+    bg.save(); bg.translate(13, M.t + G.ph / 2); bg.rotate(-Math.PI / 2); bg.textAlign = "center";
+    bg.fillText(unit === "m" ? "Distance along the path (m)" : "Distance along the path (pixels of the camera view)", 0, 0); bg.restore();
+
+    // signal phase band along the top
+    const by = M.t - 16, bh = 10;
+    for (const r of PH) { if (r[1] < V.a || r[0] > V.b) continue; const x0 = Math.max(M.l, X(r[0])), x1 = Math.min(M.l + G.pw, X(r[1])); if (x1 - x0 < 0.5) continue;
+      const mine = r[2] === L.phase; bg.fillStyle = mine ? ink2 : rule; bg.beginPath(); bg.roundRect ? bg.roundRect(x0, by, x1 - x0, bh, 2) : bg.rect(x0, by, x1 - x0, bh); bg.fill();
+      const name = PHN[r[2]] || ""; if (name && bg.measureText(name).width + 10 < x1 - x0) { bg.fillStyle = mine ? panel : ink2; bg.textAlign = "center"; bg.font = "10px system-ui, 'Segoe UI', sans-serif"; bg.fillText(name, (x0 + x1) / 2, by + bh / 2 + 0.5); bg.font = "11px system-ui, 'Segoe UI', sans-serif"; } }
+
+    // the vehicles in the window
+    bg.save(); bg.beginPath(); bg.rect(M.l, M.t, G.pw, G.ph); bg.clip();
+    const idx = L.idx; let lo = 0, hi = idx.length; const from = V.a - L.maxDur - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (T0[idx[m]] < from) lo = m + 1; else hi = m; }
+    vis = []; const seenP = [0, 1, 2, 3].map(() => [new Path2D(), new Path2D()]), dupP = [new Path2D(), new Path2D()];
+    let nVeh = 0, nDone = 0, ptSeen = 0, ptFill = 0, nDup = 0;
+    for (let q = lo; q < idx.length; q++) { const i = idx[q]; if (T0[i] > V.b) break; if (TE[i] < V.a || !passes(i)) continue;
+      const k0 = Math.max(0, Math.floor((V.a - T0[i]) / DT) - 1), k1 = Math.min(S[i].length - 1, Math.ceil((V.b - T0[i]) / DT) + 1);
+      if (!counted[i]) { nDup++; if (!showDup) continue; strokeVehicle(bg, i, dupP, k0, k1); vis.push(i); continue; }
+      nVeh++; if (tin[i] === tin[i] && tout[i] === tout[i]) nDone++;
+      const a = Math.max(0, Math.ceil((V.a - T0[i]) / DT)), b = Math.min(S[i].length - 1, Math.floor((V.b - T0[i]) / DT));
+      for (let k = a; k <= b; k++) { if (S[i][k] !== S[i][k]) continue; ptFill += FILL[i][k] / 100 * DT; ptSeen += (1 - FILL[i][k] / 100) * DT; }
+      strokeVehicle(bg, i, seenP[slotOf(mov[i])], k0, k1); vis.push(i); }
+    const lw = span <= 240 ? 2 : span <= 900 ? 1.5 : 1; bg.lineJoin = bg.lineCap = "round";
+    if (showDup) { bg.strokeStyle = css("--muted-mark"); bg.lineWidth = 1; bg.stroke(dupP[0]); bg.setLineDash([3, 3]); bg.stroke(dupP[1]); bg.setLineDash([]); }
+    const drawOrder = [0, 1, 2, 3];                                      // through first, the turns on top of it
+    for (const k of drawOrder) { bg.strokeStyle = css(`--s${k + 1}`); bg.lineWidth = Math.max(1, lw - 0.5); bg.globalAlpha = 0.7; bg.setLineDash([4, 3]); bg.lineCap = "butt"; bg.stroke(seenP[k][1]); bg.setLineDash([]); bg.lineCap = "round"; }
+    for (const k of drawOrder) { bg.strokeStyle = css(`--s${k + 1}`); bg.lineWidth = lw; bg.globalAlpha = span > 900 ? 0.75 : 0.92; bg.stroke(seenP[k][0]); }
+    bg.globalAlpha = 1; bg.restore();
+
+    // the gates
+    bg.lineWidth = 1; bg.strokeStyle = ink2; bg.fillStyle = ink2; bg.textAlign = "left"; bg.textBaseline = "bottom";
+    const exits = new Map(), fromExit = [];                              // exit gates that fall on the same height share a label
+    for (const mi of L.movs) { if (!on.has(mi)) continue; const e = (D.s_exit || {})[D.movements[mi]]; if (e == null || e < L.lo || e > L.hi) continue;
+      if (e === 0) { fromExit.push(D.movements[mi]); continue; }         // never seen at an entry gate: measured from its exit gate
+      const key = [...exits.keys()].find(k => Math.abs(Y(k) - Y(e)) < 12); if (key == null) exits.set(e, [D.movements[mi]]); else exits.get(key).push(D.movements[mi]); }
+    const y0 = Math.round(Y(0)) + 0.5; bg.beginPath(); bg.moveTo(M.l, y0); bg.lineTo(M.l + G.pw, y0); bg.stroke();
+    label("entry gate" + (fromExit.length ? ` (${fromExit.join(", ")}: its exit gate, it has no entry gate)` : ""), M.l + 6, y0 - 2);
+    bg.setLineDash([5, 4]);
+    for (const [e, names] of exits) { const y = Math.round(Y(e)) + 0.5; bg.beginPath(); bg.moveTo(M.l, y); bg.lineTo(M.l + G.pw, y); bg.stroke(); label("exit gate · " + names.join(", "), M.l + 6, y - 2); }
+    bg.setLineDash([]); bg.strokeStyle = rule; bg.strokeRect(M.l + 0.5, M.t + 0.5, G.pw, G.ph);
+    function label(text, x, y) { const wd = bg.measureText(text).width; bg.fillStyle = panel; bg.globalAlpha = 0.8; bg.fillRect(x - 3, y - 13, wd + 6, 13); bg.globalAlpha = 1; bg.fillStyle = ink2; bg.fillText(text, x, y); }
+
+    // the numbers for this window
+    $("winTxt").textContent = hms(V.a) + " – " + hms(V.b);
+    if (tracked.length > 1) { const mid = (V.a + V.b) / 2; let k = tracked.findIndex(w => mid >= w[0] && mid <= w[1]);
+      if (k < 0) k = tracked.reduce((best, w, j) => Math.min(Math.abs(mid - w[0]), Math.abs(mid - w[1])) < Math.min(Math.abs(mid - tracked[best][0]), Math.abs(mid - tracked[best][1])) ? j : best, 0);
+      $("tracked").value = k; }
+    $("tN").textContent = fmt(nVeh);
+    $("tNd").textContent = lane[0] <= 0 && lane[1] >= 1 ? `${fmt(L.total)} on this approach in the whole count` : "in the lanes picked; vehicles not seen at the entry gate are left out";
+    $("tC").innerHTML = nVeh ? `${Math.round(100 * nDone / nVeh)}<small> %</small>` : "–"; $("tCd").textContent = nVeh ? `${fmt(nDone)} of ${fmt(nVeh)}; the others were seen at one gate only` : "";
+    const pts = ptSeen + ptFill; $("tF").innerHTML = pts ? `${(100 * ptFill / pts).toFixed(ptFill / pts < 0.1 ? 1 : 0)}<small> %</small>` : "–";
+    $("tFd").textContent = pts ? `${fmt(ptFill)} s of ${fmt(pts)} s of path in the window` : "";
+    $("tD").textContent = fmt(nDup); $("tDd").textContent = nDup ? (showDup ? "drawn in grey" : "not drawn; tick the box above to see them") : "none of the vehicles here repeats another";
+    const noS = L.noPath ? ` ${fmt(L.noPath)} of this approach's ${fmt(L.total)} vehicles have a path of less than two points and cannot be drawn.` : "";
+    $("cap").textContent = `Time runs to the right and distance along the path each vehicle drove runs up; 0 is the entry gate. A flat line is a vehicle standing, a steep one a vehicle moving fast. ` +
+      `Drag to move in time, scroll to zoom.${noS}`;
+    $("gapNote").textContent = skipped || gap; $("gapNote").hidden = !(skipped || gap);
+    $("title").textContent = `${L.name}: ${hms(V.a)} to ${hms(V.b)}`;
+    if ($("tblBox").open) table();
+    stale = false;
+  }
+  function frame() {
+    raf = 0; if (stale) renderBase(); if (!dirty) return; dirty = false;
+    const dpr = devicePixelRatio || 1; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(base, 0, 0); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (cross != null) {                                                 // hairline at the pointer's time, with the clock time under it
+      const x = Math.round(cross) + 0.5, t = V.a + (cross - M.l) / G.pw * (V.b - V.a), text = hms(t);
+      g.strokeStyle = css("--ink2"); g.lineWidth = 1; g.globalAlpha = 0.6; g.beginPath(); g.moveTo(x, M.t); g.lineTo(x, M.t + G.ph); g.stroke(); g.globalAlpha = 1;
+      g.font = "11px system-ui, 'Segoe UI', sans-serif"; const wd = g.measureText(text).width + 10, tx = Math.min(M.l + G.pw - wd / 2, Math.max(M.l + wd / 2, x));
+      g.fillStyle = css("--ink"); g.beginPath(); g.roundRect ? g.roundRect(tx - wd / 2, M.t + G.ph + 4, wd, 18, 4) : g.rect(tx - wd / 2, M.t + G.ph + 4, wd, 18); g.fill();
+      g.fillStyle = css("--panel"); g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, tx, M.t + G.ph + 13.5);
+    }
+    if (hover >= 0) {                                                    // the vehicle under the pointer, lifted
+      const i = hover, p = [new Path2D(), new Path2D()], all = new Path2D();
+      strokeVehicle(g, i, p, 0, S[i].length - 1); all.addPath(p[0]); all.addPath(p[1]);
+      g.save(); g.beginPath(); g.rect(M.l, M.t, G.pw, G.ph); g.clip(); g.lineJoin = g.lineCap = "round";
+      g.strokeStyle = css("--panel"); g.lineWidth = 7; g.stroke(all);
+      g.strokeStyle = counted[i] ? css(`--s${slotOf(mov[i]) + 1}`) : css("--ink2"); g.lineWidth = 3; g.stroke(p[0]); g.lineCap = "butt"; g.setLineDash([5, 4]); g.stroke(p[1]); g.setLineDash([]);
+      const k = Math.min(S[i].length - 1, Math.max(0, Math.round((hoverT - T0[i]) / DT))); if (S[i][k] === S[i][k]) { const x = X(T0[i] + k * DT), y = Y(S[i][k]);
+        g.fillStyle = css("--panel"); g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); g.fillStyle = g.strokeStyle; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); }
+      g.restore();
+    }
+  }
+
+  // ---------- pointer: pan, zoom, hover ----------
+  const tip = $("tip"), hideTip = () => { tip.style.display = "none"; };
+  function showTip(e, lines) { tip.textContent = ""; lines.forEach((ln, k) => { if (k) tip.append("\n"); tip.append(k ? ln : el("b", { textContent: ln })); });
+    tip.style.display = "block"; tip.style.left = Math.max(8, Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8)) + "px";
+    tip.style.top = (e.clientY + 16 + tip.offsetHeight > innerHeight ? e.clientY - tip.offsetHeight - 10 : e.clientY + 16) + "px"; }
+  function nearest(mx, my) {                                             // the vehicle whose line is closest to the pointer
+    const tc = V.a + (mx - M.l) / G.pw * (V.b - V.a), reach = Math.max(2, 12 * (V.b - V.a) / G.pw); let best = -1, bd = 10 * 10;
+    for (const i of vis) { const s = S[i], k0 = Math.max(0, Math.floor((tc - reach - T0[i]) / DT)), k1 = Math.min(s.length - 2, Math.ceil((tc + reach - T0[i]) / DT));
+      for (let k = k0; k <= k1; k++) { if (s[k] !== s[k] || s[k + 1] !== s[k + 1]) continue;
+        const x0 = X(T0[i] + k * DT), y0 = Y(s[k]), dx = X(T0[i] + (k + 1) * DT) - x0, dy = Y(s[k + 1]) - y0, u = Math.max(0, Math.min(1, ((mx - x0) * dx + (my - y0) * dy) / (dx * dx + dy * dy || 1)));
+        const d = (mx - x0 - u * dx) ** 2 + (my - y0 - u * dy) ** 2; if (d < bd || (d === bd && counted[i] && best >= 0 && !counted[best])) { bd = d; best = i; } } }
+    return [best, tc];
+  }
+  const BASIS_SAYS = { "seen": "followed from the entry gate to the exit gate", "matched": "two pieces of track joined by their timing",
+    "exit predicted": "seen coming in only; its way out is assumed", "entry from signal": "seen going out only; its approach is taken from the signal" };
+  function describe(i, t) {
+    const name = D.movements[mov[i]], b = D.basis[bas[i]] || "", n = S[i].length, k = Math.min(n - 1, Math.max(0, Math.round((t - T0[i]) / DT)));
+    const filled = n > 1 ? SEG[i][Math.min(n - 2, Math.max(0, Math.floor((t - T0[i]) / DT)))] : !SRC[i][k];   // as the stretch under the pointer is drawn
+    const lines = [`Vehicle ${vid[i]} · ${name}${turnOf(mov[i]) ? " " + turnOf(mov[i]) : ""} · ${D.cls[cls[i]] || "vehicle"}`,
+      `at ${hms(T0[i] + k * DT)}` + (S[i][k] === S[i][k] ? `, ${S[i][k].toFixed(unit === "m" ? 1 : 0)} ${unit}` : "") + `: ${filled ? "filled in, not seen" : "seen"}`,
+      `entry gate ${tin[i] === tin[i] ? hms(tin[i]) : "not seen"} · exit gate ${tout[i] === tout[i] ? hms(tout[i]) : "not seen"}`,
+      b + (BASIS_SAYS[b] ? ": " + BASIS_SAYS[b] : "")];
+    if (!counted[i]) lines.push(dupOf[i] ? `double count: repeats vehicle ${dupOf[i]}, not in the totals` : "double count: not in the totals");
+    return lines;
+  }
+  let drag = null;
+  cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); drag = { x: e.clientX, a: V.a, b: V.b, moved: false }; };
+  cv.onpointermove = e => {
+    const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    if (drag) { const dx = e.clientX - drag.x; if (Math.abs(dx) > 3) drag.moved = true;
+      if (drag.moved) { cv.classList.add("drag"); const dt = -dx / G.pw * (drag.b - drag.a); cross = null; setView(drag.a + dt, drag.b + dt, dt); } return; }
+    const inPlot = mx >= M.l && mx <= M.l + G.pw && my >= M.t && my <= M.t + G.ph;
+    if (!inPlot) { cross = null; hover = -1;
+      if (mx >= M.l && mx <= M.l + G.pw && my >= M.t - 18 && my < M.t) {                        // the phase band
+        const t = V.a + (mx - M.l) / G.pw * (V.b - V.a), r2 = PH.find(q => q[0] <= t && q[1] >= t);
+        if (r2) showTip(e, [`${PHN[r2[2]] || "phase"} moving`, `${hms(r2[0])} to ${hms(r2[1])}`, r2[2] === L.phase ? "the phase this approach moves in" : "another approach's phase"]); else hideTip();
+      } else hideTip();
+      repaint(); return; }
+    cross = mx; const [i, t] = nearest(mx, my); hover = i; hoverT = t;
+    if (i >= 0) showTip(e, describe(i, t)); else hideTip(); repaint();
+  };
+  cv.onpointerup = cv.onpointercancel = e => { drag = null; cv.classList.remove("drag"); };
+  cv.onpointerleave = () => { if (!drag) { cross = null; hover = -1; hideTip(); repaint(); } };
+  cv.addEventListener("wheel", e => { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left; if (mx < M.l || mx > M.l + G.pw) return; e.preventDefault();
+    const per = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 300 : 1, dx = e.deltaX * per, dy = e.deltaY * per;   // a mouse wheel notch is about 100, a touchpad sends many small ones
+    if (Math.abs(dx) > Math.abs(dy)) { const dt = dx / G.pw * (V.b - V.a); setView(V.a + dt, V.b + dt, dt); return; }
+    zoom(Math.exp(Math.max(-120, Math.min(120, dy)) / 300), V.a + (mx - M.l) / G.pw * (V.b - V.a)); }, { passive: false });
+  cv.onkeydown = e => { const span = V.b - V.a;                            // the same moves from the keyboard
+    if (e.key === "ArrowLeft") setView(V.a - 0.2 * span, V.b - 0.2 * span, -1); else if (e.key === "ArrowRight") setView(V.a + 0.2 * span, V.b + 0.2 * span, 1);
+    else if (e.key === "+" || e.key === "=") zoom(0.5); else if (e.key === "-") zoom(2); else return; e.preventDefault(); };
+
+  // ---------- table view ----------
+  function table() {
+    const rows = vis.filter(i => TE[i] >= V.a && T0[i] <= V.b).sort((a, b) => (tin[a] === tin[a] ? tin[a] : T0[a]) - (tin[b] === tin[b] ? tin[b] : T0[b]));
+    const max = 400, t = $("tbl"); t.textContent = "";
+    t.append(el("tr", {}, ...["Vehicle", "Movement", "Class", "How it was settled", "Entry gate", "Exit gate", "Path from", "Path to", "Seen (s)", "Filled in (s)", "In the totals"].map(h => el("th", { textContent: h }))));
+    for (const i of rows.slice(0, max)) t.append(el("tr", {}, ...[vid[i], D.movements[mov[i]], D.cls[cls[i]] || "", D.basis[bas[i]] || "", tin[i] === tin[i] ? hms(tin[i]) : "–", tout[i] === tout[i] ? hms(tout[i]) : "–",
+      hms(T0[i]), hms(TEND[i]), nSeen[i].toFixed(1), nFill[i].toFixed(1), counted[i] ? "yes" : dupOf[i] ? "no, repeats " + dupOf[i] : "no"].map(v => el("td", { textContent: v }))));
+    $("tblCap").textContent = rows.length > max ? `The first ${max} of ${fmt(rows.length)} vehicles drawn; narrow the window to see the rest.` : `${fmt(rows.length)} vehicles drawn, in order of time.`;
+  }
+  $("tblBox").ontoggle = () => { if ($("tblBox").open) table(); };
+
+  // ---------- legend, captions, start ----------
+  function legend() {
+    const box = $("legend"); box.textContent = "";
+    const key = (cls_, color, text) => { const i = el("i", { className: cls_ }); if (color) i.style[cls_.startsWith("blk") ? "background" : "borderTopColor"] = color; return el("span", {}, i, text); };
+    for (const mi of L.movs) box.append(key("key", `var(--s${slotOf(mi) + 1})`, D.movements[mi] + (turnOf(mi) ? " " + turnOf(mi) : "")));
+    box.append(key("key", "var(--ink2)", "seen"), key("key dash", "var(--ink2)", "filled in between two sightings, not seen"));
+    if (showDup) box.append(key("key thin", "var(--muted-mark)", "double count, not in the totals"));
+    if (PH.length) box.append(key("blk", "var(--ink2)", "band on top: this approach's signal phase moving"), key("blk", "var(--rule)", "another phase moving"));
+  }
+  const hoursText = tracked.length ? `tracked ${tracked.map(w => w[2]).join(" and ")}` : `${hms(tMin, false)} to ${hms(tMax, false)}`;
+  $("sub").textContent = `${D.site} · ${fmt(counted.reduce((a, b) => a + b, 0))} vehicles, ${hoursText} · one path per vehicle from vehicles.py` +
+    (unit === "m" ? " · distances in metres from the georeference" : "");
+  if (unit !== "m") { $("note").hidden = false; $("note").append(el("b", { textContent: "This street is not georeferenced, so distance is in pixels of the camera view." }),
+    " A pixel far from the camera is a longer stretch of road than one close to it: the lines show order, queues and stops correctly, but their slopes are not speeds."); }
+  buildMovs(); legend(); drawLanes();
+  { const at = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(qs.get("at") || ""), span = 360;
+    let sl = null; try { sl = window.Shell && Shell.getSlice ? Shell.getSlice() : null; } catch (err) { sl = null; }
+    if (at) { const t = videoOf(+at[1] * 3600 + +at[2] * 60 + +(at[3] || 0)); V = { a: t - span / 2, b: t + span / 2 }; settle(0); }
+    else if (!fromSlice(sl, span)) { const w = windows.slice().sort((p, q) => count(q) - count(p))[0]; const a = busiest(L, span, Math.max(tMin, w[0]), Math.min(tMax, w[1])); V = { a, b: a + span }; settle(0); }
+    function count(w) { let n = 0; for (const i of L.idx) if (T0[i] >= w[0] && T0[i] <= w[1]) n++; return n; }
+  }
+  // the time slice shared between the tabs of index.html (clock seconds of the day): go to the busiest minutes inside it
+  function fromSlice(sl, span) {
+    const f = sl && (sl.from != null ? sl.from : sl[0]), t = sl && (sl.to != null ? sl.to : sl[1]); if (f == null || t == null || !(t > f)) return false;
+    const lo = Math.max(tMin, videoOf(f)), hi = Math.min(tMax, videoOf(t)); if (!(hi > lo)) return false;
+    if (V.a >= lo && V.b <= hi && !stale) return true;
+    const sp = Math.min(span, hi - lo), a = busiest(L, sp, lo, hi); V = { a, b: a + sp }; settle(0); return true;
+  }
+  try { if (window.Shell && Shell.onSlice) Shell.onSlice((a, b) => { const sl = a != null && typeof a === "object" ? a : [a, b]; if (fromSlice(sl, V.b - V.a)) invalidate(); }); } catch (err) { /* no shell */ }
+
+  new ResizeObserver(() => invalidate()).observe($("plotBox"));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { drawLanes(); invalidate(); });
+  invalidate();
+})();
+</script>
+</body>
+</html>

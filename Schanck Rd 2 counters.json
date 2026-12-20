@@ -1,0 +1,38 @@
+{
+ "start_clock": "2025-04-22 06:59:59",
+ "clock_check": {"video_s": 43225.1, "clock": "2025-04-22 19:00:00"},
+ "hours": ["07:00-09:00", "16:00-18:00"],
+ "note": "The camera stands on the north corner and looks south-east down US 9; only 07:00-09:00 and 16:00-18:00 were tracked. US 9 southbound and Schanck Rd eastbound both come into the picture at its right edge. They are told apart by the signal and by where the vehicle goes next. EBR looks the same as SBT from here: right turns made on green are listed under EBR but are not a count, and those made on red are inside SBT. SBR and the Schanck Rd approach itself are outside the picture. A signal pole hides the South St exit lanes, so vehicles leaving east (NBR and EBT) are counted just before it, and the right-turn counter reads about a tenth low because some turning vehicles are first detected past its line. US 9 has no left turns at this signal: drivers use the jughandles and come back through on the side street, so they are counted once on US 9 and once on the side street. Checked by eye on one-minute clips at 07:33 and 17:10; the one mistake seen was a truck pulling a trailer of equipment counted more than once.",
+ "counters": [
+  {"name": "US 9 NB through at the stop line", "movements": ["NBT"], "point": "bottom", "p1": [255, 158], "p2": [430, 158], "count_direction": "down", "skip_if_goes_on_to": {"South St leaving east": 40}},
+  {"name": "US 9 NB right turn into South St", "movements": ["NBR"], "pair": false, "max_gap_s": 1.5, "point": "bottom", "p1": [266, 136], "p2": [266, 156.5], "count_direction": "left"},
+  {"name": "US 9 NB leaving the intersection", "movements": ["NBT", "EBL"], "point": "bottom", "p1": [380, 210], "p2": [632, 218.7], "count_direction": "down"},
+  {"name": "South St WB approach", "movements": ["WBL", "WBT", "WBR"], "point": "bottom", "p1": [240, 160], "p2": [240, 225], "count_direction": "right"},
+  {"name": "Schanck Rd leaving west", "movements": ["WBT"], "edge_px": 12, "point": "bottom", "p1": [618, 196], "p2": [618, 216], "count_direction": "right"},
+  {"name": "South St leaving east", "movements": ["NBR", "EBT"], "point": "bottom", "p1": [215, 140], "p2": [215, 170], "count_direction": "left"},
+  {"name": "US 9 SB through", "movements": ["SBT", "EBR"], "point": "bottom", "p1": [600, 176], "p2": [600, 208], "count_direction": "left", "skip_if_goes_on_to": {"EB through, mid-intersection": 40, "US 9 NB leaving the intersection": 30}},
+  {"name": "EB through, mid-intersection", "report": false, "pair": false, "max_gap_s": 1.5, "point": "bottom", "p1": [330, 157], "p2": [330, 180], "count_direction": "left"}
+ ],
+ "movements": {
+  "legs": {"N": "US 9 SB (from the north)", "E": "South St WB (from the east)", "S": "US 9 NB (from the south)", "W": "Schanck Rd EB (from the west)"},
+  "phases": {"US 9": ["N", "S"], "Schanck Rd and South St": ["E", "W"]},
+  "max_trip_s": 60,
+  "entries": [
+   {"name": "NB stop line", "legs": ["S"], "point": "bottom", "p1": [255, 158], "p2": [430, 158], "count_direction": "down"},
+   {"name": "WB approach", "legs": ["E"], "point": "bottom", "p1": [240, 160], "p2": [240, 225], "count_direction": "right"},
+   {"name": "right edge", "legs": ["N", "W"], "default": "N", "skip_if_goes_on_to": {"EB through": 20}, "point": "bottom", "p1": [600, 176], "p2": [600, 208], "count_direction": "left"},
+   {"name": "EB through", "legs": ["W"], "pair": false, "max_gap_s": 1.5, "point": "bottom", "p1": [330, 157], "p2": [330, 180], "count_direction": "left"},
+   {"name": "NB right turn", "legs": ["S"], "turns_on_red": true, "skip_if_came_from": {"EB through": 10}, "pair": false, "max_gap_s": 1.5, "point": "bottom", "p1": [266, 136], "p2": [266, 156.5], "count_direction": "left"}
+  ],
+  "exits": [
+   {"name": "N", "point": "bottom", "p1": [380, 210], "p2": [632, 218.7], "count_direction": "down"},
+   {"name": "N", "point": "bottom", "p1": [470, 222], "p2": [470, 400], "count_direction": "right"},
+   {"name": "W", "edge_px": 12, "point": "bottom", "p1": [618, 196], "p2": [618, 216], "count_direction": "right"},
+   {"name": "E", "point": "bottom", "p1": [215, 140], "p2": [215, 170], "count_direction": "left"},
+   {"name": "S", "hard_to_see": true, "point": "bottom", "p1": [470, 140], "p2": [470, 169], "count_direction": "left"}
+  ],
+  "turns": {"S>N": "NBT", "S>E": "NBR", "N>S": "SBT", "W>N": "EBL", "W>E": "EBT", "W>S": "EBR", "E>S": "WBL", "E>W": "WBT", "E>N": "WBR"},
+  "lost_goes_to": {"N": "S", "E": "S"},
+  "cannot_see": ["EBR"]
+ }
+}

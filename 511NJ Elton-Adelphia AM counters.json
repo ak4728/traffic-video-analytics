@@ -1,0 +1,304 @@
+{
+ "start_clock": "2026-12-18 07:45:00",
+ "note": "A 511NJ traffic camera (768 x 432, heavily compressed) on the south-east corner, looking north-west across the intersection. Only the near half of the picture is seen well, so the gates sit where vehicles are actually tracked, not at the stop lines: southbound and eastbound traffic is first counted in the middle of the intersection. Southbound right turns and northbound right turns cannot be counted from here.",
+ "counters": [
+  {
+   "name": "US 9 NB approach",
+   "movements": [
+    "NBT"
+   ],
+   "point": "bottom",
+   "p1": [
+    110,
+    290
+   ],
+   "p2": [
+    400,
+    368
+   ],
+   "count_direction": "up"
+  },
+  {
+   "name": "US 9 NB leaving the intersection",
+   "movements": [
+    "NBT",
+    "EBL",
+    "WBR"
+   ],
+   "point": "bottom",
+   "p1": [
+    500,
+    125
+   ],
+   "p2": [
+    610,
+    205
+   ],
+   "count_direction": "up"
+  },
+  {
+   "name": "US 9 SB through, mid-intersection",
+   "movements": [
+    "SBT"
+   ],
+   "point": "bottom",
+   "p1": [
+    205,
+    172
+   ],
+   "p2": [
+    205,
+    220
+   ],
+   "count_direction": "left"
+  },
+  {
+   "name": "US 9 SB leaving the intersection",
+   "movements": [
+    "SBT",
+    "EBR",
+    "WBL"
+   ],
+   "point": "bottom",
+   "p1": [
+    100,
+    180
+   ],
+   "p2": [
+    100,
+    275
+   ],
+   "count_direction": "left"
+  },
+  {
+   "name": "Elton-Adelphia Rd WB approach",
+   "movements": [
+    "WBL",
+    "WBT",
+    "WBR"
+   ],
+   "point": "bottom",
+   "p1": [
+    650,
+    240
+   ],
+   "p2": [
+    650,
+    400
+   ],
+   "count_direction": "left"
+  },
+  {
+   "name": "Elton-Adelphia Rd EB left turn, mid-intersection",
+   "movements": [
+    "EBL"
+   ],
+   "point": "bottom",
+   "p1": [
+    330,
+    150
+   ],
+   "p2": [
+    330,
+    185
+   ],
+   "count_direction": "right"
+  },
+  {
+   "name": "Elton-Adelphia Rd EB through, mid-intersection",
+   "movements": [
+    "EBT"
+   ],
+   "point": "bottom",
+   "p1": [
+    240,
+    262
+   ],
+   "p2": [
+    420,
+    262
+   ],
+   "count_direction": "down"
+  },
+  {
+   "name": "Elton-Adelphia Rd leaving west",
+   "movements": [
+    "WBT",
+    "SBR"
+   ],
+   "point": "bottom",
+   "p1": [
+    250,
+    138
+   ],
+   "p2": [
+    250,
+    163
+   ],
+   "count_direction": "left"
+  }
+ ],
+ "movements": {
+  "legs": {
+   "N": "US 9 SB (from the north)",
+   "E": "Elton-Adelphia Rd WB (from the east)",
+   "S": "US 9 NB (from the south)",
+   "W": "Elton-Adelphia Rd EB (from the west)"
+  },
+  "phases": {
+   "US 9": [
+    "N",
+    "S"
+   ],
+   "Elton-Adelphia Rd EB": [
+    "W"
+   ],
+   "Elton-Adelphia Rd WB": [
+    "E"
+   ]
+  },
+  "max_trip_s": 60,
+  "entries": [
+   {
+    "name": "NB approach",
+    "legs": [
+     "S"
+    ],
+    "point": "bottom",
+    "p1": [
+     110,
+     290
+    ],
+    "p2": [
+     400,
+     368
+    ],
+    "count_direction": "up"
+   },
+   {
+    "name": "SB, mid-intersection",
+    "legs": [
+     "N"
+    ],
+    "point": "bottom",
+    "p1": [
+     205,
+     172
+    ],
+    "p2": [
+     205,
+     220
+    ],
+    "count_direction": "left"
+   },
+   {
+    "name": "EB left turn, mid-intersection",
+    "legs": [
+     "W"
+    ],
+    "point": "bottom",
+    "p1": [
+     330,
+     150
+    ],
+    "p2": [
+     330,
+     185
+    ],
+    "count_direction": "right"
+   },
+   {
+    "name": "WB approach",
+    "legs": [
+     "E"
+    ],
+    "point": "bottom",
+    "p1": [
+     650,
+     240
+    ],
+    "p2": [
+     650,
+     400
+    ],
+    "count_direction": "left"
+   }
+  ],
+  "exits": [
+   {
+    "name": "N",
+    "point": "bottom",
+    "p1": [
+     500,
+     125
+    ],
+    "p2": [
+     610,
+     205
+    ],
+    "count_direction": "up"
+   },
+   {
+    "name": "S",
+    "point": "bottom",
+    "p1": [
+     100,
+     180
+    ],
+    "p2": [
+     100,
+     275
+    ],
+    "count_direction": "left"
+   },
+   {
+    "name": "W",
+    "hard_to_see": true,
+    "point": "bottom",
+    "p1": [
+     250,
+     138
+    ],
+    "p2": [
+     250,
+     163
+    ],
+    "count_direction": "left"
+   },
+   {
+    "name": "E",
+    "point": "bottom",
+    "p1": [
+     240,
+     262
+    ],
+    "p2": [
+     420,
+     262
+    ],
+    "count_direction": "down"
+   }
+  ],
+  "turns": {
+   "N>W": "SBR",
+   "N>S": "SBT",
+   "E>N": "WBR",
+   "E>W": "WBT",
+   "E>S": "WBL",
+   "S>N": "NBT",
+   "W>S": "EBR",
+   "W>E": "EBT",
+   "W>N": "EBL"
+  },
+  "lost_goes_to": {
+   "E": "W",
+   "S": "N",
+   "N": "S",
+   "W": "N"
+  },
+  "cannot_see": [
+   "NBR",
+   "SBR"
+  ]
+ }
+}

@@ -1,0 +1,4 @@
+{
+ "source": "gates",
+ "note": "These movements come from entry and exit gates (movements.py); this street is not georeferenced, so there are no zones, trajectories or map. Southbound and northbound right turns cannot be told from through traffic in this view and are not shown. Only 07:00-09:00 was worked out with the gates; the counters cover the whole day."
+}
